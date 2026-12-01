@@ -1685,11 +1685,45 @@ public class ThumbnailWindow : Form
     /// <summary>#119: the result of the body's last z-order call, for <see cref="TopmostDiag"/>.</summary>
     private bool _lastSwpOk = true;
     private int _lastSwpErr;
+    /// <summary>#119: true when the last promote needed an AttachThreadInput assist to make WS_EX_TOPMOST stick.</summary>
+    private bool _lastTopmostAssist;
 
     private void SetBodyZOrder(IntPtr insertAfter, uint flags)
     {
+        _lastTopmostAssist = false;
         _lastSwpOk = User32.SetWindowPos(_ownHwnd, insertAfter, 0, 0, 0, 0, flags);
         _lastSwpErr = _lastSwpOk ? 0 : System.Runtime.InteropServices.Marshal.GetLastWin32Error();
+
+        // Keep-above demotes to NOTOPMOST when you leave EVE, then promotes again when a
+        // client returns. On Pooooooky's 3.1.14 log that promote returned swpOk=True with
+        // owner=0x0 yet left topmost=False whenever EVE (not MultiPreview) owned the
+        // foreground; the same call stuck when MultiPreview was in front. Overlays took
+        // the bit. Borrow the foreground thread's input queue briefly so HWND_TOPMOST
+        // can enter the band, then detach — only for our own thumbnail HWND, never for
+        // focusing or raising an EVE client.
+        if (insertAfter != User32.HWND_TOPMOST || _ownHwnd == IntPtr.Zero) return;
+        if ((User32.GetWindowLong(_ownHwnd, User32.GWL_EXSTYLE) & User32.WS_EX_TOPMOST) != 0) return;
+
+        var fg = User32.GetForegroundWindow();
+        if (fg == IntPtr.Zero || fg == _ownHwnd) return;
+        uint ours = User32.GetCurrentThreadId();
+        uint theirs = User32.GetWindowThreadProcessId(fg, out _);
+        if (theirs == 0 || theirs == ours) return;
+        if (!User32.AttachThreadInput(ours, theirs, true)) return;
+        try
+        {
+            // HWND_TOP first can move the window within the normal band; TOPMOST then
+            // has a live z-order change to promote from. Measured useful when a bare
+            // TOPMOST after NOTOPMOST was ignored.
+            User32.SetWindowPos(_ownHwnd, User32.HWND_TOP, 0, 0, 0, 0, flags);
+            _lastSwpOk = User32.SetWindowPos(_ownHwnd, User32.HWND_TOPMOST, 0, 0, 0, 0, flags);
+            _lastSwpErr = _lastSwpOk ? 0 : System.Runtime.InteropServices.Marshal.GetLastWin32Error();
+            _lastTopmostAssist = true;
+        }
+        finally
+        {
+            User32.AttachThreadInput(ours, theirs, false);
+        }
     }
 
     /// <summary>Whether the body and its label overlay ACTUALLY carry WS_EX_TOPMOST, read from the OS (#119). A window
@@ -1713,7 +1747,7 @@ public class ThumbnailWindow : Form
         var overlayHwnd = _textOverlay?.GetHwnd() ?? IntPtr.Zero;
         var overlayOwner = overlayHwnd != IntPtr.Zero ? User32.GetWindowLongPtr(overlayHwnd, User32.GWLP_HWNDPARENT) : IntPtr.Zero;
         return $"'{CharacterName}' hwnd=0x{h.ToInt64():X} live=0x{live.ToInt64():X} alive={User32.IsWindow(h)} vis={User32.IsWindowVisible(h)} " +
-               $"topmost={body} cached={_isTopmost} owner=0x{owner.ToInt64():X} swpOk={_lastSwpOk} swpErr={_lastSwpErr} " +
+               $"topmost={body} cached={_isTopmost} owner=0x{owner.ToInt64():X} swpOk={_lastSwpOk} swpErr={_lastSwpErr} assist={_lastTopmostAssist} " +
                $"overlay=0x{overlayHwnd.ToInt64():X} overlayTopmost={overlay} overlayOwner=0x{overlayOwner.ToInt64():X} " +
                $"src=0x{_eveHwnd.ToInt64():X} srcIconic={(_eveHwnd != IntPtr.Zero && User32.IsIconic(_eveHwnd))}";
     }
