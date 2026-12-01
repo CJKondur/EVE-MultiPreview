@@ -692,6 +692,8 @@
     <sys:String x:Key="L.Tray.RestorePositions">Restaurar posiciones</sys:String>
     <sys:String x:Key="L.Tray.SnapToSlots">Encajar en ranuras</sys:String>
     <sys:String x:Key="L.Tray.CloseAll">Cerrar todos los clientes de EVE…</sys:String>
+    <sys:String x:Key="L.Tray.MuteAllAudio">Mute all clients</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Tray.UnmuteAllAudio">Unmute all clients</sys:String> <!-- draft -->
     <sys:String x:Key="L.Tray.PiP">Segundas miniaturas</sys:String> <!-- draft -->
     <sys:String x:Key="L.Tray.Exit">Salir de MultiPreview</sys:String> <!-- draft -->
     <sys:String x:Key="L.Tray.PosSaved">Posiciones de clientes guardadas</sys:String>
@@ -712,7 +714,7 @@
     <sys:String x:Key="L.Ctx.MutedMinsLeft">Alertas silenciadas (quedan {0} min)</sys:String> <!-- draft -->
     <sys:String x:Key="L.Ctx.AudioFmt">Volumen del juego: {0}%</sys:String> <!-- draft -->
     <sys:String x:Key="L.Ctx.AudioMute">Silenciar</sys:String>
-    <sys:String x:Key="L.Ctx.Audio100">100% (reactivar)</sys:String>
+    <sys:String x:Key="L.Ctx.Audio100">100%</sys:String>
     <sys:String x:Key="L.AlertEvt.regroup">Reagrupando</sys:String>
     <sys:String x:Key="L.AlertEvt.follow_warp">Warp de flota</sys:String>
     <sys:String x:Key="L.AlertEvt.mine_module_stopped">Minero detenido</sys:String>
@@ -729,6 +731,10 @@
     <sys:String x:Key="L.Alerts.SteadyTip">Mantener el borde de alerta fijo en lugar de parpadear</sys:String>
     <sys:String x:Key="L.Alerts.Steady">Fijo</sys:String>
     <sys:String x:Key="L.Msg.CloseAllConfirm">¿Cerrar ahora los {0} clientes de EVE?</sys:String>
+        <sys:String x:Key="L.Ctx.AudioMutedLabel">Game volume: Muted</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Ctx.AudioUnmute">Unmute</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Ctx.AudioMuteAll">Mute all clients</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Ctx.AudioUnmuteAll">Unmute all clients</sys:String> <!-- draft -->
     <sys:String x:Key="L.Ctx.CloseClient">Cerrar el cliente</sys:String>
 
     <!-- ══ Settings window (rework): shared strings ══ -->
@@ -1141,6 +1147,10 @@
     <sys:String x:Key="L.S.clients.hotkeys.profilePrevious">Perfil anterior</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.clients.hotkeys.closeAll">Cerrar todos los clientes</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.clients.hotkeys.closeAll.Desc">Cierra todos los clientes de EVE que MultiPreview sigue, tras una confirmación.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.clients.hotkeys.muteAll">Mute all clients</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.clients.hotkeys.muteAll.Desc">Mutes every client's game audio. Each client's saved volume is kept so unmute can restore it.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.clients.hotkeys.unmuteAll">Unmute all clients</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.clients.hotkeys.unmuteAll.Desc">Unmutes every client and puts each one back to the volume it had before it was muted.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.clients.hotkeys.check">Comprobación de conflictos</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.clients.hotkeys.conflicts">Teclas usadas dos veces</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.clients.hotkeys.conflicts.Desc">Se actualiza al cambiar teclas. Los personajes que comparten tecla a propósito no aparecen.</sys:String> <!-- draft -->
@@ -2683,6 +2693,9 @@
     <sys:String x:Key="L.Msg.AlertsMuted">{0}: 🔇 Alertas silenciadas</sys:String> <!-- draft -->
     <sys:String x:Key="L.Msg.AlertsMutedMins">{0}: 🔇 Alertas silenciadas ({1} min)</sys:String> <!-- draft -->
     <sys:String x:Key="L.Msg.AudioMuted">{0}: audio silenciado</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Msg.AudioUnmuted">{0}: audio unmuted</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Msg.AudioMutedAll">All clients muted</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Msg.AudioUnmutedAll">All clients unmuted</sys:String> <!-- draft -->
     <sys:String x:Key="L.Stats.Waiting">Esperando datos…</sys:String> <!-- draft -->
     <sys:String x:Key="L.Thumb.NotLoggedIn">Sin sesión</sys:String> <!-- draft -->
     <sys:String x:Key="L.Hud.CarriedKeysTip">Teclas que se pasan: las teclas mantenidas que las opciones de traspaso envían a tus clientes. Arrastra para mover.</sys:String> <!-- draft -->

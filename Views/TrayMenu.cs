@@ -43,6 +43,10 @@ public static class TrayCommands
     public const string RestorePositions = "tray.restorePositions";
     public const string SnapToSlots = "tray.snapToSlots";
     public const string CloseAll = "tray.closeAll";
+    /// <summary>Mute every client's game audio (#124).</summary>
+    public const string MuteAllAudio = "tray.muteAllAudio";
+    /// <summary>Unmute every client and restore each saved volume (#124).</summary>
+    public const string UnmuteAllAudio = "tray.unmuteAllAudio";
     public const string Exit = "tray.exit";
 }
 
@@ -90,6 +94,10 @@ public sealed class TrayMenuActions
     public Action SnapToSlots { get; init; } = () => { };
     public Func<bool> ConfirmCloseAll { get; init; } = () => false;
     public Action CloseAll { get; init; } = () => { };
+    /// <summary>Mute every client's game audio (#124).</summary>
+    public Action MuteAllAudio { get; init; } = () => { };
+    /// <summary>Unmute every client and restore each saved volume (#124).</summary>
+    public Action UnmuteAllAudio { get; init; } = () => { };
     public Action Exit { get; init; } = () => { };
 }
 
@@ -107,7 +115,7 @@ public sealed class TrayMenu : IDisposable
     private readonly List<(ToolStripItem Item, string Key, string English)> _labels = new();
     private readonly ToolStripMenuItem _downtime = new() { Enabled = false };
     private readonly ToolStripSeparator _downtimeSeparator = new();
-    private readonly ToolStripMenuItem _profiles, _suspend, _doNotDisturb, _focusMode, _streamerMode, _hotkeySheet, _lock, _hide, _clickThrough, _hideSecondary, _secondary, _restore, _snap;
+    private readonly ToolStripMenuItem _profiles, _suspend, _doNotDisturb, _focusMode, _streamerMode, _hotkeySheet, _lock, _hide, _clickThrough, _hideSecondary, _secondary, _restore, _snap, _muteAllAudio, _unmuteAllAudio;
 
     public TrayMenu(TrayMenuActions actions)
     {
@@ -163,6 +171,10 @@ public sealed class TrayMenu : IDisposable
         });
         FluentMenu.MarkDestructive(closeAll);
         Strip.Items.Add(closeAll);
+        _muteAllAudio = Item(TrayCommands.MuteAllAudio, "L.Tray.MuteAllAudio", "Mute all clients", null, _a.MuteAllAudio);
+        _unmuteAllAudio = Item(TrayCommands.UnmuteAllAudio, "L.Tray.UnmuteAllAudio", "Unmute all clients", null, _a.UnmuteAllAudio);
+        Strip.Items.Add(_muteAllAudio);
+        Strip.Items.Add(_unmuteAllAudio);
         Strip.Items.Add(new ToolStripSeparator());
         Strip.Items.Add(Item(TrayCommands.Exit, "L.Tray.Exit", "Exit MultiPreview", null, _a.Exit));
 
@@ -252,6 +264,8 @@ public sealed class TrayMenu : IDisposable
         _hide.ShortcutKeyDisplayString = Hint(s?.HideShowThumbnailsHotkey);
         _clickThrough.ShortcutKeyDisplayString = Hint(s?.ClickThroughHotkey);
         _hideSecondary.ShortcutKeyDisplayString = Hint(s?.HideSecondaryHotkey);
+        _muteAllAudio.ShortcutKeyDisplayString = Hint(s?.MuteAllClientsHotkey);
+        _unmuteAllAudio.ShortcutKeyDisplayString = Hint(s?.UnmuteAllClientsHotkey);
 
         RebuildSecondary(s);
 

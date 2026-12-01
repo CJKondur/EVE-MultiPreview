@@ -11,14 +11,18 @@ namespace EveMultiPreview.Linux;
 /// <param name="Frozen">ClientWatch says the client is frozen: "End this frozen client…" is offered.</param>
 /// <param name="JumpCalibration">The Jump Drive Calibration level of Open range on Dotlan › (DotlanJumpCalibration).</param>
 public sealed record ThumbnailMenuState(string Character, string? System, DateTime? MutedUntil,
-    IReadOnlyList<EventSnooze> Snoozes, int Volume, long? CharacterId, bool Frozen = false, int JumpCalibration = 5);
+    IReadOnlyList<EventSnooze> Snoozes, int Volume, long? CharacterId, bool Frozen = false, int JumpCalibration = 5,
+    bool AudioMuted = false);
 
 /// <summary>What the menu's items do.</summary>
 /// <param name="Mute">Minutes: &gt; 0 for that long, int.MaxValue until unmuted, 0 unmutes.</param>
 /// <param name="EndSnooze">Ends one snoozed event (its key), or all of this character's (null).</param>
-/// <param name="Audio">-1 mutes the client's sound; 0–100 sets its volume.</param>
+/// <param name="Audio">-1 mutes the client's sound; -2 unmutes and restores saved volume; 0–100 sets its volume (#124).</param>
+/// <param name="MuteAllAudio">Mute all clients' game audio (#124).</param>
+/// <param name="UnmuteAllAudio">Unmute all clients and restore each saved volume (#124).</param>
 public sealed record ThumbnailMenuActions(Action EditLabel, Action<int> Mute, Action<string?> EndSnooze, Action<int> Audio,
-    Action OpenSettings, Action<string> CopyText, Action<string> OpenLink, Action CloseClient, Action? EndFrozen = null);
+    Action OpenSettings, Action<string> CopyText, Action<string> OpenLink, Action CloseClient, Action? EndFrozen = null,
+    Action? MuteAllAudio = null, Action? UnmuteAllAudio = null);
 
 /// <summary>A thumbnail's right-click menu, with the Windows menu's items and order (Views/ThumbnailMenu): the character and
 /// system as a caption, Edit label…, Mute alerts ›, Snoozed alerts ›, Game volume ›, Open ‹character›'s settings, the lookup
@@ -86,7 +90,7 @@ public static class ThumbnailMenu
             items.Add(snoozed);
         }
 
-        items.Add(Volume(state.Volume, act.Audio));
+        items.Add(Volume(state.Volume, state.AudioMuted, act.Audio, act.MuteAllAudio, act.UnmuteAllAudio));
 
         if (character)
             items.Add(Item(string.Format(T("L.Ctx.OpenSettingsFmt", "Open {0}'s settings"), shownName), act.OpenSettings));
@@ -143,28 +147,34 @@ public static class ThumbnailMenu
             : string.Format(T("L.Snooze.MinsLeftFmt", "{0} · {1} min left"), name, Math.Max(1, (int)Math.Ceiling((snooze.UntilUtc - utcNow).TotalMinutes)));
     }
 
-    /// <summary>Game volume › with a slider, Mute and 100% (unmute). A drag sets the volume once the slider rests for a
-    /// moment (each change asks the sound server, so not at every pixel of the drag).</summary>
-    private static MenuItem Volume(int volume, Action<int> audio)
+    /// <summary>Game volume › with a slider, Mute / Unmute, 100%, and Mute/Unmute all (#124). A drag sets the volume
+    /// once the slider rests for a moment (each change asks the sound server, so not at every pixel of the drag).</summary>
+    private static MenuItem Volume(int volume, bool muted, Action<int> audio, Action? muteAll, Action? unmuteAll)
     {
         volume = Math.Clamp(volume, 0, 100);
-        string Text(int v) => string.Format(T("L.Ctx.AudioFmt", "Game volume: {0}%"), v);
-        var item = new MenuItem { Header = Text(volume) };
-        var slider = new Slider { Minimum = 0, Maximum = 100, Value = volume, Width = 176, TickFrequency = 1, IsSnapToTickEnabled = true, Margin = new Thickness(4, 0) };
+        string Text(int v, bool m) => m
+            ? T("L.Ctx.AudioMutedLabel", "Game volume: Muted")
+            : string.Format(T("L.Ctx.AudioFmt", "Game volume: {0}%"), v);
+        var item = new MenuItem { Header = Text(volume, muted) };
+        var slider = new Slider { Minimum = 0, Maximum = 100, Value = muted ? 0 : volume, Width = 176, TickFrequency = 1, IsSnapToTickEnabled = true, Margin = new Thickness(4, 0) };
         int pending = volume;
         var rest = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(200) };
         rest.Tick += (_, _) => { rest.Stop(); audio(pending); };
         Ui.Watch(slider, Avalonia.Controls.Primitives.RangeBase.ValueProperty, v =>
         {
             pending = (int)v;
-            item.Header = Text(pending);
+            item.Header = Text(pending, false);
             rest.Stop();
             rest.Start();
         });
         item.Items.Add(new MenuItem { Header = slider, StaysOpenOnClick = true });
         item.Items.Add(new Separator());
-        item.Items.Add(Item(T("L.Ctx.AudioMute", "Mute"), () => { rest.Stop(); audio(-1); }));
-        item.Items.Add(Item(T("L.Ctx.Audio100", "100% (unmute)"), () => { rest.Stop(); audio(100); }));
+        if (!muted) item.Items.Add(Item(T("L.Ctx.AudioMute", "Mute"), () => { rest.Stop(); audio(-1); }));
+        if (muted) item.Items.Add(Item(T("L.Ctx.AudioUnmute", "Unmute"), () => { rest.Stop(); audio(-2); }));
+        item.Items.Add(Item(T("L.Ctx.Audio100", "100%"), () => { rest.Stop(); audio(100); }));
+        item.Items.Add(new Separator());
+        item.Items.Add(Item(T("L.Ctx.AudioMuteAll", "Mute all clients"), () => { rest.Stop(); muteAll?.Invoke(); }));
+        item.Items.Add(Item(T("L.Ctx.AudioUnmuteAll", "Unmute all clients"), () => { rest.Stop(); unmuteAll?.Invoke(); }));
         return item;
     }
 

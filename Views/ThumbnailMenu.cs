@@ -29,7 +29,10 @@ public static class ThumbnailCommands
     public const string Audio = "thumb.audio";
     public const string AudioSlider = "thumb.audioSlider";
     public const string AudioMute = "thumb.audioMute";
+    public const string AudioUnmute = "thumb.audioUnmute";
     public const string Audio100 = "thumb.audio100";
+    public const string AudioMuteAll = "thumb.audioMuteAll";
+    public const string AudioUnmuteAll = "thumb.audioUnmuteAll";
     public const string OpenSettings = "thumb.openSettings";
     public const string CloseClient = "thumb.closeClient";
     /// <summary>End this frozen client… (IDEAS #22): shown only while the thumbnail says Not responding.</summary>
@@ -53,6 +56,8 @@ public sealed record ThumbnailMenuState(string CharacterName, string? SystemName
     public DateTime UtcNow { get; init; } = DateTime.UtcNow;
     /// <summary>The thumbnail says Not responding (IDEAS #22).</summary>
     public bool Frozen { get; init; }
+    /// <summary>Whether this client's game audio is muted (#124).</summary>
+    public bool AudioMuted { get; init; }
 }
 
 /// <summary>A thumbnail's right-click menu (Plan 4, the F2 reference): the character and system as a caption, Edit
@@ -69,9 +74,11 @@ public sealed class ThumbnailMenu : IDisposable
     public const int LongestTimedMuteMinutes = 60;
 
     private readonly Action<int> _audio;
+    private readonly Action _muteAllAudio, _unmuteAllAudio;
     private readonly List<(ToolStripItem Item, string Key, string English)> _labels = new();
     private readonly ToolStripLabel _header;
     private readonly ToolStripMenuItem _mute, _volume, _openSettings, _snoozed, _endFrozen;
+    private readonly ToolStripMenuItem _audioMute, _audioUnmute, _audio100;
     private readonly Action<string?> _endSnooze;
     private readonly Action<string> _openUrl, _copyText;
     private readonly Func<string, long?> _characterId;
@@ -85,7 +92,7 @@ public sealed class ThumbnailMenu : IDisposable
 
     /// <param name="editLabel">Edit label… (ThumbnailWindow.LabelEditRequested).</param>
     /// <param name="mute">Minutes to mute alerts: &gt;0 for that long, int.MaxValue until unmuted, 0 to unmute.</param>
-    /// <param name="audio">-1 mutes the client; 0–100 sets its volume.</param>
+    /// <param name="audio">-1 mutes the client; -2 unmutes and restores its saved volume; 0–100 sets its volume (#124).</param>
     /// <param name="openSettings">Open ‹character›'s settings (D6).</param>
     /// <param name="closeClient">Close client.</param>
     /// <param name="endSnooze">Ends one snoozed event of this character (its key), or all of them (null) (IDEAS #30).</param>
@@ -94,10 +101,12 @@ public sealed class ThumbnailMenu : IDisposable
     /// <param name="copyText">Copies the system's name; default: the clipboard.</param>
     /// <param name="characterId">The character's ID by name, for the zKillboard and EveWho pages; default: the saved name cache.</param>
     /// <param name="jumpCalibration">The Jump Drive Calibration level of Open range on Dotlan ›, read at each click; default: the setting.</param>
+    /// <param name="muteAllAudio">Mute all clients' game audio (#124).</param>
+    /// <param name="unmuteAllAudio">Unmute all clients and restore each saved volume (#124).</param>
     public ThumbnailMenu(Action editLabel, Action<int> mute, Action<int> audio, Action openSettings, Action closeClient,
         Action<string?>? endSnooze = null, Action? endFrozen = null,
         Action<string>? openUrl = null, Action<string>? copyText = null, Func<string, long?>? characterId = null,
-        Func<int>? jumpCalibration = null)
+        Func<int>? jumpCalibration = null, Action? muteAllAudio = null, Action? unmuteAllAudio = null)
     {
         _jumpCalibration = jumpCalibration ?? (() => DiagnosticsService.GlobalSettings?.DotlanJumpCalibration ?? 5);
         _endSnooze = endSnooze ?? (_ => { });
@@ -105,6 +114,8 @@ public sealed class ThumbnailMenu : IDisposable
         _copyText = copyText ?? (text => ClipboardText.Set(text));
         _characterId = characterId ?? (name => LookupLinks.CharacterId(DiagnosticsService.GlobalSettings?.EveManager?.CharNameCache, name));
         _audio = audio;
+        _muteAllAudio = muteAllAudio ?? (() => { });
+        _unmuteAllAudio = unmuteAllAudio ?? (() => { });
         Strip = new ContextMenuStrip();
         FluentMenu.Style(Strip, showIcons: false);
 
@@ -151,8 +162,15 @@ public sealed class ThumbnailMenu : IDisposable
         };
         _volume.DropDownItems.Add(new ToolStripControlHost(_slider) { Name = ThumbnailCommands.AudioSlider, AutoSize = false, Width = 182, Height = 34 });
         _volume.DropDownItems.Add(new ToolStripSeparator());
-        _volume.DropDownItems.Add(Item(ThumbnailCommands.AudioMute, "L.Ctx.AudioMute", "Mute", () => _audio(-1)));
-        _volume.DropDownItems.Add(Item(ThumbnailCommands.Audio100, "L.Ctx.Audio100", "100% (unmute)", () => _audio(100)));
+        _audioMute = Item(ThumbnailCommands.AudioMute, "L.Ctx.AudioMute", "Mute", () => _audio(-1));
+        _audioUnmute = Item(ThumbnailCommands.AudioUnmute, "L.Ctx.AudioUnmute", "Unmute", () => _audio(-2));
+        _audio100 = Item(ThumbnailCommands.Audio100, "L.Ctx.Audio100", "100%", () => _audio(100));
+        _volume.DropDownItems.Add(_audioMute);
+        _volume.DropDownItems.Add(_audioUnmute);
+        _volume.DropDownItems.Add(_audio100);
+        _volume.DropDownItems.Add(new ToolStripSeparator());
+        _volume.DropDownItems.Add(Item(ThumbnailCommands.AudioMuteAll, "L.Ctx.AudioMuteAll", "Mute all clients", () => _muteAllAudio()));
+        _volume.DropDownItems.Add(Item(ThumbnailCommands.AudioUnmuteAll, "L.Ctx.AudioUnmuteAll", "Unmute all clients", () => _unmuteAllAudio()));
         Strip.Items.Add(_volume);
 
         _openSettings = Item(ThumbnailCommands.OpenSettings, null, "", openSettings);
@@ -224,9 +242,11 @@ public sealed class ThumbnailMenu : IDisposable
 
         int volume = Math.Clamp(state.Volume, 0, 100);
         _settingSlider = true;
-        _slider.Value = volume;
+        _slider.Value = state.AudioMuted ? 0 : volume;
         _settingSlider = false;
-        ShowVolume(volume);
+        ShowVolume(volume, state.AudioMuted);
+        _audioMute.Available = !state.AudioMuted;
+        _audioUnmute.Available = state.AudioMuted;
 
         _endFrozen.Available = state.Frozen;
         _openSettings.Available = character;
@@ -294,8 +314,10 @@ public sealed class ThumbnailMenu : IDisposable
 
     public void Dispose() => Strip.Dispose();
 
-    private void ShowVolume(int volume) =>
-        _volume.Text = string.Format(LocalizationService.Str("L.Ctx.AudioFmt", "Game volume: {0}%"), volume);
+    private void ShowVolume(int volume, bool muted = false) =>
+        _volume.Text = muted
+            ? LocalizationService.Str("L.Ctx.AudioMutedLabel", "Game volume: Muted")
+            : string.Format(LocalizationService.Str("L.Ctx.AudioFmt", "Game volume: {0}%"), volume);
 
     private ToolStripMenuItem Item(string name, string? key, string english, Action? click)
     {

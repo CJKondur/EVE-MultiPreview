@@ -62,6 +62,8 @@ public class AhkConfigRoot
         s.UndoLayoutHotkey = g.UndoLayoutHotkey ?? "";
         s.RedoLayoutHotkey = g.RedoLayoutHotkey ?? "";
         s.CloseAllClientsHotkey = g.CloseAllClientsHotkey ?? "";
+        s.MuteAllClientsHotkey = g.MuteAllClientsHotkey ?? "";
+        s.UnmuteAllClientsHotkey = g.UnmuteAllClientsHotkey ?? "";
         s.PreviousClientHotkey = g.PreviousClientHotkey ?? "";
         s.GoToLastAlertHotkey = g.GoToLastAlertHotkey ?? "";
         s.HideStatsOnLostFocus = g.HideStatsOnLostFocus != 0;
@@ -108,9 +110,8 @@ public class AhkConfigRoot
         s.EnableDebugLogging_DWM = g.EnableDebugLogging_DWM != 0;
         s.EnableDebugLogging_Alerts = g.EnableDebugLogging_Alerts != 0;
 
-        // Alert settings
+        // Alert settings (PveMode / EnlargeOnAlert* move onto each profile below — #124)
 
-        s.PveMode = g.PVEMode != 0;
         s.EnableAlertSounds = g.EnableAlertSounds != 0;
         s.AlertSoundVolume = g.AlertSoundVolume;
         s.DoNotDisturbHotkey = g.DoNotDisturbHotkey ?? "";
@@ -128,11 +129,13 @@ public class AhkConfigRoot
         s.SpeechVoices = g.SpeechVoices ?? "";
         s.WindowsNotifications = g.WindowsNotifications != 0;
         s.WindowsNotificationsFrom = g.WindowsNotificationsFrom;
-        s.EnlargeOnAlert = g.EnlargeOnAlert != 0;
-        s.EnlargeOnAlertFrom = g.EnlargeOnAlertFrom;
-        s.EnlargeOnAlertPercent = g.EnlargeOnAlertPercent;
-        s.EnlargeOnAlertSeconds = g.EnlargeOnAlertSeconds;
         s.GroupAlertProfiles = g.GroupAlertProfiles ?? "";
+        // Keep global values for seeding profiles that predate per-profile keys (#124).
+        bool globalPve = g.PVEMode != 0;
+        bool globalEnlarge = g.EnlargeOnAlert != 0;
+        int globalEnlargeFrom = g.EnlargeOnAlertFrom;
+        int globalEnlargePercent = g.EnlargeOnAlertPercent;
+        int globalEnlargeSeconds = g.EnlargeOnAlertSeconds;
         s.GroupAlertSounds = g.GroupAlertSounds ?? "";
         s.DpsAlertThreshold = g.DpsAlertThreshold;
         s.DpsAlertSeconds = g.DpsAlertSeconds;
@@ -343,6 +346,20 @@ public class AhkConfigRoot
                 profile.InactiveClientBorderColor = ts.InactiveClientBorderColor ?? "#8A8A8A";
                 profile.NotLoggedInIndicator = ts.NotLoggedInIndicator ?? "text";
                 profile.NotLoggedInColor = ts.NotLoggedInColor ?? "#555555";
+                // Per-profile PvE / enlarge (#124): profile keys win; older files seed from global_Settings.
+                profile.PveMode = ts.PVEMode.HasValue ? ts.PVEMode.Value != 0 : globalPve;
+                profile.EnlargeOnAlert = ts.EnlargeOnAlert.HasValue ? ts.EnlargeOnAlert.Value != 0 : globalEnlarge;
+                profile.EnlargeOnAlertFrom = ts.EnlargeOnAlertFrom ?? globalEnlargeFrom;
+                profile.EnlargeOnAlertPercent = ts.EnlargeOnAlertPercent ?? globalEnlargePercent;
+                profile.EnlargeOnAlertSeconds = ts.EnlargeOnAlertSeconds ?? globalEnlargeSeconds;
+            }
+            else
+            {
+                profile.PveMode = globalPve;
+                profile.EnlargeOnAlert = globalEnlarge;
+                profile.EnlargeOnAlertFrom = globalEnlargeFrom;
+                profile.EnlargeOnAlertPercent = globalEnlargePercent;
+                profile.EnlargeOnAlertSeconds = globalEnlargeSeconds;
             }
 
             // Client Settings (per-profile sub-object)
@@ -430,6 +447,8 @@ public class AhkConfigRoot
         g.UndoLayoutHotkey = s.UndoLayoutHotkey;
         g.RedoLayoutHotkey = s.RedoLayoutHotkey;
         g.CloseAllClientsHotkey = s.CloseAllClientsHotkey;
+        g.MuteAllClientsHotkey = s.MuteAllClientsHotkey;
+        g.UnmuteAllClientsHotkey = s.UnmuteAllClientsHotkey;
         g.PreviousClientHotkey = s.PreviousClientHotkey;
         g.GoToLastAlertHotkey = s.GoToLastAlertHotkey;
         g.HideStatsOnLostFocus = s.HideStatsOnLostFocus ? 1 : 0;
@@ -472,7 +491,9 @@ public class AhkConfigRoot
 
         // Alert
 
-        g.PVEMode = s.PveMode ? 1 : 0;
+        // PVEMode / EnlargeOnAlert* live only on each profile now (#124). Left at defaults on
+        // global_Settings so a scalar settings edit does not also rewrite the legacy keys.
+        g.PVEMode = 0;
         g.EnableAlertSounds = s.EnableAlertSounds ? 1 : 0;
         g.AlertSoundVolume = s.AlertSoundVolume;
         g.DoNotDisturbHotkey = s.DoNotDisturbHotkey;
@@ -490,10 +511,11 @@ public class AhkConfigRoot
         g.SpeechVoices = s.SpeechVoices;
         g.WindowsNotifications = s.WindowsNotifications ? 1 : 0;
         g.WindowsNotificationsFrom = s.WindowsNotificationsFrom;
-        g.EnlargeOnAlert = s.EnlargeOnAlert ? 1 : 0;
-        g.EnlargeOnAlertFrom = s.EnlargeOnAlertFrom;
-        g.EnlargeOnAlertPercent = s.EnlargeOnAlertPercent;
-        g.EnlargeOnAlertSeconds = s.EnlargeOnAlertSeconds;
+        // EnlargeOnAlert* live only on each profile now (#124); leave global defaults alone.
+        g.EnlargeOnAlert = 0;
+        g.EnlargeOnAlertFrom = 0;
+        g.EnlargeOnAlertPercent = 200;
+        g.EnlargeOnAlertSeconds = 5;
         g.GroupAlertProfiles = s.GroupAlertProfiles;
         g.GroupAlertSounds = s.GroupAlertSounds;
         g.DpsAlertThreshold = s.DpsAlertThreshold;
@@ -693,6 +715,11 @@ public class AhkConfigRoot
                 InactiveClientBorderColor = profile.InactiveClientBorderColor,
                 NotLoggedInIndicator = profile.NotLoggedInIndicator,
                 NotLoggedInColor = profile.NotLoggedInColor,
+                PVEMode = profile.PveMode ? 1 : 0,
+                EnlargeOnAlert = profile.EnlargeOnAlert ? 1 : 0,
+                EnlargeOnAlertFrom = profile.EnlargeOnAlertFrom,
+                EnlargeOnAlertPercent = profile.EnlargeOnAlertPercent,
+                EnlargeOnAlertSeconds = profile.EnlargeOnAlertSeconds,
             };
 
             // Client Settings sub-object
@@ -1004,6 +1031,23 @@ public class AhkThumbnailSettings
 
     [JsonPropertyName("NotLoggedInColor")]
     public string? NotLoggedInColor { get; set; } = "#555555";
+
+    /// <summary>PvE Mode for this profile (#124). Null = not in the file; load seeds from global_Settings.</summary>
+    [JsonPropertyName("PVEMode")]
+    public int? PVEMode { get; set; }
+
+    /// <summary>Enlarge on alert for this profile (#124). Null = seed from global_Settings.</summary>
+    [JsonPropertyName("EnlargeOnAlert")]
+    public int? EnlargeOnAlert { get; set; }
+
+    [JsonPropertyName("EnlargeOnAlertFrom")]
+    public int? EnlargeOnAlertFrom { get; set; }
+
+    [JsonPropertyName("EnlargeOnAlertPercent")]
+    public int? EnlargeOnAlertPercent { get; set; }
+
+    [JsonPropertyName("EnlargeOnAlertSeconds")]
+    public int? EnlargeOnAlertSeconds { get; set; }
 }
 
 // ── AHK Client Settings (per-profile sub-object) ──────────────────
@@ -1193,6 +1237,14 @@ public class AhkGlobalSettings
 
     [JsonPropertyName("CloseAllClientsHotkey")]
     public string? CloseAllClientsHotkey { get; set; } = "";
+
+    /// <summary>Mute all clients' game audio (#124). Empty / missing = unbound.</summary>
+    [JsonPropertyName("MuteAllClientsHotkey")]
+    public string? MuteAllClientsHotkey { get; set; } = "";
+
+    /// <summary>Unmute all clients and restore each saved volume (#124). Empty / missing = unbound.</summary>
+    [JsonPropertyName("UnmuteAllClientsHotkey")]
+    public string? UnmuteAllClientsHotkey { get; set; } = "";
 
     // IDEAS batch 5 (Plan 9), new after 2.3.42: a file without it loads the key unbound.
     [JsonPropertyName("PreviousClientHotkey")]

@@ -688,6 +688,8 @@
     <sys:String x:Key="L.Tray.RestorePositions">恢复位置</sys:String>
     <sys:String x:Key="L.Tray.SnapToSlots">吸附到槽位</sys:String>
     <sys:String x:Key="L.Tray.CloseAll">关闭所有 EVE 客户端…</sys:String>
+    <sys:String x:Key="L.Tray.MuteAllAudio">Mute all clients</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Tray.UnmuteAllAudio">Unmute all clients</sys:String> <!-- draft -->
     <sys:String x:Key="L.Tray.PiP">第二缩略图</sys:String> <!-- draft -->
     <sys:String x:Key="L.Tray.Exit">退出 MultiPreview</sys:String> <!-- draft -->
     <sys:String x:Key="L.Tray.PosSaved">客户端位置已保存</sys:String>
@@ -708,7 +710,7 @@
     <sys:String x:Key="L.Ctx.MutedMinsLeft">警报已静音（剩余 {0} 分钟）</sys:String> <!-- draft -->
     <sys:String x:Key="L.Ctx.AudioFmt">游戏音量：{0}%</sys:String> <!-- draft -->
     <sys:String x:Key="L.Ctx.AudioMute">静音</sys:String>
-    <sys:String x:Key="L.Ctx.Audio100">100%（取消静音）</sys:String>
+    <sys:String x:Key="L.Ctx.Audio100">100%</sys:String>
     <sys:String x:Key="L.AlertEvt.regroup">重新集合</sys:String>
     <sys:String x:Key="L.AlertEvt.follow_warp">舰队跃迁</sys:String>
     <sys:String x:Key="L.AlertEvt.mine_module_stopped">采矿器已停止</sys:String>
@@ -725,6 +727,10 @@
     <sys:String x:Key="L.Alerts.SteadyTip">警报边框常亮而不闪烁</sys:String>
     <sys:String x:Key="L.Alerts.Steady">常亮</sys:String>
     <sys:String x:Key="L.Msg.CloseAllConfirm">立即结束全部 {0} 个 EVE 客户端？</sys:String>
+        <sys:String x:Key="L.Ctx.AudioMutedLabel">Game volume: Muted</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Ctx.AudioUnmute">Unmute</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Ctx.AudioMuteAll">Mute all clients</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Ctx.AudioUnmuteAll">Unmute all clients</sys:String> <!-- draft -->
     <sys:String x:Key="L.Ctx.CloseClient">关闭客户端</sys:String>
 
     <!-- ══ Settings window (rework): shared strings ══ -->
@@ -1137,6 +1143,10 @@
     <sys:String x:Key="L.S.clients.hotkeys.profilePrevious">上一个配置文件</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.clients.hotkeys.closeAll">关闭所有客户端</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.clients.hotkeys.closeAll.Desc">确认一次后，结束 MultiPreview 正在跟踪的每个 EVE 客户端。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.clients.hotkeys.muteAll">Mute all clients</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.clients.hotkeys.muteAll.Desc">Mutes every client's game audio. Each client's saved volume is kept so unmute can restore it.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.clients.hotkeys.unmuteAll">Unmute all clients</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.clients.hotkeys.unmuteAll.Desc">Unmutes every client and puts each one back to the volume it had before it was muted.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.clients.hotkeys.check">冲突检查</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.clients.hotkeys.conflicts">被重复使用的按键</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.clients.hotkeys.conflicts.Desc">随着你更改按键而更新。有意共用一个按键的角色不会列出。</sys:String> <!-- draft -->
@@ -2679,6 +2689,9 @@
     <sys:String x:Key="L.Msg.AlertsMuted">{0}：🔇 警报已静音</sys:String> <!-- draft -->
     <sys:String x:Key="L.Msg.AlertsMutedMins">{0}：🔇 警报已静音（{1} 分钟）</sys:String> <!-- draft -->
     <sys:String x:Key="L.Msg.AudioMuted">{0}：音频已静音</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Msg.AudioUnmuted">{0}: audio unmuted</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Msg.AudioMutedAll">All clients muted</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Msg.AudioUnmutedAll">All clients unmuted</sys:String> <!-- draft -->
     <sys:String x:Key="L.Stats.Waiting">正在等待数据…</sys:String> <!-- draft -->
     <sys:String x:Key="L.Thumb.NotLoggedIn">未登录</sys:String> <!-- draft -->
     <sys:String x:Key="L.Hud.CarriedKeysTip">带过去的按键：携带选项正在传给你的客户端的、当前按住的按键。拖动可移动。</sys:String> <!-- draft -->

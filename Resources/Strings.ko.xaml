@@ -672,6 +672,8 @@
     <sys:String x:Key="L.Tray.RestorePositions">위치 복원</sys:String>
     <sys:String x:Key="L.Tray.SnapToSlots">슬롯에 맞추기</sys:String>
     <sys:String x:Key="L.Tray.CloseAll">모든 EVE 클라이언트 닫기…</sys:String>
+    <sys:String x:Key="L.Tray.MuteAllAudio">Mute all clients</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Tray.UnmuteAllAudio">Unmute all clients</sys:String> <!-- draft -->
     <sys:String x:Key="L.Tray.PiP">보조 썸네일</sys:String> <!-- draft -->
     <sys:String x:Key="L.Tray.Exit">MultiPreview 종료</sys:String> <!-- draft -->
     <sys:String x:Key="L.Tray.PosSaved">클라이언트 위치가 저장되었어요</sys:String>
@@ -692,7 +694,7 @@
     <sys:String x:Key="L.Ctx.MutedMinsLeft">경보 음소거됨 ({0}분 남음)</sys:String> <!-- draft -->
     <sys:String x:Key="L.Ctx.AudioFmt">게임 음량: {0}%</sys:String> <!-- draft -->
     <sys:String x:Key="L.Ctx.AudioMute">음소거</sys:String>
-    <sys:String x:Key="L.Ctx.Audio100">100% (음소거 해제)</sys:String>
+    <sys:String x:Key="L.Ctx.Audio100">100%</sys:String>
     <sys:String x:Key="L.AlertEvt.regroup">재집결</sys:String>
     <sys:String x:Key="L.AlertEvt.follow_warp">함대 워프</sys:String>
     <sys:String x:Key="L.AlertEvt.mine_module_stopped">채굴기 정지</sys:String>
@@ -709,6 +711,10 @@
     <sys:String x:Key="L.Alerts.SteadyTip">경보 테두리를 깜박이지 않고 고정 표시</sys:String>
     <sys:String x:Key="L.Alerts.Steady">고정</sys:String>
     <sys:String x:Key="L.Msg.CloseAllConfirm">EVE 클라이언트 {0}개를 지금 모두 종료할까요?</sys:String>
+        <sys:String x:Key="L.Ctx.AudioMutedLabel">Game volume: Muted</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Ctx.AudioUnmute">Unmute</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Ctx.AudioMuteAll">Mute all clients</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Ctx.AudioUnmuteAll">Unmute all clients</sys:String> <!-- draft -->
     <sys:String x:Key="L.Ctx.CloseClient">클라이언트 닫기</sys:String>
     <!-- ══ Settings window (rework): shared strings ══ -->
     <sys:String x:Key="L.S.Err.NotANumber">숫자를 입력하세요.</sys:String> <!-- draft -->
@@ -1120,6 +1126,10 @@
     <sys:String x:Key="L.S.clients.hotkeys.profilePrevious">이전 프로필</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.clients.hotkeys.closeAll">모든 클라이언트 닫기</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.clients.hotkeys.closeAll.Desc">한 번 확인한 뒤 MultiPreview가 추적하는 모든 EVE 클라이언트를 종료해요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.clients.hotkeys.muteAll">Mute all clients</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.clients.hotkeys.muteAll.Desc">Mutes every client's game audio. Each client's saved volume is kept so unmute can restore it.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.clients.hotkeys.unmuteAll">Unmute all clients</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.clients.hotkeys.unmuteAll.Desc">Unmutes every client and puts each one back to the volume it had before it was muted.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.clients.hotkeys.check">충돌 검사</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.clients.hotkeys.conflicts">두 번 사용된 키</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.clients.hotkeys.conflicts.Desc">키를 바꾸면 갱신돼요. 의도적으로 키를 공유하는 캐릭터는 표시되지 않아요.</sys:String> <!-- draft -->
@@ -2662,6 +2672,9 @@
     <sys:String x:Key="L.Msg.AlertsMuted">{0}: 🔇 경보를 음소거했어요</sys:String> <!-- draft -->
     <sys:String x:Key="L.Msg.AlertsMutedMins">{0}: 🔇 경보를 {1}분 동안 음소거했어요</sys:String> <!-- draft -->
     <sys:String x:Key="L.Msg.AudioMuted">{0}: 오디오를 음소거했어요</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Msg.AudioUnmuted">{0}: audio unmuted</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Msg.AudioMutedAll">All clients muted</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Msg.AudioUnmutedAll">All clients unmuted</sys:String> <!-- draft -->
     <sys:String x:Key="L.Stats.Waiting">데이터를 기다리는 중…</sys:String> <!-- draft -->
     <sys:String x:Key="L.Thumb.NotLoggedIn">로그인 안 됨</sys:String> <!-- draft -->
     <sys:String x:Key="L.Hud.CarriedKeysTip">넘겨지는 키: 넘기기 옵션이 클라이언트에 전달하고 있는, 누르고 있는 키예요. 끌어서 이동해요.</sys:String> <!-- draft -->

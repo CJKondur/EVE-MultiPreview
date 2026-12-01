@@ -39,6 +39,29 @@
                        VerticalAlignment="Center"/>
         </Border>
 
+        <!-- Game-audio muted mark (#124) — small badge in the bottom-LEFT corner so it
+             stays clear of the exclusion badge (top-left) and alert count (top-right). -->
+        <Border x:Name="AudioMutedBadge"
+                Width="20" Height="20"
+                CornerRadius="10"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Bottom"
+                Margin="4,0,0,4"
+                Background="#FF333333"
+                BorderBrush="White"
+                BorderThickness="1"
+                Visibility="Collapsed"
+                IsHitTestVisible="False">
+            <Border.Effect>
+                <DropShadowEffect ShadowDepth="1" BlurRadius="3" Opacity="0.9" Color="Black"/>
+            </Border.Effect>
+            <TextBlock Text="🔇"
+                       Foreground="White"
+                       FontSize="11"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+        </Border>
+
         <StackPanel x:Name="TextOverlayPanel"
                     VerticalAlignment="Top"
                     HorizontalAlignment="Left"

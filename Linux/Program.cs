@@ -636,7 +636,7 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
     {
         ResetThumbnails();
         BindHotkeys();
-        _alerts?.Reapply();   // App's ApplyAlertSwitches: the new profile's groups decide the group alert switches and sounds
+        _alerts?.Reapply();   // App's ApplyAlertSwitches + #124 PvE Mode (Reapply pushes S.PveMode to the log monitor)
         // App's ProfileSwitched: with "Remember client positions" on, every running client goes where the new profile keeps it.
         // Fixed slots win (App's ProfileSwitched: ApplyAllClientSlots, else RestoreAllClientPositions).
         if (S.ClientPositionMode == 3) ApplyAllClientSlots();
@@ -1014,6 +1014,8 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
         keys.Add((S.ProfileCycleForwardHotkey, () => CycleProfile(true)));
         keys.Add((S.ProfileCycleBackwardHotkey, () => CycleProfile(false)));
         keys.Add((S.CloseAllClientsHotkey, CloseAllClients));
+        keys.Add((S.MuteAllClientsHotkey, MuteAllGameAudio));
+        keys.Add((S.UnmuteAllClientsHotkey, UnmuteAllGameAudio));
         keys.Add((S.OpenSettingsHotkey, OpenSettings));
         keys.Add((S.HotkeySheetHotkey, ToggleHotkeySheet));   // S6: IDEAS #16
         keys.Add((S.QuickSwitchHotkey, () =>   // S8: Plan 4's wheel (HotkeyService: QuickSwitchHotkey); a failure is logged, as on Windows
@@ -1203,6 +1205,8 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
     /// on at the last tick (switched off: every client is unmuted, as ReapplySettings did).</summary>
     private uint _soloWindow;
     private bool _soloOn;
+    /// <summary>Characters the player muted from Game volume › (session-only). Survives auto-solo (#124).</summary>
+    private readonly HashSet<string> _audioMutedChars = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>At every tick: with "Only the client in front plays sound" on, a client that comes to the front is the one
     /// unmuted and every other client is muted; with "Mute every client when none is in front" too, a program other than EVE
@@ -1211,7 +1215,13 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
     {
         if (!S.AutoSoloClientAudio)
         {
-            if (_soloOn) foreach (var thumb in _thumbs.Values) ClientVolume.SetMute(_clients.Pid(thumb.Client.Window), false);
+            if (_soloOn)
+            {
+                foreach (var thumb in _thumbs.Values)
+                    if (!_audioMutedChars.Contains(thumb.Client.Character))
+                        ClientVolume.SetMute(_clients.Pid(thumb.Client.Window), false);
+                ReapplyUserAudioMutes();
+            }
             _soloOn = false;
             _soloWindow = 0;
             return;
@@ -1231,11 +1241,22 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
         }
     }
 
-    /// <summary>The solo client unmuted, every other one muted (asked again every 10 s: a client's sound stream starts late).</summary>
+    /// <summary>The solo client unmuted, every other one muted (asked again every 10 s: a client's sound stream starts late).
+    /// Player mutes stay muted (#124).</summary>
     private void ApplySolo()
     {
         foreach (var thumb in _thumbs.Values)
-            ClientVolume.SetMute(_clients.Pid(thumb.Client.Window), thumb.Client.Window != _soloWindow);
+        {
+            bool userMuted = _audioMutedChars.Contains(thumb.Client.Character);
+            ClientVolume.SetMute(_clients.Pid(thumb.Client.Window), userMuted || thumb.Client.Window != _soloWindow);
+        }
+    }
+
+    private void ReapplyUserAudioMutes()
+    {
+        foreach (var thumb in _thumbs.Values)
+            if (_audioMutedChars.Contains(thumb.Client.Character))
+                ClientVolume.SetMute(_clients.Pid(thumb.Client.Window), true);
     }
 
     /// <summary>App's CycleWrapped: the wrap-around sound, held by do-not-disturb (critical alerts or not), at the alert volume.</summary>
@@ -2067,7 +2088,8 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
         var character = thumb.Client.Character;
         var state = new ThumbnailMenuState(character, _alerts.SystemOf(character), _alerts.Mutes.Until(character),
             _alerts.Snoozes.Of(character), Volume(character), LookupLinks.CharacterId(S.EveManager?.CharNameCache, character),
-            Frozen: _clientWatch.IsHung((IntPtr)thumb.Client.Window), JumpCalibration: S.DotlanJumpCalibration);
+            Frozen: _clientWatch.IsHung((IntPtr)thumb.Client.Window), JumpCalibration: S.DotlanJumpCalibration,
+            AudioMuted: _audioMutedChars.Contains(character));
         var menu = ThumbnailMenu.Build(state, new ThumbnailMenuActions(
             EditLabel: () => EditLabel(character),
             Mute: minutes => Mute(character, minutes),
@@ -2077,7 +2099,9 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
             CopyText: text => _ = thumb.Clipboard?.SetTextAsync(text),
             OpenLink: OpenLink,
             CloseClient: () => CloseClient(thumb.Client),
-            EndFrozen: () => EndFrozenClient(thumb.Client)), DateTime.UtcNow);
+            EndFrozen: () => EndFrozenClient(thumb.Client),
+            MuteAllAudio: MuteAllGameAudio,
+            UnmuteAllAudio: UnmuteAllGameAudio), DateTime.UtcNow);
         menu.Closed += (_, _) => { if (_menu == menu) _menu = null; };
         _menu = menu;   // while it is open no thumbnail is enlarged for an alert, this one included (MenuOpen, at the next tick)
         menu.Open(thumb);
@@ -2132,31 +2156,73 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
     /// <summary>The client's saved volume (0–100; 100 when none is saved).</summary>
     private int Volume(string character) => S.PerClientAudioVolume.TryGetValue(character, out var v) ? Math.Clamp(v, 0, 100) : 100;
 
-    /// <summary>ThumbnailManager.OnAudioRequested / SetClientVolume: -1 mutes the client's sound (not saved); 0–100 sets and
-    /// saves its volume (100 is saved as none).</summary>
+    /// <summary>ThumbnailManager.OnAudioRequested / SetClientVolume: -1 mutes; -2 unmutes and restores saved volume;
+    /// 0–100 sets and saves its volume (100 is saved as none) (#124).</summary>
     private void SetVolume(EveClient client, int code)
     {
         uint pid = _clients.Pid(client.Window);
-        if (code < 0)
+        if (code == -1)
         {
+            _audioMutedChars.Add(client.Character);
             ClientVolume.Apply(pid, -1);
             Alerts.Say(string.Format(LocalizationService.Str("L.Msg.AudioMuted", "{0}: audio muted"), StreamerMask.Name(StreamerKind.Character, client.Character)));
             return;
         }
+        if (code == -2)
+        {
+            _audioMutedChars.Remove(client.Character);
+            int restored = Volume(client.Character);
+            ClientVolume.Apply(pid, restored, KeepMuted(client.Window));
+            Alerts.Say(string.Format(LocalizationService.Str("L.Msg.AudioUnmuted", "{0}: audio unmuted"), StreamerMask.Name(StreamerKind.Character, client.Character)));
+            return;
+        }
         int percent = Math.Clamp(code, 0, 100);
+        _audioMutedChars.Remove(client.Character);
         if (percent >= 100) S.PerClientAudioVolume.Remove(client.Character);
         else S.PerClientAudioVolume[client.Character] = percent;
         _settings.SaveDelayed();
         ClientVolume.Apply(pid, percent, KeepMuted(client.Window));
     }
 
-    /// <summary>Auto-solo on: every client but the one in front stays muted when its volume is set.</summary>
-    private bool KeepMuted(uint window) => _soloOn && window != _soloWindow;
+    /// <summary>Auto-solo on: every client but the one in front stays muted when its volume is set.
+    /// Player mutes also stay muted (#124).</summary>
+    private bool KeepMuted(uint window)
+    {
+        if (_thumbs.TryGetValue(window, out var thumb) && _audioMutedChars.Contains(thumb.Client.Character)) return true;
+        return _soloOn && window != _soloWindow;
+    }
 
     /// <summary>Gives a client its saved volume (when it starts, and again now and then: its sound starts after its window).</summary>
     private void ApplyVolume(EveClient client)
     {
+        if (_audioMutedChars.Contains(client.Character))
+        {
+            ClientVolume.SetMute(_clients.Pid(client.Window), true);
+            return;
+        }
         if (S.PerClientAudioVolume.TryGetValue(client.Character, out var v) && v < 100) ClientVolume.Apply(_clients.Pid(client.Window), v, KeepMuted(client.Window));
+    }
+
+    private void MuteAllGameAudio()
+    {
+        foreach (var thumb in _thumbs.Values)
+            if (thumb.Client.Character.Length > 0)
+            {
+                _audioMutedChars.Add(thumb.Client.Character);
+                ClientVolume.Apply(_clients.Pid(thumb.Client.Window), -1);
+            }
+        Alerts.Say(LocalizationService.Str("L.Msg.AudioMutedAll", "All clients muted"));
+    }
+
+    private void UnmuteAllGameAudio()
+    {
+        _audioMutedChars.Clear();
+        foreach (var thumb in _thumbs.Values)
+        {
+            int volume = Volume(thumb.Client.Character);
+            ClientVolume.Apply(_clients.Pid(thumb.Client.Window), volume, KeepMuted(thumb.Client.Window));
+        }
+        Alerts.Say(LocalizationService.Str("L.Msg.AudioUnmutedAll", "All clients unmuted"));
     }
 
     /// <summary>A lookup link, in the browser (xdg-open), only for the three hosts LookupLinks allows, in its canonical form.</summary>
