@@ -690,6 +690,8 @@
     <sys:String x:Key="L.Tray.RestorePositions">Восстановить позиции</sys:String>
     <sys:String x:Key="L.Tray.SnapToSlots">Расставить по слотам</sys:String>
     <sys:String x:Key="L.Tray.CloseAll">Закрыть все клиенты EVE…</sys:String>
+    <sys:String x:Key="L.Tray.MuteAllAudio">Mute all clients</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Tray.UnmuteAllAudio">Unmute all clients</sys:String> <!-- draft -->
     <sys:String x:Key="L.Tray.PiP">Вторые миниатюры</sys:String> <!-- draft -->
     <sys:String x:Key="L.Tray.Exit">Выйти из MultiPreview</sys:String> <!-- draft -->
     <sys:String x:Key="L.Tray.PosSaved">Позиции клиентов сохранены</sys:String>
@@ -710,7 +712,7 @@
     <sys:String x:Key="L.Ctx.MutedMinsLeft">Оповещения отключены (осталось {0} мин)</sys:String> <!-- draft -->
     <sys:String x:Key="L.Ctx.AudioFmt">Громкость игры: {0}%</sys:String> <!-- draft -->
     <sys:String x:Key="L.Ctx.AudioMute">Без звука</sys:String>
-    <sys:String x:Key="L.Ctx.Audio100">100% (включить звук)</sys:String>
+    <sys:String x:Key="L.Ctx.Audio100">100%</sys:String>
     <sys:String x:Key="L.AlertEvt.regroup">Перегруппировка</sys:String>
     <sys:String x:Key="L.AlertEvt.follow_warp">Варп флота</sys:String>
     <sys:String x:Key="L.AlertEvt.mine_module_stopped">Бур остановлен</sys:String>
@@ -727,6 +729,10 @@
     <sys:String x:Key="L.Alerts.SteadyTip">Рамка оповещения горит постоянно, без мигания</sys:String>
     <sys:String x:Key="L.Alerts.Steady">Постоянно</sys:String>
     <sys:String x:Key="L.Msg.CloseAllConfirm">Завершить все клиенты EVE ({0}) сейчас?</sys:String>
+        <sys:String x:Key="L.Ctx.AudioMutedLabel">Game volume: Muted</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Ctx.AudioUnmute">Unmute</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Ctx.AudioMuteAll">Mute all clients</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Ctx.AudioUnmuteAll">Unmute all clients</sys:String> <!-- draft -->
     <sys:String x:Key="L.Ctx.CloseClient">Закрыть клиент</sys:String>
 
     <!-- ══ Settings window (rework): shared strings ══ -->
@@ -1139,6 +1145,10 @@
     <sys:String x:Key="L.S.clients.hotkeys.profilePrevious">Предыдущий профиль</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.clients.hotkeys.closeAll">Закрыть все клиенты</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.clients.hotkeys.closeAll.Desc">Завершает каждый клиент EVE, который отслеживает MultiPreview, после одного подтверждения.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.clients.hotkeys.muteAll">Mute all clients</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.clients.hotkeys.muteAll.Desc">Mutes every client's game audio. Each client's saved volume is kept so unmute can restore it.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.clients.hotkeys.unmuteAll">Unmute all clients</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.clients.hotkeys.unmuteAll.Desc">Unmutes every client and puts each one back to the volume it had before it was muted.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.clients.hotkeys.check">Проверка конфликтов</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.clients.hotkeys.conflicts">Клавиши, используемые дважды</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.clients.hotkeys.conflicts.Desc">Обновляется по мере изменения клавиш. Персонажи, намеренно делящие клавишу, не перечисляются.</sys:String> <!-- draft -->
@@ -2681,6 +2691,9 @@
     <sys:String x:Key="L.Msg.AlertsMuted">{0}: 🔇 Оповещения отключены</sys:String> <!-- draft -->
     <sys:String x:Key="L.Msg.AlertsMutedMins">{0}: 🔇 Оповещения отключены ({1} мин)</sys:String> <!-- draft -->
     <sys:String x:Key="L.Msg.AudioMuted">{0}: звук отключён</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Msg.AudioUnmuted">{0}: audio unmuted</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Msg.AudioMutedAll">All clients muted</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Msg.AudioUnmutedAll">All clients unmuted</sys:String> <!-- draft -->
     <sys:String x:Key="L.Stats.Waiting">Ожидание данных…</sys:String> <!-- draft -->
     <sys:String x:Key="L.Thumb.NotLoggedIn">Не в игре</sys:String> <!-- draft -->
     <sys:String x:Key="L.Hud.CarriedKeysTip">Передаваемые клавиши: удерживаемые клавиши, которые параметры передачи отправляют вашим клиентам. Перетащите, чтобы переместить.</sys:String> <!-- draft -->

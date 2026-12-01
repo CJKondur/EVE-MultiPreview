@@ -104,8 +104,12 @@ public class ThumbnailWindow : Form
     /// int.MaxValue mute until explicitly cleared.</summary>
     public event Action<ThumbnailWindow, int>? AlertMuteRequested;
 
-    /// <summary>Raised from the Audio submenu. code: -1 = mute, 0..100 = set volume %.</summary>
+    /// <summary>Raised from the Audio submenu. code: -1 = mute, -2 = unmute (restore saved volume), 0..100 = set volume % (#124).</summary>
     public event Action<ThumbnailWindow, int>? AudioRequested;
+    /// <summary>Mute all clients' game audio (#124).</summary>
+    public event Action<ThumbnailWindow>? MuteAllAudioRequested;
+    /// <summary>Unmute all clients and restore each saved volume (#124).</summary>
+    public event Action<ThumbnailWindow>? UnmuteAllAudioRequested;
 
     /// <summary>Raised by the right-click "Close client" item (#115).</summary>
     public event Action<ThumbnailWindow>? CloseClientRequested;
@@ -186,9 +190,21 @@ public class ThumbnailWindow : Form
         w > 0 && h > 0 && double.IsFinite(w) && double.IsFinite(h) && double.IsFinite(w / h) && w / h > 0 ? w / h : null;
 
     /// <summary>Current per-client audio volume (0-100) for the right-click slider.
-    /// Set by ThumbnailManager from the saved per-client volume.</summary>
+    /// Set by ThumbnailManager from the saved per-client volume. Kept while muted so unmute can restore it (#124).</summary>
     [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
     public int AudioVolume { get; set; } = 100;
+
+    /// <summary>Whether the player muted this client's game audio (#124). Drives the muted mark and menu label.</summary>
+    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+    public bool AudioMuted { get; private set; }
+
+    /// <summary>Show or hide the muted mark on the overlay (#124).</summary>
+    public void SetAudioMuted(bool muted)
+    {
+        if (AudioMuted == muted) return;
+        AudioMuted = muted;
+        _textOverlay?.SetAudioMuted(muted);
+    }
 
     // Right-click menu (v2.0.6; Fluent look and "Open ‹character›'s settings" in Plan 4): Views/ThumbnailMenu. Built on
     // the first right-click and reused; it re-reads its labels and this thumbnail's state each time it opens.
@@ -203,15 +219,18 @@ public class ThumbnailWindow : Form
             _menu ??= new ThumbnailMenu(
                 editLabel: () => LabelEditRequested?.Invoke(this),
                 mute: minutes => AlertMuteRequested?.Invoke(this, minutes),
-                audio: code => { if (code >= 0) AudioVolume = code; AudioRequested?.Invoke(this, code); },
+                audio: code => { if (code >= 0) { AudioVolume = code; SetAudioMuted(false); } AudioRequested?.Invoke(this, code); },
                 openSettings: () => SettingsRequested?.Invoke(this),
                 closeClient: () => CloseClientRequested?.Invoke(this),
                 endSnooze: key => SnoozeEndRequested?.Invoke(this, key),
-                endFrozen: () => EndFrozenRequested?.Invoke(this));
+                endFrozen: () => EndFrozenRequested?.Invoke(this),
+                muteAllAudio: () => MuteAllAudioRequested?.Invoke(this),
+                unmuteAllAudio: () => UnmuteAllAudioRequested?.Invoke(this));
             _menu.Refresh(new ThumbnailMenuState(CharacterName, SystemLookup?.Invoke(CharacterName), MutedUntilForMenu(), AudioVolume, DateTime.UtcNow)
             {
                 Snoozes = SnoozeLookup?.Invoke(CharacterName) ?? Array.Empty<EveMultiPreview.Services.EventSnooze>(),
                 Frozen = Mark == ClientMark.NotResponding,
+                AudioMuted = AudioMuted,
             });
             // IDEAS #13 (T6-I1): counted before it is shown, so that no thumbnail grows over it; taken away again when
             // it has closed (OnMenuClosed), when it did not open, and when showing it failed.

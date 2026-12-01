@@ -670,6 +670,8 @@
     <sys:String x:Key="L.Tray.RestorePositions">位置を復元</sys:String>
     <sys:String x:Key="L.Tray.SnapToSlots">スロットに配置</sys:String>
     <sys:String x:Key="L.Tray.CloseAll">すべての EVE クライアントを閉じる…</sys:String>
+    <sys:String x:Key="L.Tray.MuteAllAudio">Mute all clients</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Tray.UnmuteAllAudio">Unmute all clients</sys:String> <!-- draft -->
     <sys:String x:Key="L.Tray.PiP">セカンドサムネイル</sys:String> <!-- draft -->
     <sys:String x:Key="L.Tray.Exit">MultiPreview を終了</sys:String> <!-- draft -->
     <sys:String x:Key="L.Tray.PosSaved">クライアント位置を保存しました</sys:String>
@@ -690,7 +692,7 @@
     <sys:String x:Key="L.Ctx.MutedMinsLeft">アラートをミュート中（残り {0} 分）</sys:String> <!-- draft -->
     <sys:String x:Key="L.Ctx.AudioFmt">ゲーム音量：{0}%</sys:String> <!-- draft -->
     <sys:String x:Key="L.Ctx.AudioMute">ミュート</sys:String>
-    <sys:String x:Key="L.Ctx.Audio100">100%（ミュート解除）</sys:String>
+    <sys:String x:Key="L.Ctx.Audio100">100%</sys:String>
     <sys:String x:Key="L.AlertEvt.regroup">集合</sys:String>
     <sys:String x:Key="L.AlertEvt.follow_warp">フリートワープ</sys:String>
     <sys:String x:Key="L.AlertEvt.mine_module_stopped">採掘機停止</sys:String>
@@ -707,6 +709,10 @@
     <sys:String x:Key="L.Alerts.SteadyTip">アラート枠を点滅させずに点灯させる</sys:String>
     <sys:String x:Key="L.Alerts.Steady">点灯</sys:String>
     <sys:String x:Key="L.Msg.CloseAllConfirm">{0} 個の EVE クライアントをすべて今すぐ終了しますか？</sys:String>
+        <sys:String x:Key="L.Ctx.AudioMutedLabel">Game volume: Muted</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Ctx.AudioUnmute">Unmute</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Ctx.AudioMuteAll">Mute all clients</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Ctx.AudioUnmuteAll">Unmute all clients</sys:String> <!-- draft -->
     <sys:String x:Key="L.Ctx.CloseClient">クライアントを閉じる</sys:String>
 
     <sys:String x:Key="L.Wiki.Crop">クロップポップアップ&#x0A;═══════════════════════════&#x0A;&#x0A;クロップの機能&#x0A;────────────────────────────&#x0A;EVE クライアントごとに 1 つ以上の切り抜き&#x0A;プレビューポップアップを生成します — クライ&#x0A;アントの特定の領域（ローカルチャット、&#x0A;オーバービュー、ターゲットバー）だけを、フル&#x0A;クライアントを前面に出すことなく独自の常に&#x0A;最前面ウィンドウに表示します。&#x0A;&#x0A;マスター切り替え&#x0A;────────────────────────────&#x0A;「切り抜きプレビューポップアップを有効化」が&#x0A;グローバルのオン / オフです。オフのときはすべての&#x0A;クロップポップアップが隠れますが、定義は次回の&#x0A;ために保持されます。&#x0A;&#x0A;クロップの作成&#x0A;────────────────────────────&#x0A;1. ドロップダウンからキャラクターを選択&#x0A;2. ➕ クロップ追加 をクリック — 生成された&#x0A;   名前を持つプレースホルダーのクロップ行が&#x0A;   表示されます&#x0A;3. 📐 領域を選択 をクリックし、ライブサム&#x0A;   ネイル上をドラッグしてキャプチャしたい領域を&#x0A;   選択します&#x0A;4. 名前、ラベル表示、ポップアップの位置 /&#x0A;   サイズを必要に応じて調整します&#x0A;&#x0A;ポップアップの操作&#x0A;────────────────────────────&#x0A;• 右クリック + ドラッグ — ポップアップを移動&#x0A;• 右クリック + 左クリック + ドラッグ —&#x0A;  ポップアップをリサイズ&#x0A;• 「ラベルを表示」はクロップ名をポップアップの&#x0A;  左上にオーバーレイします&#x0A;&#x0A;永続化&#x0A;────────────────────────────&#x0A;クロップはキャラクターごと・プロファイルごとに&#x0A;保存され、キャラクターがログインすると自動的に&#x0A;再生成されます。EVE クライアントを閉じて再度&#x0A;ログインすると、キャラクターが解決され次第&#x0A;保存済みのクロップが復元されます。</sys:String>
@@ -1120,6 +1126,10 @@
     <sys:String x:Key="L.S.clients.hotkeys.profilePrevious">前のプロファイル</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.clients.hotkeys.closeAll">すべてのクライアントを閉じる</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.clients.hotkeys.closeAll.Desc">確認を 1 回行ったあと、MultiPreview が追跡しているすべての EVE クライアントを終了します。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.clients.hotkeys.muteAll">Mute all clients</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.clients.hotkeys.muteAll.Desc">Mutes every client's game audio. Each client's saved volume is kept so unmute can restore it.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.clients.hotkeys.unmuteAll">Unmute all clients</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.clients.hotkeys.unmuteAll.Desc">Unmutes every client and puts each one back to the volume it had before it was muted.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.clients.hotkeys.check">競合チェック</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.clients.hotkeys.conflicts">2 回使われているキー</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.clients.hotkeys.conflicts.Desc">キーを変更するたびに更新されます。意図的にキーを共有しているキャラクターは表示されません。</sys:String> <!-- draft -->
@@ -2662,6 +2672,9 @@
     <sys:String x:Key="L.Msg.AlertsMuted">{0}：🔇 アラートをミュートしました</sys:String> <!-- draft -->
     <sys:String x:Key="L.Msg.AlertsMutedMins">{0}：🔇 アラートをミュートしました（{1} 分）</sys:String> <!-- draft -->
     <sys:String x:Key="L.Msg.AudioMuted">{0}：音声をミュートしました</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Msg.AudioUnmuted">{0}: audio unmuted</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Msg.AudioMutedAll">All clients muted</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Msg.AudioUnmutedAll">All clients unmuted</sys:String> <!-- draft -->
     <sys:String x:Key="L.Stats.Waiting">データを待っています…</sys:String> <!-- draft -->
     <sys:String x:Key="L.Thumb.NotLoggedIn">未ログイン</sys:String> <!-- draft -->
     <sys:String x:Key="L.Hud.CarriedKeysTip">引き継ぎキー：引き継ぎオプションがクライアントに渡している、押されたままのキーです。ドラッグで移動できます。</sys:String> <!-- draft -->

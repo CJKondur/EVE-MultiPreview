@@ -648,6 +648,8 @@
     <sys:String x:Key="L.Tray.RestorePositions">Restore positions</sys:String>
     <sys:String x:Key="L.Tray.SnapToSlots">Snap to slots</sys:String>
     <sys:String x:Key="L.Tray.CloseAll">Close all EVE clients…</sys:String>
+    <sys:String x:Key="L.Tray.MuteAllAudio">Mute all clients</sys:String>
+    <sys:String x:Key="L.Tray.UnmuteAllAudio">Unmute all clients</sys:String>
     <sys:String x:Key="L.Tray.PiP">Second thumbnails</sys:String>
     <sys:String x:Key="L.Tray.Exit">Exit MultiPreview</sys:String>
     <sys:String x:Key="L.Tray.PosSaved">Client positions saved</sys:String>
@@ -667,8 +669,12 @@
     <sys:String x:Key="L.Ctx.MutedUntilUnmuted">Alerts muted until you unmute</sys:String>
     <sys:String x:Key="L.Ctx.MutedMinsLeft">Alerts muted ({0} min left)</sys:String>
     <sys:String x:Key="L.Ctx.AudioFmt">Game volume: {0}%</sys:String>
+    <sys:String x:Key="L.Ctx.AudioMutedLabel">Game volume: Muted</sys:String>
     <sys:String x:Key="L.Ctx.AudioMute">Mute</sys:String>
-    <sys:String x:Key="L.Ctx.Audio100">100% (unmute)</sys:String>
+    <sys:String x:Key="L.Ctx.AudioUnmute">Unmute</sys:String>
+    <sys:String x:Key="L.Ctx.Audio100">100%</sys:String>
+    <sys:String x:Key="L.Ctx.AudioMuteAll">Mute all clients</sys:String>
+    <sys:String x:Key="L.Ctx.AudioUnmuteAll">Unmute all clients</sys:String>
     <sys:String x:Key="L.Ctx.CloseClient">Close client</sys:String>
 
     <!-- Alert event names (alert hub toasts and thumbnail text) -->
@@ -1116,6 +1122,10 @@
     <sys:String x:Key="L.S.clients.hotkeys.profilePrevious">Previous profile</sys:String>
     <sys:String x:Key="L.S.clients.hotkeys.closeAll">Close all clients</sys:String>
     <sys:String x:Key="L.S.clients.hotkeys.closeAll.Desc">Ends every EVE client MultiPreview is tracking, after one confirmation.</sys:String>
+    <sys:String x:Key="L.S.clients.hotkeys.muteAll">Mute all clients</sys:String>
+    <sys:String x:Key="L.S.clients.hotkeys.muteAll.Desc">Mutes every client's game audio. Each client's saved volume is kept so unmute can restore it.</sys:String>
+    <sys:String x:Key="L.S.clients.hotkeys.unmuteAll">Unmute all clients</sys:String>
+    <sys:String x:Key="L.S.clients.hotkeys.unmuteAll.Desc">Unmutes every client and puts each one back to the volume it had before it was muted.</sys:String>
     <sys:String x:Key="L.S.Sec.clients.hotkeys.check">Conflict check</sys:String>
     <sys:String x:Key="L.S.clients.hotkeys.conflicts">Keys used twice</sys:String>
     <sys:String x:Key="L.S.clients.hotkeys.conflicts.Desc">Updates as you change keys. Characters that share a key on purpose aren't listed.</sys:String>
@@ -2661,6 +2671,9 @@
     <sys:String x:Key="L.Msg.AlertsMuted">{0}: 🔇 Alerts muted</sys:String>
     <sys:String x:Key="L.Msg.AlertsMutedMins">{0}: 🔇 Alerts muted {1}m</sys:String>
     <sys:String x:Key="L.Msg.AudioMuted">{0}: audio muted</sys:String>
+    <sys:String x:Key="L.Msg.AudioUnmuted">{0}: audio unmuted</sys:String>
+    <sys:String x:Key="L.Msg.AudioMutedAll">All clients muted</sys:String>
+    <sys:String x:Key="L.Msg.AudioUnmutedAll">All clients unmuted</sys:String>
     <sys:String x:Key="L.Stats.Waiting">Waiting for data...</sys:String>
     <sys:String x:Key="L.Thumb.NotLoggedIn">Not Logged In</sys:String>
     <sys:String x:Key="L.Hud.CarriedKeysTip">Carried keys: the held keys the carry options are passing on to your clients. Drag to move.</sys:String>

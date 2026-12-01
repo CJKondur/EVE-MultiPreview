@@ -1,4 +1,4 @@
-﻿﻿using System;
+﻿using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -3478,18 +3478,26 @@ public sealed class ThumbnailManager : IDisposable
         return pids;
     }
 
+    /// <summary>Characters the player muted from Game volume › (session-only). Survives auto-solo and
+    /// focus re-apply; unmute restores each client's saved volume (#124).</summary>
+    private readonly HashSet<string> _audioMutedChars = new(StringComparer.OrdinalIgnoreCase);
+
     /// <summary>Mute every tracked client except the active one (auto-solo).</summary>
     private void ApplyAudioSolo(IntPtr activeHwnd)
     {
         var pids = CollectClientPids(activeHwnd, out uint activePid);
         if (activePid != 0 && pids.Count > 0) _audio.ApplySolo(activePid, pids);
+        // Auto-solo unmutes the active client; put the player's own mutes back (#124).
+        ReapplyUserAudioMutes();
     }
 
-    /// <summary>Unmute every tracked client's audio (auto-solo turned off / on exit).</summary>
+    /// <summary>Unmute every tracked client's audio (auto-solo turned off / on exit),
+    /// then re-apply any player mutes so turning auto-solo off does not unmute them (#124).</summary>
     public void UnmuteAllClientAudio()
     {
         var pids = CollectClientPids(IntPtr.Zero, out _);
         if (pids.Count > 0) _audio.UnmuteAll(pids);
+        ReapplyUserAudioMutes();
     }
 
     /// <summary>Mute every tracked client's audio. Used when focus leaves EVE
@@ -3503,28 +3511,59 @@ public sealed class ThumbnailManager : IDisposable
         if (pids.Count > 0) _audio.MuteAll(pids);
     }
 
-    private void OnAudioRequested(ThumbnailWindow thumb, int code)
+    /// <summary>Mute every client's game audio and remember each as player-muted (#124).
+    /// Saved volumes are left alone so Unmute all can restore them.</summary>
+    public void MuteAllGameAudio()
     {
-        if (code < 0)
-        {
-            // Mute is a transient toggle (not persisted), like the auto-solo path.
-            Interop.User32.GetWindowThreadProcessId(thumb.EveHwnd, out uint pid);
-            if (pid != 0) _audio.SetMute(pid, true);
-            ShowTooltipFeedback(string.Format(LocalizationService.Str("L.Msg.AudioMuted", "{0}: audio muted"), StreamerMask.Name(StreamerKind.Character, thumb.CharacterName)));
-        }
-        else
-        {
-            // Volume from the right-click slider persists, same as the Settings slider.
-            SetClientVolume(thumb.CharacterName, code);
-        }
+        foreach (var (_, thumb) in _thumbnails)
+            if (!string.IsNullOrEmpty(thumb.CharacterName))
+                SetClientAudioMuted(thumb.CharacterName, true, tip: false);
+        ShowTooltipFeedback(LocalizationService.Str("L.Msg.AudioMutedAll", "All clients muted"));
     }
 
+    /// <summary>Clear every player mute and restore each client's saved volume (#124).</summary>
+    public void UnmuteAllGameAudio()
+    {
+        var names = _audioMutedChars.ToList();
+        foreach (var name in names)
+            SetClientAudioMuted(name, false, tip: false);
+        // Also unmute any client that was only silenced by auto-solo / focus-away.
+        var pids = CollectClientPids(IntPtr.Zero, out _);
+        if (pids.Count > 0) _audio.UnmuteAll(pids);
+        foreach (var (hwnd, thumb) in _thumbnails)
+            if (!string.IsNullOrEmpty(thumb.CharacterName))
+                ApplySavedVolume(hwnd, thumb.CharacterName);
+        ShowTooltipFeedback(LocalizationService.Str("L.Msg.AudioUnmutedAll", "All clients unmuted"));
+    }
+
+    private void OnAudioRequested(ThumbnailWindow thumb, int code)
+    {
+        if (string.IsNullOrEmpty(thumb.CharacterName)) return;
+        if (code == -1)
+        {
+            SetClientAudioMuted(thumb.CharacterName, true, tip: true);
+            return;
+        }
+        if (code == -2)
+        {
+            SetClientAudioMuted(thumb.CharacterName, false, tip: true);
+            return;
+        }
+        // Volume from the right-click slider persists, same as the Settings slider, and clears mute.
+        SetClientVolume(thumb.CharacterName, code);
+    }
+
+    private void OnMuteAllAudioRequested(ThumbnailWindow _) => MuteAllGameAudio();
+    private void OnUnmuteAllAudioRequested(ThumbnailWindow _) => UnmuteAllGameAudio();
+
     /// <summary>Set + persist a client's audio volume (0-100; 100 = default). Applied
-    /// live and re-applied when the client is next activated. Used by Settings sliders.</summary>
+    /// live and re-applied when the client is next activated. Used by Settings sliders.
+    /// Clearing mute when the player sets a volume (#124).</summary>
     public void SetClientVolume(string characterName, int percent)
     {
         if (string.IsNullOrEmpty(characterName)) return;
         percent = Math.Clamp(percent, 0, 100);
+        _audioMutedChars.Remove(characterName);
         var map = _settings.Settings.PerClientAudioVolume;
         if (percent >= 100) map.Remove(characterName);
         else map[characterName] = percent;
@@ -3534,23 +3573,84 @@ public sealed class ThumbnailManager : IDisposable
             if (string.Equals(thumb.CharacterName, characterName, StringComparison.OrdinalIgnoreCase))
             {
                 thumb.AudioVolume = percent;   // keep the right-click slider in sync
+                thumb.SetAudioMuted(false);
                 Interop.User32.GetWindowThreadProcessId(hwnd, out uint pid);
                 if (pid != 0) _audio.SetVolume(pid, percent / 100f);
             }
         // The second thumbnail's slider shows the same client volume (IDEAS P36); the loop above set it.
         foreach (var (_, pip) in _secondaryThumbnails)
             if (string.Equals(pip.CharacterName, characterName, StringComparison.OrdinalIgnoreCase))
+            {
                 pip.AudioVolume = percent;
+                pip.SetAudioMuted(false);
+            }
     }
 
     /// <summary>Persisted volume for a character (0-100; 100 if unset).</summary>
     public int GetClientVolume(string characterName)
         => _settings.Settings.PerClientAudioVolume.TryGetValue(characterName ?? "", out var v) ? v : 100;
 
+    /// <summary>Whether the player muted this character's game audio (#124).</summary>
+    public bool IsClientAudioMuted(string? characterName)
+        => !string.IsNullOrEmpty(characterName) && _audioMutedChars.Contains(characterName);
+
+    private void SetClientAudioMuted(string characterName, bool muted, bool tip)
+    {
+        if (string.IsNullOrEmpty(characterName)) return;
+        if (muted) _audioMutedChars.Add(characterName);
+        else _audioMutedChars.Remove(characterName);
+
+        int volume = GetClientVolume(characterName);
+        foreach (var (hwnd, thumb) in _thumbnails)
+            if (string.Equals(thumb.CharacterName, characterName, StringComparison.OrdinalIgnoreCase))
+            {
+                thumb.AudioVolume = volume;
+                thumb.SetAudioMuted(muted);
+                Interop.User32.GetWindowThreadProcessId(hwnd, out uint pid);
+                if (pid == 0) continue;
+                if (muted) _audio.SetMute(pid, true);
+                else _audio.SetVolume(pid, volume / 100f);
+            }
+        foreach (var (_, pip) in _secondaryThumbnails)
+            if (string.Equals(pip.CharacterName, characterName, StringComparison.OrdinalIgnoreCase))
+            {
+                pip.AudioVolume = volume;
+                pip.SetAudioMuted(muted);
+            }
+
+        if (!tip) return;
+        string shown = StreamerMask.Name(StreamerKind.Character, characterName);
+        ShowTooltipFeedback(muted
+            ? string.Format(LocalizationService.Str("L.Msg.AudioMuted", "{0}: audio muted"), shown)
+            : string.Format(LocalizationService.Str("L.Msg.AudioUnmuted", "{0}: audio unmuted"), shown));
+    }
+
+    private void ReapplyUserAudioMutes()
+    {
+        if (_audioMutedChars.Count == 0) return;
+        foreach (var (hwnd, thumb) in _thumbnails)
+            if (!string.IsNullOrEmpty(thumb.CharacterName) && _audioMutedChars.Contains(thumb.CharacterName))
+            {
+                Interop.User32.GetWindowThreadProcessId(hwnd, out uint pid);
+                if (pid != 0) _audio.SetMute(pid, true);
+            }
+    }
+
     private void ReapplyClientVolume(IntPtr hwnd)
     {
         if (!_thumbnails.TryGetValue(hwnd, out var thumb) || string.IsNullOrEmpty(thumb.CharacterName)) return;
-        if (_settings.Settings.PerClientAudioVolume.TryGetValue(thumb.CharacterName, out var v) && v < 100)
+        if (_audioMutedChars.Contains(thumb.CharacterName))
+        {
+            Interop.User32.GetWindowThreadProcessId(hwnd, out uint p);
+            if (p != 0) _audio.SetMute(p, true);
+            return;
+        }
+        ApplySavedVolume(hwnd, thumb.CharacterName);
+    }
+
+    private void ApplySavedVolume(IntPtr hwnd, string characterName)
+    {
+        if (_settings.Settings.PerClientAudioVolume.TryGetValue(characterName, out var v) && v < 100)
         {
             Interop.User32.GetWindowThreadProcessId(hwnd, out uint p);
             if (p != 0) _audio.SetVolume(p, v / 100f);
@@ -5401,6 +5501,8 @@ public sealed class ThumbnailManager : IDisposable
         thumb.LegendRefreshWanted += OnLegendRefresh;
         thumb.AlertMuteRequested += OnAlertMuteRequested;
         thumb.AudioRequested += OnAudioRequested;
+        thumb.MuteAllAudioRequested += OnMuteAllAudioRequested;
+        thumb.UnmuteAllAudioRequested += OnUnmuteAllAudioRequested;
         thumb.CloseClientRequested += OnCloseClientRequested;
         thumb.EndFrozenRequested += OnEndFrozenRequested;
         thumb.SettingsRequested += OnSettingsRequested;
@@ -5409,6 +5511,7 @@ public sealed class ThumbnailManager : IDisposable
         thumb.SystemLookup = GetCharacterSystem;
         thumb.MuteCheck = IsCharacterAlertMuted;   // IDEAS P98 (4): its menu says "muted" by this rule
         thumb.AudioVolume = GetClientVolume(thumb.CharacterName);
+        thumb.SetAudioMuted(IsClientAudioMuted(thumb.CharacterName));   // #124: muted mark survives a new window
         // A new thumbnail picks up any active mute for its character (e.g. relaunch).
         if (!string.IsNullOrEmpty(thumb.CharacterName)
             && _alertMutedChars.TryGetValue(thumb.CharacterName, out var mute))
@@ -5424,6 +5527,8 @@ public sealed class ThumbnailManager : IDisposable
         if (ReferenceEquals(_legendFor, thumb)) HideIndicatorLegend();   // a thumbnail that goes while its legend shows takes it away
         thumb.AlertMuteRequested -= OnAlertMuteRequested;
         thumb.AudioRequested -= OnAudioRequested;
+        thumb.MuteAllAudioRequested -= OnMuteAllAudioRequested;
+        thumb.UnmuteAllAudioRequested -= OnUnmuteAllAudioRequested;
         thumb.CloseClientRequested -= OnCloseClientRequested;
         thumb.EndFrozenRequested -= OnEndFrozenRequested;
         thumb.SettingsRequested -= OnSettingsRequested;

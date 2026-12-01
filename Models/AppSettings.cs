@@ -127,6 +127,10 @@ public class AppSettings
     public string RedoLayoutHotkey { get; set; } = "";
     // Ends every tracked EVE client process after one confirmation (#115).
     public string CloseAllClientsHotkey { get; set; } = "";
+    /// <summary>Mute every client's game audio (#124). Empty = no key.</summary>
+    public string MuteAllClientsHotkey { get; set; } = "";
+    /// <summary>Unmute every client and restore each saved volume (#124). Empty = no key.</summary>
+    public string UnmuteAllClientsHotkey { get; set; } = "";
     /// <summary>Back to the client used before this one (IDEAS #56). A new key: unbound in a file without it.</summary>
     public string PreviousClientHotkey { get; set; } = "";
     /// <summary>To the client behind the most severe alert not looked at yet (IDEAS #17). A new key: unbound in a
@@ -181,7 +185,7 @@ public class AppSettings
 
     // ── Alert Settings ──────────────────────────────────────────────
 
-    public bool PveMode { get; set; } = false;
+    // PveMode is per-profile (#124): proxy lives with the other profile accessors below.
     public bool EnableAlertSounds { get; set; } = false;
     public int AlertSoundVolume { get; set; } = 100;
 
@@ -224,14 +228,7 @@ public class AppSettings
     public bool WindowsNotifications { get; set; } = false;
     public int WindowsNotificationsFrom { get; set; } = 0;
 
-    /// <summary>Enlarging a thumbnail on an alert (IDEAS #13), read by AlertEnlarge at every alert that was shown and
-    /// at its tick: on or off; from which severity (0 critical only, 1 critical and warning, 2 all); the size in
-    /// percent of the thumbnail's own (110 to 400); and for how many seconds (1 to 60). New keys: off in a file
-    /// without them.</summary>
-    public bool EnlargeOnAlert { get; set; } = false;
-    public int EnlargeOnAlertFrom { get; set; } = 0;
-    public int EnlargeOnAlertPercent { get; set; } = 200;
-    public int EnlargeOnAlertSeconds { get; set; } = 5;
+    // EnlargeOnAlert* are per-profile (#124): proxies live with the other profile accessors below.
 
     /// <summary>Alerts per group (IDEAS #31): which events a group of Clients › Groups switches on or off for its
     /// members, as one line of JSON text ({"Miners":{"attack":false}}; GroupAlertChoices reads it). An event a group
@@ -697,6 +694,13 @@ public class AppSettings
     [JsonIgnore] public Dictionary<string, List<CropDefinition>> Crops { get => _cp.Crops; set => _cp.Crops = value; }
     [JsonIgnore] public Dictionary<string, int> PerClientAudioVolume { get => _cp.PerClientAudioVolume; set => _cp.PerClientAudioVolume = value; }
 
+    // Per-profile alert look / PvE filters (#124)
+    [JsonIgnore] public bool PveMode { get => _cp.PveMode; set => _cp.PveMode = value; }
+    [JsonIgnore] public bool EnlargeOnAlert { get => _cp.EnlargeOnAlert; set => _cp.EnlargeOnAlert = value; }
+    [JsonIgnore] public int EnlargeOnAlertFrom { get => _cp.EnlargeOnAlertFrom; set => _cp.EnlargeOnAlertFrom = value; }
+    [JsonIgnore] public int EnlargeOnAlertPercent { get => _cp.EnlargeOnAlertPercent; set => _cp.EnlargeOnAlertPercent = value; }
+    [JsonIgnore] public int EnlargeOnAlertSeconds { get => _cp.EnlargeOnAlertSeconds; set => _cp.EnlargeOnAlertSeconds = value; }
+
     // Backwards-compat: SettingsWindowSize as an object (for code that uses SettingsWindowSize.Width/Height)
     [JsonIgnore] public WindowSize SettingsWindowSize => new() { Width = SettingsWindowWidth, Height = SettingsWindowHeight };
 
@@ -950,6 +954,17 @@ public class Profile
     // Per-character audio volume (0-100; 100 = default/unchanged). Applied via Windows
     // per-process audio and re-applied when a client is activated.
     public Dictionary<string, int> PerClientAudioVolume { get; set; } = new();
+
+    // ── Per-profile alert filters / enlarge (#124) ──
+    // Kept in the profile's "Thumbnail Settings" in the file. Older files had these only under
+    // global_Settings; load seeds each profile from global when the profile keys are missing.
+    /// <summary>PvE Mode: no NPC attack alerts for this profile.</summary>
+    public bool PveMode { get; set; } = false;
+    /// <summary>Enlarge the thumbnail on an alert (IDEAS #13) for this profile.</summary>
+    public bool EnlargeOnAlert { get; set; } = false;
+    public int EnlargeOnAlertFrom { get; set; } = 0;
+    public int EnlargeOnAlertPercent { get; set; } = 200;
+    public int EnlargeOnAlertSeconds { get; set; } = 5;
 }
 
 /// <summary>

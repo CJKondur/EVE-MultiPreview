@@ -829,6 +829,18 @@ public sealed class HotkeyService : IDisposable
             thumbnailManager.CloseAllClients();
         });
 
+        // Mute / unmute every client's game audio (#124).
+        StoreAhkHotkey(settings.MuteAllClientsHotkey, () =>
+        {
+            if (_suspended) return;
+            thumbnailManager.MuteAllGameAudio();
+        });
+        StoreAhkHotkey(settings.UnmuteAllClientsHotkey, () =>
+        {
+            if (_suspended) return;
+            thumbnailManager.UnmuteAllGameAudio();
+        });
+
         // Lock thumbnail positions toggle (issue #10)
         StoreAhkHotkey(settings.LockPositionsHotkey, () =>
         {

@@ -400,6 +400,8 @@ public partial class App : Application
                 _thumbnailManager?.ApplyAllClientSlots();
             else if (_settings.Settings.TrackClientPositions)
                 _thumbnailManager?.RestoreAllClientPositions();
+            // #124: PvE Mode is per-profile — push it to the log monitor on every switch.
+            if (_logMonitor != null) _logMonitor.PveMode = _settings.Settings.PveMode;
             // IDEAS #31: a group's members can differ per profile, so for whom an event is on is worked out again.
             ApplyAlertSwitches();
             // And so is whether anything has to look once a second: "Left behind" may be on only for a group that
@@ -2358,6 +2360,8 @@ public partial class App : Application
                 LocalizationService.Str("L.Tray.ConfirmTitle", "Confirm"),
                 MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) == MessageBoxResult.Yes,   // IDEAS P92: Enter keeps the clients
             CloseAll = () => _thumbnailManager?.CloseAllEveWindows(),
+            MuteAllAudio = () => _thumbnailManager?.MuteAllGameAudio(),
+            UnmuteAllAudio = () => _thumbnailManager?.UnmuteAllGameAudio(),
             Exit = ExitApplication,
         });
 

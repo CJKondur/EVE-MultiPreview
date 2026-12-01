@@ -408,6 +408,13 @@ public partial class TextOverlayWindow : Window
         ExclusionBadge.Visibility = excluded ? Visibility.Visible : Visibility.Collapsed;
     }
 
+    /// <summary>Show or hide the game-audio muted mark (#124). Same overlay reason as the
+    /// cycle-exclusion badge: DWM would hide a WinForms-drawn mark.</summary>
+    public void SetAudioMuted(bool muted)
+    {
+        AudioMutedBadge.Visibility = muted ? Visibility.Visible : Visibility.Collapsed;
+    }
+
     /// <summary>Move the cycle-exclusion badge to one of nine anchor points so
     /// it can be kept clear of the character name / system / process-stats
     /// overlays. Issue #41.</summary>

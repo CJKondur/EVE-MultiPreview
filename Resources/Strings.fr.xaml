@@ -673,6 +673,8 @@
     <sys:String x:Key="L.Tray.RestorePositions">Restaurer les positions</sys:String>
     <sys:String x:Key="L.Tray.SnapToSlots">Placer dans les emplacements</sys:String>
     <sys:String x:Key="L.Tray.CloseAll">Fermer tous les clients EVE…</sys:String>
+    <sys:String x:Key="L.Tray.MuteAllAudio">Mute all clients</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Tray.UnmuteAllAudio">Unmute all clients</sys:String> <!-- draft -->
     <sys:String x:Key="L.Tray.PiP">Secondes vignettes</sys:String> <!-- draft -->
     <sys:String x:Key="L.Tray.Exit">Quitter MultiPreview</sys:String> <!-- draft -->
     <sys:String x:Key="L.Tray.PosSaved">Positions des clients enregistrées</sys:String>
@@ -693,7 +695,7 @@
     <sys:String x:Key="L.Ctx.MutedMinsLeft">Alertes coupées ({0} min restantes)</sys:String> <!-- draft -->
     <sys:String x:Key="L.Ctx.AudioFmt">Volume du jeu : {0}%</sys:String> <!-- draft -->
     <sys:String x:Key="L.Ctx.AudioMute">Couper le son</sys:String>
-    <sys:String x:Key="L.Ctx.Audio100">100% (réactiver)</sys:String>
+    <sys:String x:Key="L.Ctx.Audio100">100%</sys:String>
     <sys:String x:Key="L.AlertEvt.regroup">Regroupement</sys:String>
     <sys:String x:Key="L.AlertEvt.follow_warp">Warp de flotte</sys:String>
     <sys:String x:Key="L.AlertEvt.mine_module_stopped">Mineur arrêté</sys:String>
@@ -710,6 +712,10 @@
     <sys:String x:Key="L.Alerts.SteadyTip">Garder la bordure d'alerte fixe au lieu de clignoter</sys:String>
     <sys:String x:Key="L.Alerts.Steady">Fixe</sys:String>
     <sys:String x:Key="L.Msg.CloseAllConfirm">Fermer maintenant les {0} clients EVE ?</sys:String>
+        <sys:String x:Key="L.Ctx.AudioMutedLabel">Game volume: Muted</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Ctx.AudioUnmute">Unmute</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Ctx.AudioMuteAll">Mute all clients</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Ctx.AudioUnmuteAll">Unmute all clients</sys:String> <!-- draft -->
     <sys:String x:Key="L.Ctx.CloseClient">Fermer le client</sys:String>
 
     <!-- ══ Settings window (rework): shared strings ══ -->
@@ -1122,6 +1128,10 @@
     <sys:String x:Key="L.S.clients.hotkeys.profilePrevious">Profil précédent</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.clients.hotkeys.closeAll">Fermer tous les clients</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.clients.hotkeys.closeAll.Desc">Termine tous les clients EVE suivis par MultiPreview, après une confirmation.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.clients.hotkeys.muteAll">Mute all clients</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.clients.hotkeys.muteAll.Desc">Mutes every client's game audio. Each client's saved volume is kept so unmute can restore it.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.clients.hotkeys.unmuteAll">Unmute all clients</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.clients.hotkeys.unmuteAll.Desc">Unmutes every client and puts each one back to the volume it had before it was muted.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.clients.hotkeys.check">Vérification des conflits</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.clients.hotkeys.conflicts">Touches utilisées deux fois</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.clients.hotkeys.conflicts.Desc">Se met à jour quand vous changez les touches. Les personnages qui partagent une touche volontairement ne sont pas listés.</sys:String> <!-- draft -->
@@ -2664,6 +2674,9 @@
     <sys:String x:Key="L.Msg.AlertsMuted">{0} : 🔇 Alertes coupées</sys:String> <!-- draft -->
     <sys:String x:Key="L.Msg.AlertsMutedMins">{0} : 🔇 Alertes coupées ({1} min)</sys:String> <!-- draft -->
     <sys:String x:Key="L.Msg.AudioMuted">{0} : audio coupé</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Msg.AudioUnmuted">{0}: audio unmuted</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Msg.AudioMutedAll">All clients muted</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Msg.AudioUnmutedAll">All clients unmuted</sys:String> <!-- draft -->
     <sys:String x:Key="L.Stats.Waiting">En attente de données…</sys:String> <!-- draft -->
     <sys:String x:Key="L.Thumb.NotLoggedIn">Non connecté</sys:String> <!-- draft -->
     <sys:String x:Key="L.Hud.CarriedKeysTip">Touches transmises : les touches maintenues que les options de transmission envoient à vos clients. Faites glisser pour déplacer.</sys:String> <!-- draft -->
