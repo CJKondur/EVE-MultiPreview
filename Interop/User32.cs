@@ -1131,6 +1131,12 @@ public static class User32
     [DllImport("kernel32.dll")]
     public static extern uint GetCurrentThreadId();
 
+    /// <summary>#119: briefly share the foreground thread's input queue so a background
+    /// SetWindowPos(HWND_TOPMOST) can stick WS_EX_TOPMOST on our own tool windows.</summary>
+    [DllImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool AttachThreadInput(uint idAttach, uint idAttachTo, bool fAttach);
+
     [DllImport("user32.dll", SetLastError = true)]
     public static extern IntPtr SetFocus(IntPtr hWnd);
 
