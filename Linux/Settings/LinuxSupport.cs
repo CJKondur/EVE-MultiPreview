@@ -127,6 +127,7 @@ internal static class LinuxSupport
 
         // ── Thumbnails › Crop windows ──
         ["thumbs.crops.enabled"] = S, ["thumbs.crops.off"] = S, ["thumbs.crops.editor"] = S,
+        ["thumbs.crops.alwaysOnTop"] = S,   // Previews.CropsTopmost (#127)
 
         // ── Alerts › Events ──
         ["alerts.events.chatLog"] = S, ["alerts.events.chatFolder"] = S, ["alerts.events.gameLog"] = S, ["alerts.events.gameFolder"] = S,

@@ -691,6 +691,7 @@ public class AppSettings
 
     // Per-profile crop proxies
     [JsonIgnore] public bool CropEnabled { get => _cp.CropEnabled; set => _cp.CropEnabled = value; }
+    [JsonIgnore] public bool KeepCropsAlwaysOnTop { get => _cp.KeepCropsAlwaysOnTop; set => _cp.KeepCropsAlwaysOnTop = value; }
     [JsonIgnore] public Dictionary<string, List<CropDefinition>> Crops { get => _cp.Crops; set => _cp.Crops = value; }
     [JsonIgnore] public Dictionary<string, int> PerClientAudioVolume { get => _cp.PerClientAudioVolume; set => _cp.PerClientAudioVolume = value; }
 
@@ -950,6 +951,8 @@ public class Profile
 
     // ── Per-profile Crops (multiple named crops per character) ──
     public bool CropEnabled { get; set; } = false;
+    // #127: crop windows stay topmost even when the thumbnails' own topmost rule is off.
+    public bool KeepCropsAlwaysOnTop { get; set; } = false;
     public Dictionary<string, List<CropDefinition>> Crops { get; set; } = new();
     // Per-character audio volume (0-100; 100 = default/unchanged). Applied via Windows
     // per-process audio and re-applied when a client is activated.

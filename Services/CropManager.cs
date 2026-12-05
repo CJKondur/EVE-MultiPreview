@@ -283,6 +283,12 @@ public sealed class CropManager : IDisposable
     /// EVE client (or this app) is foreground — or always, under Always-On-Top — then
     /// re-raise within that band; drop to non-topmost when the user tabs to another app
     /// (KeepThumbnailsAboveClients only). Also driven by the thumbnail sweep hook.</summary>
+    /// <summary>Whether crops belong in the topmost band: always under "Keep crop windows always on top" (#127),
+    /// otherwise the thumbnails' rule (Always on top, or Keep above EVE clients while EVE/app is foreground).
+    /// Thumbnails still get raised above topmost crops, so they stay clickable.</summary>
+    public static bool CropsTopmost(AppSettings s, bool eveFocused) =>
+        s.KeepCropsAlwaysOnTop || s.ShowThumbnailsAlwaysOnTop || (s.KeepThumbnailsAboveClients && eveFocused);
+
     private void ApplyZOrder()
     {
         var s = _settings.Settings;
@@ -305,7 +311,7 @@ public sealed class CropManager : IDisposable
         //
         // Topmost while EVE/app is foreground (or always, under Always-On-Top); drop to
         // non-topmost otherwise so crops don't sit over Discord/your browser.
-        bool desiredTopmost = s.ShowThumbnailsAlwaysOnTop || (s.KeepThumbnailsAboveClients && eveFocused);
+        bool desiredTopmost = CropsTopmost(s, eveFocused);
 
         bool anyChanged = false;
         foreach (var perChar in _windows.Values)
@@ -693,7 +699,7 @@ public sealed class CropManager : IDisposable
         // SetTopmost alone puts it above the (non-topmost) clients — including a crop
         // created mid-load while a client is already foreground (#87). No BringToFront:
         // that would also lift it above the thumbnails and eat their clicks.
-        win.SetTopmost(s.ShowThumbnailsAlwaysOnTop || (s.KeepThumbnailsAboveClients && eveFocusedNow));
+        win.SetTopmost(CropsTopmost(s, eveFocusedNow));
 
         // ...but going topmost still lands the crop at the top of the topmost band, so
         // put the thumbnails back above it — they're what you click to switch client.

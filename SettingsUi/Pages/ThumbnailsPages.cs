@@ -63,7 +63,7 @@ public static class ThumbnailsPages
         new HelpTopic(VisibilityId, "login", new[] { "thumbs.visibility.notLoggedIn", "thumbs.visibility.notLoggedInColor" }),
         new HelpTopic(VisibilityId, "pip", new[] { "thumbs.visibility.pipTable" }),
         new HelpTopic(CropsId, "crops", new[] { "thumbs.crops.enabled", "thumbs.crops.off", "thumbs.crops.editor" }),
-        new HelpTopic(CropsId, "options", new[] { "thumbs.crops.editor" }),
+        new HelpTopic(CropsId, "options", new[] { "thumbs.crops.editor", "thumbs.crops.alwaysOnTop" }),
     };
 
     private static SettingItem Toggle(string id, Expression<Func<AppSettings, bool>> prop, ApplyScope apply, params string[] replaces) =>
@@ -361,6 +361,8 @@ public static class ThumbnailsPages
             // CropManager.Refresh opens or closes every crop window (the old switch saved and refreshed at once).
             Toggle("thumbs.crops.enabled", s => s.CropEnabled, ApplyScope.Crops, "ChkCropEnabled"),
             new InfoItem("thumbs.crops.off", InfoSeverity.Info) { ShowIf = s => !s.CropEnabled },
+            // #127: CropManager.Refresh re-applies each crop's topmost; the focus sweep (ApplyZOrder) holds it.
+            Toggle("thumbs.crops.alwaysOnTop", s => s.KeepCropsAlwaysOnTop, ApplyScope.Crops),
         }),
         new SectionDef("thumbs.crops.list", new PageItem[]
         {

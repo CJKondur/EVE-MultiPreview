@@ -1512,6 +1512,8 @@
     <sys:String x:Key="L.S.thumbs.crops.enabled">切り抜きウィンドウを表示</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.thumbs.crops.enabled.Desc">オフにするとすべての切り抜きウィンドウを隠し、次回のために保持します。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.thumbs.crops.off">切り抜きウィンドウはオフです。ここで設定はできます。オンにすると表示されます。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.thumbs.crops.alwaysOnTop">切り抜きウィンドウを常に最前面に表示</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.thumbs.crops.alwaysOnTop.Desc">サムネイルの「常に最前面」がオフでも、切り抜きウィンドウは他のすべてのウィンドウの上に表示されます。最前面のサムネイルはその上に残るので、クリックできます。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.thumbs.crops.list">切り抜きウィンドウ一覧</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.thumbs.crops.editor">キャラクター</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.thumbs.crops.editor.Desc">どのキャラクターの切り抜きウィンドウを編集するか。MultiPreview が把握しているキャラクターを、起動中のものから順に表示します。</sys:String> <!-- draft -->
@@ -1544,7 +1546,7 @@
     <sys:String x:Key="L.Help.thumbs.crops.crops.Title">切り抜きウィンドウを作る</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.crops.crops.Body">- キャラクターを選び、**切り抜きウィンドウを追加**を押します。&#x0A;- そのクライアントを起動した状態で**範囲を編集**を押し、使いたい部分をドラッグします。ウィンドウも同じサイズになります。&#x0A;- 切り抜きウィンドウは右クリックでドラッグして移動し、左ボタンも押しながらでサイズを変更します。&#x0A;&#x0A;**コピー先**を使うと、他のキャラクターにも同じ切り抜きウィンドウを同じ画面位置で渡せます。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.crops.options.Title">不透明度、クリック、オフにする</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.thumbs.crops.options.Body">**不透明度**で背後が透けて見えます。**クリックを通過**がオンのとき、クリックは背後のウィンドウに届き、切り抜きウィンドウはドラッグできません。&#x0A;&#x0A;**切り抜きウィンドウを表示**をオフにするとすべて隠れ、次回のために保持されます。ホットキーでも隠せます（クライアント › ホットキーと切り替え）。&#x0A;&#x0A;**サムネイルを置き換え**は、切り抜きを専用ウィンドウではなくクライアントのサムネイルに表示します。クライアントごとに1つまでで、オフにするまで他の切り抜きはグレー表示になります。オフにするとクライアント全体の表示に戻ります。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.thumbs.crops.options.Body">**不透明度**で背後が透けて見えます。**クリックを通過**がオンのとき、クリックは背後のウィンドウに届き、切り抜きウィンドウはドラッグできません。&#x0A;&#x0A;**切り抜きウィンドウを表示**をオフにするとすべて隠れ、次回のために保持されます。ホットキーでも隠せます（クライアント › ホットキーと切り替え）。&#x0A;&#x0A;**切り抜きウィンドウを常に最前面に表示**をオンにすると、サムネイルが最前面でなくても他のウィンドウの上に保ちます。&#x0A;&#x0A;**サムネイルを置き換え**は、切り抜きを専用ウィンドウではなくクライアントのサムネイルに表示します。クライアントごとに1つまでで、オフにするまで他の切り抜きはグレー表示になります。オフにするとクライアント全体の表示に戻ります。</sys:String> <!-- draft -->
     <!-- Alerts › Events (Plan 3c) -->
     <sys:String x:Key="L.S.Page.alerts.events">イベント</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Page.alerts.events.Desc">MultiPreview が EVE のログで何を監視し、各アラートをどう表示するか。</sys:String> <!-- draft -->

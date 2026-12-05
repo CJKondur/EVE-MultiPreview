@@ -1670,6 +1670,9 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
     /// the clients" while an EVE client or MultiPreview is in front, so they drop back the moment another program is (S7).</summary>
     private bool ThumbnailsTopmost => S.ShowThumbnailsAlwaysOnTop || (S.KeepThumbnailsAboveClients && _eveFocused);
 
+    /// <summary>CropManager.CropsTopmost (keep in sync): "Keep crop windows always on top" (#127), else the thumbnails' rule.</summary>
+    private bool CropsTopmost => S.KeepCropsAlwaysOnTop || ThumbnailsTopmost;
+
     /// <summary>Shows or hides a thumbnail, crop or stats window; one shown again stays out of the taskbar (UnlistBeforeShow).</summary>
     private void ShowOrHide(Window window, bool shown)
     {
@@ -1854,7 +1857,7 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
         bool label = def.ShowLabel && !string.IsNullOrWhiteSpace(def.Name);
         return new ThumbnailLook(Brushes.Transparent, 0, def.Name, label, Brush(S.ThumbnailTextColor), size,
             S.ThumbnailTextFont, Math.Clamp(def.Opacity, SettingsUi.CropEdits.MinOpacity, SettingsUi.CropEdits.MaxOpacity) / 100.0,
-            ThumbnailsTopmost);
+            CropsTopmost);
     }
 
     /// <summary>CropManager.ReconcileCharacter: a crop window for each crop of each running client's character while crop

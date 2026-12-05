@@ -398,6 +398,7 @@ public class AhkConfigRoot
 
             // Crops (per-profile)
             profile.CropEnabled = ahkProfile.CropEnabled != 0;
+            profile.KeepCropsAlwaysOnTop = ahkProfile.KeepCropsAlwaysOnTop != 0;
             profile.Crops = ahkProfile.Crops ?? new();
             profile.PerClientAudioVolume = ahkProfile.PerClientAudioVolume ?? new();
 
@@ -756,6 +757,7 @@ public class AhkConfigRoot
 
             // Crops (per-profile)
             ap.CropEnabled = profile.CropEnabled ? 1 : 0;
+            ap.KeepCropsAlwaysOnTop = profile.KeepCropsAlwaysOnTop ? 1 : 0;
             ap.Crops = profile.Crops;
             ap.PerClientAudioVolume = profile.PerClientAudioVolume;
 
@@ -940,6 +942,11 @@ public class AhkProfile
 
     [JsonPropertyName("CropEnabled")]
     public int CropEnabled { get; set; }
+
+    // #127. Written only when on, so files from before it (and their goldens) stay byte-identical.
+    [JsonPropertyName("KeepCropsAlwaysOnTop")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public int KeepCropsAlwaysOnTop { get; set; }
 
     [JsonPropertyName("Crops")]
     public Dictionary<string, List<CropDefinition>>? Crops { get; set; }
