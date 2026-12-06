@@ -54,12 +54,16 @@ public sealed class ShellHarness : IDisposable
             foreach (var (key, text) in strings) catalog[key] = text;
             Shell.Resources.MergedDictionaries.Add(catalog);
             Shell.Show();
+            // Windows caps a window at the screen's size; a CI runner's screen (1024 x 768) is smaller than this window.
+            System.Windows.Interop.HwndSource.FromHwnd(new System.Windows.Interop.WindowInteropHelper(Shell).Handle).AddHook(NoScreenCap);
             if (helpOpen) Shell.Vm.HelpOpen = true;   // only when asked: setting it requests a save
             Shell.Width = width;
             Shell.Height = 800;
             UiStyles.UseLanguage(fontLanguage ?? "en");   // the look's title and key fonts, as App's language makes them
             if (fontLanguage != null) Shell.FontFamily = UiFont.For(fontLanguage);
             Root.UpdateLayout();
+            if (Math.Abs(Shell.ActualWidth - width) > 1 || Math.Abs(Shell.ActualHeight - 800) > 1)
+                throw new InvalidOperationException($"the harness window is {Shell.ActualWidth:F0} x {Shell.ActualHeight:F0}, not {width:F0} x 800");
         }
         catch
         {
@@ -70,6 +74,19 @@ public sealed class ShellHarness : IDisposable
     }
 
     private readonly IDisposable? _style;
+
+    /// <summary>WM_GETMINMAXINFO: raises the largest size Windows allows from the screen's size to 8192 px before WPF
+    /// applies the window's own MaxWidth/MaxHeight, so the window has the size a test asks for on any screen.</summary>
+    private static IntPtr NoScreenCap(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+    {
+        if (msg == 0x0024)
+        {
+            // MINMAXINFO is five POINTs; ptMaxTrackSize is the fifth (byte offset 32).
+            System.Runtime.InteropServices.Marshal.WriteInt32(lParam, 32, 8192);
+            System.Runtime.InteropServices.Marshal.WriteInt32(lParam, 36, 8192);
+        }
+        return IntPtr.Zero;
+    }
 
     public SettingsShell Shell { get; } = null!;
     public FakeTimer Timer { get; } = null!;
