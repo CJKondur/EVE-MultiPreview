@@ -80,7 +80,7 @@ jobs:
       # ConfigCompatibilityTests makes rows only for fixture folders that exist, so here it tests the committed
       # Fixtures/configs corpus and nothing else. Two categories are left out, each test tagged with its reason:
       #   LocalOnly    - reads files that are not in git (docs/, tools/golden-logs); scripts/pre-release-check.ps1 runs them.
-      #   KnownFailing - fails on main today because the code changed and the test did not (#124 to #126). Fix the
+      #   KnownFailing - fails on main today; the tag's comment says why (mostly #124 to #126: the code changed, the test did not). Fix the
       #                  code or the test, then remove the tag: a KnownFailing test is a bug report, not a pass.
       - name: Test the app
         run: dotnet test tests/EveMultiPreview.Tests/EveMultiPreview.Tests.csproj -c Debug --blame --filter "Category!=LocalOnly&Category!=KnownFailing"

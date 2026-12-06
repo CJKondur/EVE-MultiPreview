@@ -21,6 +21,7 @@ public class LookGalleryTests
         var window = TestStyles.Window(UiStyles.Current);
         window.SizeToContent = SizeToContent.WidthAndHeight;
         window.Content = new W.StackPanel { Children = { new W.Button { Content = "before" }, gallery, new W.Button { Content = "after" } } };
+        ShellHarness.LiftScreenCap(window);   // the cards stay one row on a screen narrower than they are
         window.Show();
         gallery.UpdateLayout();
         return window;

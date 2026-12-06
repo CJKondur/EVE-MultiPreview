@@ -53,9 +53,8 @@ public sealed class ShellHarness : IDisposable
             var catalog = new ResourceDictionary();
             foreach (var (key, text) in strings) catalog[key] = text;
             Shell.Resources.MergedDictionaries.Add(catalog);
+            LiftScreenCap(Shell);
             Shell.Show();
-            // Windows caps a window at the screen's size; a CI runner's screen (1024 x 768) is smaller than this window.
-            System.Windows.Interop.HwndSource.FromHwnd(new System.Windows.Interop.WindowInteropHelper(Shell).Handle).AddHook(NoScreenCap);
             if (helpOpen) Shell.Vm.HelpOpen = true;   // only when asked: setting it requests a save
             Shell.Width = width;
             Shell.Height = 800;
@@ -77,6 +76,11 @@ public sealed class ShellHarness : IDisposable
     }
 
     private readonly IDisposable? _style;
+
+    /// <summary>Windows caps a window at the screen's size, and a CI runner's screen is smaller than a player's: call
+    /// before <see cref="Window.Show"/> so a test window gets the size it asks for (or sizes itself to) on any screen.</summary>
+    public static void LiftScreenCap(Window window) =>
+        System.Windows.Interop.HwndSource.FromHwnd(new System.Windows.Interop.WindowInteropHelper(window).EnsureHandle()).AddHook(NoScreenCap);
 
     /// <summary>WM_GETMINMAXINFO: raises the largest size Windows allows from the screen's size to 8192 px before WPF
     /// applies the window's own MaxWidth/MaxHeight, so the window has the size a test asks for on any screen.</summary>
