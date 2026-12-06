@@ -162,7 +162,9 @@ public static class SourceText
         new(@"^(if|else|for|foreach|while|switch|case|catch)\b", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 }
 
-/// <summary>WPF objects need an STA thread; xUnit runs tests on MTA pool threads.</summary>
+/// <summary>WPF objects need an STA thread; xUnit runs tests on MTA pool threads. The thread's dispatcher is shut down
+/// before the thread ends: WPF then releases its windows, hooks and automation providers, so nothing native calls back
+/// into a thread .NET has already torn down (that crashed the test host on CI, in tests that make automation peers).</summary>
 public static class Sta
 {
     public static void Run(Action body)
@@ -172,6 +174,11 @@ public static class Sta
         {
             try { body(); }
             catch (Exception e) { error = e; }
+            finally
+            {
+                try { System.Windows.Threading.Dispatcher.CurrentDispatcher.InvokeShutdown(); }
+                catch (Exception e) { error ??= e; }
+            }
         });
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
