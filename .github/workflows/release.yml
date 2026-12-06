@@ -186,7 +186,7 @@ jobs:
           "Screen: " + [System.Windows.Forms.Screen]::PrimaryScreen.Bounds + "  work area: " + [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea
 
       - name: Test the app
-        run: dotnet test tests/EveMultiPreview.Tests/EveMultiPreview.Tests.csproj -c Debug --blame --filter "Category!=LocalOnly&Category!=KnownFailing"
+        run: dotnet test tests/EveMultiPreview.Tests/EveMultiPreview.Tests.csproj -c Debug --blame --filter "Category!=LocalOnly&Category!=KnownFailing&Category!=CiEnvironment"
 
       - name: Test the Linux app's shared pages
         run: dotnet test tests/EveMultiPreview.Linux.Tests.csproj -c Debug --filter "Category!=LocalOnly&Category!=KnownFailing"

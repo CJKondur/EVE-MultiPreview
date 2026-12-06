@@ -68,6 +68,7 @@ public class LookGalleryTests
     });
 
     [Fact]
+    [Trait("Category", "CiEnvironment")] // fails on GitHub's hosted runner only ("the arrow keys left the gallery"), also with its window kept one row wide; passes on a desktop PC. Keyboard focus in a non-interactive runner session; run it locally (scripts/pre-release-check.ps1)
     public void TheArrowKeys_MoveFromCardToCard_SpaceAndEnterPick() => Sta.Run(() =>
     {
         var picked = new List<UiStyle>();

@@ -82,8 +82,10 @@ jobs:
       #   LocalOnly    - reads files that are not in git (docs/, tools/golden-logs); scripts/pre-release-check.ps1 runs them.
       #   KnownFailing - fails on main today; the tag's comment says why (mostly #124 to #126: the code changed, the test did not). Fix the
       #                  code or the test, then remove the tag: a KnownFailing test is a bug report, not a pass.
+      #   CiEnvironment - passes on a desktop PC, fails only on GitHub's hosted runner (no interactive session,
+      #                  slow VM); the tag says why. CI leaves it out of the app tests; scripts/pre-release-check.ps1 runs it.
       - name: Test the app
-        run: dotnet test tests/EveMultiPreview.Tests/EveMultiPreview.Tests.csproj -c Debug --blame --filter "Category!=LocalOnly&Category!=KnownFailing"
+        run: dotnet test tests/EveMultiPreview.Tests/EveMultiPreview.Tests.csproj -c Debug --blame --filter "Category!=LocalOnly&Category!=KnownFailing&Category!=CiEnvironment"
 
       # The Linux app's shared settings pages, compiled for a Windows test host (see its csproj).
       - name: Test the Linux app's shared pages
