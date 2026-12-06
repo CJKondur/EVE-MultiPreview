@@ -53,7 +53,6 @@ public class ClassicLabelWidthTests : IDisposable
                 if (r.Control + 0.5 < r.Min || r.Past > 0.5 || r.Room + 0.5 < r.Min) bad.Add(line);
             }
         }
-        System.IO.File.WriteAllLines(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "claude", "s2fc_" + lang + ".txt"), report);
         Assert.True(report.Count > 0, "the probe found no label-column rows");
         Assert.True(bad.Count == 0, string.Join(" | ", bad));
     });
