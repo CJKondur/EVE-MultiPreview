@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <IsPublishable>false</IsPublishable>
+    <!-- The app is WPF + WinForms; its types need the desktop framework at test time. -->
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- The app project is a self-contained win-x64 exe. Match its RID and allow a
+         framework-dependent test host to reference it (otherwise NETSDK1150/1151). -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\EveMultiPreview.csproj" />
+    <!-- IDEAS P128: the thin sender's logic, compiled in (not referenced: the sender also compiles the pipe code, and a reference would bring a second copy of its types). -->
+    <Compile Include="..\..\Sender\SenderApp.cs" Link="Sender\SenderApp.cs" />
+  </ItemGroup>
+
+  <!-- Players' config files for ConfigCompatibilityTests. real-configs is local only (gitignored, it holds character
+       names): copied when the folder exists, and the tests skip it everywhere else. -->
+  <ItemGroup>
+    <None Update="Fixtures\configs\*.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\real-configs\*.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('Fixtures\real-configs')" />
+  </ItemGroup>
+
+</Project>

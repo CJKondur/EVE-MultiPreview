@@ -1,0 +1,341 @@
+{
+ "language": "fr",
+ "origin": "pattern",
+ "header": "Auditeur",
+ "lines": [
+  {
+   "key": "warp_scramble",
+   "pattern": "dans une zone de perturbation de warp. Pour effectuer le warp, tenez-vous à",
+   "log": "game",
+   "template": "[ {ts} ] (notify) dans une zone de perturbation de warp. Pour effectuer le warp, tenez-vous à",
+   "expect": [
+    "alert:warp_scramble:critical"
+   ]
+  },
+  {
+   "key": "warp_scramble",
+   "pattern": "dans une zone de perturbation de warp. Tenez-vous à",
+   "log": "game",
+   "template": "[ {ts} ] (notify) dans une zone de perturbation de warp. Tenez-vous à",
+   "expect": [
+    "alert:warp_scramble:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "Votre camouflage est désactivé par une impulsion de l’objet",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Votre camouflage est désactivé par une impulsion de l’objet",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "Votre camouflage est désactivé par une impulsion de :",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Votre camouflage est désactivé par une impulsion de :",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "Votre camouflage est désactivé à cause de la proximité avec",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Votre camouflage est désactivé à cause de la proximité avec",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "Votre camouflage est désactivé à cause d’un objet à proximité.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Votre camouflage est désactivé à cause d’un objet à proximité.",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "fleet_invite",
+   "pattern": ". Le fait d'intégrer les rangs de cette flotte vous rendra vulnérable vis-à-vis de cette corporation, mais les membres de la flotte n'ont rien à craindre de vous sauf s'ils décident de vous attaquer. Voulez-vous vraiment intégrer cette flotte ?",
+   "log": "game",
+   "template": "[ {ts} ] (question) . Le fait d'intégrer les rangs de cette flotte vous rendra vulnérable vis-à-vis de cette corporation, mais les membres de la flotte n'ont rien à craindre de vous sauf s'ils décident de vous attaquer. Voulez-vous vraiment intégrer cette flotte ?",
+   "expect": [
+    "alert:fleet_invite:warning"
+   ]
+  },
+  {
+   "key": "mining_cargo_full",
+   "pattern": ": dispersion du chargement dans l'espace (les minerais bruts fraîchement extraits sont à tout jamais perdus), puis désactivation. Votre soute de chargement est pleine.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) : dispersion du chargement dans l'espace (les minerais bruts fraîchement extraits sont à tout jamais perdus), puis désactivation. Votre soute de chargement est pleine.",
+   "expect": [
+    "alert:mine_cargo_full:warning"
+   ]
+  },
+  {
+   "key": "mining_cargo_full",
+   "pattern": "a terminé son travail. La soute du vaisseau est pleine.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) a terminé son travail. La soute du vaisseau est pleine.",
+   "expect": [
+    "alert:mine_cargo_full:warning"
+   ]
+  },
+  {
+   "key": "mining_depleted",
+   "pattern": ": désactivation, en effet la quantité de ressources qu'il collectait a fondu comme neige au soleil.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) : désactivation, en effet la quantité de ressources qu'il collectait a fondu comme neige au soleil.",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ]
+  },
+  {
+   "key": "mining_residue",
+   "pattern": "sous forme de résidu",
+   "log": "game",
+   "template": "[ {ts} ] (mining) sous forme de résidu",
+   "expect": []
+  },
+  {
+   "key": "mining_residue",
+   "pattern": "unités supplémentaires perdues de",
+   "log": "game",
+   "template": "[ {ts} ] (mining) unités supplémentaires perdues de",
+   "expect": []
+  },
+  {
+   "key": "mining_residue",
+   "pattern": "unités supplémentaires épuisées de l'astéroïde comme résidu",
+   "log": "game",
+   "template": "[ {ts} ] (mining) unités supplémentaires épuisées de l'astéroïde comme résidu",
+   "expect": []
+  },
+  {
+   "key": "convo_request",
+   "pattern": "vous invite à prendre part à une conversation.",
+   "log": "game",
+   "template": "[ {ts} ] (None) {char} vous invite à prendre part à une conversation.",
+   "expect": [
+    "alert:convo_request:warning"
+   ]
+  },
+  {
+   "key": "combat_miss",
+   "pattern": ") vous a raté",
+   "log": "game",
+   "template": "[ {ts} ] (combat) {npc} ({ship}) vous a raté",
+   "expect": [
+    "alert:attack:critical"
+   ]
+  },
+  {
+   "key": "combat_miss",
+   "pattern": "vous a raté",
+   "log": "game",
+   "template": "[ {ts} ] (combat) {npc} vous a raté",
+   "expect": [
+    "alert:attack:critical"
+   ]
+  },
+  {
+   "key": "mining_target_lost",
+   "pattern": ": désactivation. La cible",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {miner} : désactivation. La cible",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ]
+  },
+  {
+   "key": "mining_crystal_broken",
+   "pattern": ": désactivation en raison de la destruction de son équipement :",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {miner} : désactivation en raison de la destruction de son équipement :",
+   "expect": [
+    "alert:mine_crystal_broken:warning"
+   ]
+  },
+  {
+   "key": "mining_crystal_broken",
+   "pattern": ": désactivation en raison de la destruction de son équipement :",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {weapon} : désactivation en raison de la destruction de son équipement :",
+   "expect": []
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "Drone d'extraction",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Drone d'extraction : désactivation. La cible",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": ": désactivation. La cible"
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "Laser d'extraction",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Laser d'extraction : désactivation. La cible",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": ": désactivation. La cible"
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "Laser d'extraction intensive",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Laser d'extraction intensive : désactivation. La cible",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": ": désactivation. La cible"
+  },
+  {
+   "key": "logi_armor_to",
+   "pattern": "points de blindage transférés à distance à",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> points de blindage transférés à distance à {char}",
+   "expect": [
+    "repair_out:armor"
+   ]
+  },
+  {
+   "key": "logi_armor_by",
+   "pattern": "points de blindage réparés à distance par",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> points de blindage réparés à distance par {char}",
+   "expect": [
+    "repair_in:armor"
+   ]
+  },
+  {
+   "key": "logi_shield_to",
+   "pattern": "points de boucliers transférés à distance à",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> points de boucliers transférés à distance à {char}",
+   "expect": [
+    "repair_out:shield"
+   ]
+  },
+  {
+   "key": "logi_shield_by",
+   "pattern": "points de boucliers transférés à distance par",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> points de boucliers transférés à distance par {char}",
+   "expect": [
+    "repair_in:shield"
+   ]
+  },
+  {
+   "key": "logi_cap_to",
+   "pattern": "points de capaciteur transférés à distance à",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> points de capaciteur transférés à distance à {char}",
+   "expect": [
+    "repair_out:capacitor"
+   ]
+  },
+  {
+   "key": "logi_cap_by",
+   "pattern": "points de capaciteur transférés à distance par",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> points de capaciteur transférés à distance par {char}",
+   "expect": [
+    "repair_in:capacitor"
+   ]
+  },
+  {
+   "key": "jump_regex",
+   "pattern": "Saute\\s+de\\s+(.+?)\\s+à\\s+(.+)",
+   "log": "game",
+   "template": "[ {ts} ] (None) Saute de {system} à {system2}",
+   "expect": [
+    "system:{system2}",
+    "alert:system_change:info"
+   ]
+  },
+  {
+   "key": "undock_regex",
+   "pattern": "Part\\s+de\\s+(.+?)\\s+pour\\s+rejoindre\\s+le\\s+système\\s+solaire\\s+(.+?)\\.",
+   "log": "game",
+   "template": "[ {ts} ] (None) Part de {station} pour rejoindre le système solaire {system}.",
+   "expect": [
+    "system:{system}",
+    "alert:system_change:info"
+   ]
+  },
+  {
+   "key": "follow_warp_regex",
+   "pattern": "Voler\\s+en\\s+warp\\s+derrière\\s+le\\s+leader,\\s+(.+)",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Voler en warp derrière le leader, {char}",
+   "expect": [
+    "alert:follow_warp:warning"
+   ]
+  },
+  {
+   "key": "regroup_regex",
+   "pattern": "Regroupement\\s+sous\\s+les\\s+ordres\\s+de\\s+:\\s+(.+)",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Regroupement sous les ordres de : {char}",
+   "expect": [
+    "alert:regroup:warning"
+   ]
+  },
+  {
+   "key": "mining_yield_regex",
+   "pattern": "Succès\\s+de\\s+coup\\s+critique\\s+d'extraction !\\s+Vous\\s+avez\\s+extrait\\s+(?<amount>[\\d.,\\s]+)\\s+unités\\s+de\\s+(?<ore>.+?)\\s+supplémentaires",
+   "log": "game",
+   "template": "[ {ts} ] (mining) Succès de coup critique d'extraction ! Vous avez extrait {n} unités de {ore} supplémentaires",
+   "expect": [
+    "mining:ore:{n}:{ore}"
+   ]
+  },
+  {
+   "key": "mining_yield_regex",
+   "pattern": "Vous\\s+avez\\s+extrait\\s+(?<amount>[\\d.,\\s]+)\\s+unités\\s+de\\s+(?<ore>.+)",
+   "log": "game",
+   "template": "[ {ts} ] (mining) Vous avez extrait {n} unités de {ore}",
+   "expect": [
+    "mining:ore:{n}:{ore}"
+   ]
+  },
+  {
+   "key": "local_regex",
+   "pattern": "Canal\\s+changé\\s+en\\s*Local\\s*[:：]\\s*(.+)",
+   "log": "chat",
+   "template": "[ {ts} ] Système EVE > Canal changé enLocal：{system}",
+   "expect": [
+    "system:{system}",
+    "alert:system_change:info"
+   ],
+   "sender": "Système EVE"
+  },
+  {
+   "key": "log_header_keys",
+   "pattern": "Auditeur",
+   "log": "header",
+   "template": "[ {ts} ] (None) {char} is inviting you to a conversation.",
+   "expect": [
+    "alert:convo_request:warning"
+   ],
+   "pattern2": "is inviting you to a conversation."
+  },
+  {
+   "key": "log_header_keys",
+   "pattern": "Personnage",
+   "log": "header",
+   "template": "[ {ts} ] (None) {char} is inviting you to a conversation.",
+   "expect": [
+    "alert:convo_request:warning"
+   ],
+   "pattern2": "is inviting you to a conversation."
+  }
+ ]
+}

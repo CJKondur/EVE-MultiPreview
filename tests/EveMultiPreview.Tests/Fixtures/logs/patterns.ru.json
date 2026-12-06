@@ -1,0 +1,346 @@
+{
+ "language": "ru",
+ "origin": "pattern",
+ "header": "Слушатель",
+ "lines": [
+  {
+   "key": "warp_scramble",
+   "pattern": "Ваш корабль находится в радиусе действия систем глушения варп-двигателей. Для перехода в варп-режим вам следует отойти от объекта",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Ваш корабль находится в радиусе действия систем глушения варп-двигателей. Для перехода в варп-режим вам следует отойти от объекта",
+   "expect": [
+    "alert:warp_scramble:critical"
+   ]
+  },
+  {
+   "key": "warp_scramble",
+   "pattern": "Ваш корабль находится в радиусе действия систем глушения варп-двигателей. Для перехода в варп-режим вам следует отойти от принадлежащего",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Ваш корабль находится в радиусе действия систем глушения варп-двигателей. Для перехода в варп-режим вам следует отойти от принадлежащего",
+   "expect": [
+    "alert:warp_scramble:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "Маскировка выключается из-за импульса излучателя",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Маскировка выключается из-за импульса излучателя",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "Маскировка выключается из-за импульса ловушки",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Маскировка выключается из-за импульса ловушки",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "Маскировка выключается: вы подлетели к объекту",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Маскировка выключается: вы подлетели к объекту",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "Маскировка выключается: вы подлетели к объекту.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Маскировка выключается: вы подлетели к объекту.",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "fleet_invite",
+   "pattern": ". Присоединение к данному флоту позволит представителям этой корпорации атаковать вас без последствий; тем не менее, ваше нападение на них будет расцениваться как агрессия. Вы уверены, что хотите присоединиться к этому флоту?",
+   "log": "game",
+   "template": "[ {ts} ] (question) . Присоединение к данному флоту позволит представителям этой корпорации атаковать вас без последствий; тем не менее, ваше нападение на них будет расцениваться как агрессия. Вы уверены, что хотите присоединиться к этому флоту?",
+   "expect": [
+    "alert:fleet_invite:warning"
+   ]
+  },
+  {
+   "key": "mining_cargo_full",
+   "pattern": "безвозвратно теряет только что добытую партию руды и деактивируется. Ваш грузовой отсек полон.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) безвозвратно теряет только что добытую партию руды и деактивируется. Ваш грузовой отсек полон.",
+   "expect": [
+    "alert:mine_cargo_full:warning"
+   ]
+  },
+  {
+   "key": "mining_cargo_full",
+   "pattern": "завершил функционирование. Ваш грузовой отсек полон.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) завершил функционирование. Ваш грузовой отсек полон.",
+   "expect": [
+    "alert:mine_cargo_full:warning"
+   ]
+  },
+  {
+   "key": "mining_depleted",
+   "pattern": "деактивируется, так как добываемый им ресурс обращен в пыль.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) деактивируется, так как добываемый им ресурс обращен в пыль.",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ]
+  },
+  {
+   "key": "mining_residue",
+   "pattern": "ед. превратилось в отходы",
+   "log": "game",
+   "template": "[ {ts} ] (mining) ед. превратилось в отходы",
+   "expect": []
+  },
+  {
+   "key": "convo_request",
+   "pattern": "запрашивает связь.",
+   "log": "game",
+   "template": "[ {ts} ] (None) {char} запрашивает связь.",
+   "expect": [
+    "alert:convo_request:warning"
+   ]
+  },
+  {
+   "key": "combat_miss",
+   "pattern": "ведет огонь по вашему кораблю (",
+   "log": "game",
+   "template": "[ {ts} ] (combat) {npc} ведет огонь по вашему кораблю (",
+   "expect": [
+    "alert:attack:critical"
+   ]
+  },
+  {
+   "key": "combat_miss",
+   "pattern": "ведет огонь по вашему кораблю: промах",
+   "log": "game",
+   "template": "[ {ts} ] (combat) {npc} ведет огонь по вашему кораблю: промах",
+   "expect": [
+    "alert:attack:critical"
+   ]
+  },
+  {
+   "key": "mining_target_lost",
+   "pattern": "будет автоматически выключен — система целеуказания перестала отслеживать",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {miner} будет автоматически выключен — система целеуказания перестала отслеживать",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ]
+  },
+  {
+   "key": "mining_target_lost",
+   "pattern": "был отключен, так как цель (",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {miner} был отключен, так как цель (",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ]
+  },
+  {
+   "key": "mining_crystal_broken",
+   "pattern": "отключился из-за уничтожения установленного в нем",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {miner} отключился из-за уничтожения установленного в нем",
+   "expect": [
+    "alert:mine_crystal_broken:warning"
+   ]
+  },
+  {
+   "key": "mining_crystal_broken",
+   "pattern": "отключился из-за уничтожения установленного в нем",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {weapon} отключился из-за уничтожения установленного в нем",
+   "expect": []
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "Буровой дрон",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Буровой дрон будет автоматически выключен — система целеуказания перестала отслеживать",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": "будет автоматически выключен — система целеуказания перестала отслеживать"
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "Буровой лазер",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Буровой лазер будет автоматически выключен — система целеуказания перестала отслеживать",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": "будет автоматически выключен — система целеуказания перестала отслеживать"
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "Буровой лазер валовой выемки",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Буровой лазер валовой выемки будет автоматически выключен — система целеуказания перестала отслеживать",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": "будет автоматически выключен — система целеуказания перестала отслеживать"
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "буровой лазер (Mining Lazer)",
+   "log": "game",
+   "template": "[ {ts} ] (notify) буровой лазер (Mining Lazer) будет автоматически выключен — система целеуказания перестала отслеживать",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": "будет автоматически выключен — система целеуказания перестала отслеживать"
+  },
+  {
+   "key": "logi_armor_to",
+   "pattern": "единиц запаса прочности брони отремонтировано",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> единиц запаса прочности брони отремонтировано {char}",
+   "expect": [
+    "repair_out:armor"
+   ]
+  },
+  {
+   "key": "logi_armor_by",
+   "pattern": "единиц запаса прочности брони получено дистанционным ремонтом от",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> единиц запаса прочности брони получено дистанционным ремонтом от {char}",
+   "expect": [
+    "repair_in:armor"
+   ]
+  },
+  {
+   "key": "logi_shield_to",
+   "pattern": "единиц запаса прочности щитов накачано",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> единиц запаса прочности щитов накачано {char}",
+   "expect": [
+    "repair_out:shield"
+   ]
+  },
+  {
+   "key": "logi_shield_by",
+   "pattern": "единиц запаса прочности щитов получено накачкой от",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> единиц запаса прочности щитов получено накачкой от {char}",
+   "expect": [
+    "repair_in:shield"
+   ]
+  },
+  {
+   "key": "logi_cap_to",
+   "pattern": "единиц запаса энергии накопителя отправлено в",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> единиц запаса энергии накопителя отправлено в {char}",
+   "expect": [
+    "repair_out:capacitor"
+   ]
+  },
+  {
+   "key": "logi_cap_by",
+   "pattern": "единиц запаса энергии накопителя получено от",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> единиц запаса энергии накопителя получено от {char}",
+   "expect": [
+    "repair_in:capacitor"
+   ]
+  },
+  {
+   "key": "jump_regex",
+   "pattern": "Осуществляется\\s+прыжок\\s+из\\s+(.+?)\\s+в\\s+(.+)",
+   "log": "game",
+   "template": "[ {ts} ] (None) Осуществляется прыжок из {system} в {system2}",
+   "expect": [
+    "system:{system2}",
+    "alert:system_change:info"
+   ]
+  },
+  {
+   "key": "undock_regex",
+   "pattern": "Выход\\s+из\\s+дока\\s+(.+?)\\s+в\\s+звездную\\s+систему\\s+(.+?)\\.",
+   "log": "game",
+   "template": "[ {ts} ] (None) Выход из дока {station} в звездную систему {system}.",
+   "expect": [
+    "system:{system}",
+    "alert:system_change:info"
+   ]
+  },
+  {
+   "key": "follow_warp_regex",
+   "pattern": "Переход\\s+в\\s+варп\\-режим\\s+по\\s+приказу\\s+(.+)",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Переход в варп-режим по приказу {char}",
+   "expect": [
+    "alert:follow_warp:warning"
+   ]
+  },
+  {
+   "key": "regroup_regex",
+   "pattern": "Перегруппировка\\s+у\\s+(.+)",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Перегруппировка у {char}",
+   "expect": [
+    "alert:regroup:warning"
+   ]
+  },
+  {
+   "key": "mining_yield_regex",
+   "pattern": "Вы\\s+добыли\\s+(?<amount>[\\d.,\\s]+)\\s+ед\\.\\s+ресурса\\s+(?<ore>.+)",
+   "log": "game",
+   "template": "[ {ts} ] (mining) Вы добыли {n} ед. ресурса {ore}",
+   "expect": [
+    "mining:ore:{n}:{ore}"
+   ]
+  },
+  {
+   "key": "mining_yield_regex",
+   "pattern": "Успешный\\s+крит\\. удар!\\s+Вы\\s+добыли\\s+ещё\\s+(?<amount>[\\d.,\\s]+)\\s+ед\\.\\s+ресурса\\s+(?<ore>.+)",
+   "log": "game",
+   "template": "[ {ts} ] (mining) Успешный крит. удар! Вы добыли ещё {n} ед. ресурса {ore}",
+   "expect": [
+    "mining:ore:{n}:{ore}"
+   ]
+  },
+  {
+   "key": "local_regex",
+   "pattern": "Канал\\s+изменен\\s+на\\s*Локальный\\s*[:：]\\s*(.+)",
+   "log": "chat",
+   "template": "[ {ts} ] Система EVE > Канал изменен наЛокальный：{system}",
+   "expect": [
+    "system:{system}",
+    "alert:system_change:info"
+   ],
+   "sender": "Система EVE"
+  },
+  {
+   "key": "log_header_keys",
+   "pattern": "Персонаж",
+   "log": "header",
+   "template": "[ {ts} ] (None) {char} is inviting you to a conversation.",
+   "expect": [
+    "alert:convo_request:warning"
+   ],
+   "pattern2": "is inviting you to a conversation."
+  },
+  {
+   "key": "log_header_keys",
+   "pattern": "Слушатель",
+   "log": "header",
+   "template": "[ {ts} ] (None) {char} is inviting you to a conversation.",
+   "expect": [
+    "alert:convo_request:warning"
+   ],
+   "pattern2": "is inviting you to a conversation."
+  }
+ ]
+}

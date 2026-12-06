@@ -1,0 +1,425 @@
+{
+  "EveManager": null,
+  "_Profiles": {
+    "Default": {
+      "Thumbnail Positions": {
+        "Main": {
+          "x": 1,
+          "y": 2,
+          "width": 300,
+          "height": 170
+        }
+      },
+      "Client Possitions": {},
+      "Hotkeys": [
+        {
+          "Main": "F1"
+        }
+      ],
+      "Hotkey Groups": {
+        "Fleet": {
+          "ForwardsHotkey": "^XButton2",
+          "BackwardsHotkey": "^XButton1",
+          "Characters": [
+            "Main",
+            "Scout"
+          ]
+        }
+      },
+      "Secondary Thumbnails": {
+        "Main": {
+          "enabled": 1,
+          "opacity": 180,
+          "x": 10,
+          "y": 20,
+          "width": 200,
+          "height": 120
+        }
+      },
+      "Thumbnail Settings": {
+        "AppliedLayoutPreset": "",
+        "AutoSelectCharacters": "",
+        "CycleOrder": "",
+        "ShowAllColoredBorders": 0,
+        "AutoCharacterBorders": 0,
+        "ThumbnailCornerRadius": 0,
+        "HideThumbnailsOnLostFocus": 0,
+        "ShowThumbnailsAlwaysOnTop": 1,
+        "KeepThumbnailsAboveClients": 0,
+        "ThumbnailOpacity": 80,
+        "OpacityOnHover": 0,
+        "ClientHighligtBorderthickness": 4,
+        "ClientHighligtColor": "#E36A0D",
+        "ShowClientHighlightBorder": 1,
+        "HighlightOverridesGroupColor": 0,
+        "ThumbnailTextFont": "Gill Sans MT",
+        "ThumbnailTextSize": 12,
+        "ThumbnailTextColor": "#FAC57A",
+        "ShowThumbnailTextOverlay": 1,
+        "ThumbnailTextMargins": {
+          "x": 5,
+          "y": 5
+        },
+        "InactiveClientBorderthickness": 2,
+        "InactiveClientBorderColor": "#8A8A8A",
+        "NotLoggedInIndicator": "text",
+        "NotLoggedInColor": "#555555"
+      },
+      "Client Settings": {
+        "MinimizeInactiveClients": 0,
+        "AlwaysMaximize": 0,
+        "TrackClientPossitions": 0,
+        "ClientPositionMode": 0,
+        "ClientCoverTaskbar": 0,
+        "ClientPositionX": 0,
+        "ClientPositionY": 0,
+        "ClientSlots": [
+          {
+            "Id": "slot0001",
+            "Name": "Left",
+            "Characters": [
+              "Main"
+            ],
+            "MonitorDeviceName": "",
+            "MonitorWidth": 0,
+            "MonitorHeight": 0,
+            "X": 0,
+            "Y": 0,
+            "Width": 0,
+            "Height": 0
+          }
+        ],
+        "DefaultClientSlotId": "",
+        "ClientSlotExcluded": [],
+        "ClientSlotsResize": 1,
+        "Dont_Minimize_Clients": [
+          "Main"
+        ]
+      },
+      "Custom Colors": {
+        "cColorActive": 0,
+        "cColors": {
+          "CharNames": [
+            "Main"
+          ],
+          "Bordercolor": [
+            "FF0000"
+          ],
+          "TextColor": [
+            "00FF00"
+          ],
+          "IABordercolor": [
+            "0000FF"
+          ]
+        }
+      },
+      "Thumbnail Visibility": {
+        "Scout": 0
+      },
+      "Groups": {},
+      "Performance Settings": {
+        "ManageAffinity": 0,
+        "AutoBalanceCores": 1,
+        "PerClientCores": {
+          "Main": 3
+        }
+      },
+      "CropEnabled": 0,
+      "Crops": {
+        "Main": [
+          {
+            "id": "crop0001",
+            "name": "Overview",
+            "sourceX": 0,
+            "sourceY": 0,
+            "sourceWidth": 400,
+            "sourceHeight": 300,
+            "popupX": 100,
+            "popupY": 100,
+            "popupWidth": 320,
+            "popupHeight": 240,
+            "showLabel": true,
+            "opacity": 100,
+            "clickThrough": false
+          }
+        ]
+      },
+      "PerClientAudioVolume": {
+        "Main": 40
+      }
+    }
+  },
+  "global_Settings": {
+    "ThumbnailStartLocation": {
+      "x": 20,
+      "y": 20,
+      "width": 280,
+      "height": 180
+    },
+    "ThumbnailMinimumSize": {
+      "width": 50,
+      "height": 50
+    },
+    "ThumbnailMinimumSizeEnabled": 0,
+    "ThumbnailSnap": 1,
+    "ThumbnailSnap_Distance": 20,
+    "ThumbnailGutter": 8,
+    "ConfineDragsToMonitor": 0,
+    "ThumbnailBackgroundColor": "#57504E",
+    "ColorBlindMode": 0,
+    "ColorBlindSavedColors": "",
+    "Global_Hotkeys": 0,
+    "HotkeyWildcardModifiers": 1,
+    "PropagateHeldModifiers": 0,
+    "PropagateHeldKeys": 0,
+    "HideHeldKeysOnSwitch": 0,
+    "HideHotkeyKeystrokes": 1,
+    "CtrlClickAction": 1,
+    "ShiftClickAction": 2,
+    "Suspend_Hotkeys_Hotkey": "",
+    "ClickThroughHotkey": "",
+    "HideShowThumbnailsHotkey": "",
+    "HidePrimaryHotkey": "",
+    "HideSecondaryHotkey": "",
+    "HideShowCropsHotkey": "",
+    "ProfileCycleForwardHotkey": "",
+    "ProfileCycleBackwardHotkey": "",
+    "LockPositionsHotkey": "",
+    "GlobalCycleForwardHotkey": "XButton2",
+    "GlobalCycleBackwardHotkey": "",
+    "UndoLayoutHotkey": "",
+    "RedoLayoutHotkey": "",
+    "CloseAllClientsHotkey": "",
+    "PreviousClientHotkey": "",
+    "GoToLastAlertHotkey": "",
+    "HideStatsOnLostFocus": 0,
+    "IncludeLoginScreensInCycle": 0,
+    "CycleOnlySameSystem": 0,
+    "CycleOnlyAlerting": 0,
+    "CycleSkipMuted": 0,
+    "ShowSessionTimer": 1,
+    "ShowSystemName": 1,
+    "PreferredMonitor": 1,
+    "LockPositions": 0,
+    "HideActiveThumbnail": 0,
+    "IndividualThumbnailResize": 0,
+    "LockResizeAspect": 0,
+    "AutoLayoutOnMonitorChange": 0,
+    "StreamerMode": 0,
+    "ThumbnailTextTemplate": "",
+    "ResizeThumbnailsOnHover": 0,
+    "HoverScale": 1.5,
+    "CycleDelayMs": 100,
+    "DotlanJumpCalibration": 5,
+    "CycleWhileHeld": 1,
+    "SimpleMode": 0,
+    "UseLegacySettingsWindow": 0,
+    "SettingsHelpOpen": 0,
+    "UiStyle": "classic",
+    "UiStyleFollowContrast": 1,
+    "UiStyleFollowWindows": 0,
+    "SetupCompleted": 0,
+    "StartupSettings": 0,
+    "LastUsedProfile": "Default",
+    "EnableKeyBlockGuard": 0,
+    "EnableDebugLogging_Injection": 0,
+    "EnableDebugLogging_Cycling": 0,
+    "EnableDebugLogging_WindowHooks": 0,
+    "EnableDebugLogging_DWM": 0,
+    "EnableDebugLogging_Alerts": 0,
+    "PVEMode": 0,
+    "EnableAlertSounds": 0,
+    "CycleWrapSoundEnabled": 0,
+    "CycleWrapSoundFile": "",
+    "AlertSoundVolume": 100,
+    "DoNotDisturbHotkey": "",
+    "QuietHoursEnabled": 0,
+    "QuietHoursFrom": "23:00",
+    "QuietHoursTo": "07:00",
+    "DoNotDisturbCriticalPlays": 1,
+    "EscalationEnabled": 0,
+    "EscalationAfterSeconds": 20,
+    "EscalationRepeats": 3,
+    "StragglerWaitSeconds": 10,
+    "SpeakAlerts": 0,
+    "SpeakAlertsFrom": 0,
+    "SpeechVolume": 100,
+    "SpeechVoices": "",
+    "WindowsNotifications": 0,
+    "WindowsNotificationsFrom": 0,
+    "EnlargeOnAlert": 0,
+    "EnlargeOnAlertFrom": 0,
+    "EnlargeOnAlertPercent": 200,
+    "EnlargeOnAlertSeconds": 5,
+    "GroupAlertProfiles": "",
+    "GroupAlertSounds": "",
+    "DpsAlertThreshold": 400,
+    "DpsAlertSeconds": 10,
+    "RepsStoppedSeconds": 10,
+    "PushAlerts": 0,
+    "PushAlertsFrom": 0,
+    "PushMention": 0,
+    "PushOnlyWhenAway": 1,
+    "PushDiscordWebhook": "",
+    "KeepPcAwake": 0,
+    "MemoryAlertMb": 6144,
+    "MemoryGrowthMb": 1024,
+    "MemoryGrowthMinutes": 120,
+    "HotkeySheetHotkey": "",
+    "DowntimeWarnings": 0,
+    "TranquilityBackUp": 0,
+    "ClientNotRespondingBadge": 0,
+    "ClientDisconnectedBadge": 0,
+    "DisconnectedSeconds": 60,
+    "IdleAlertMinutes": 5,
+    "FocusModeHotkey": "",
+    "FocusModeGroup": "",
+    "FocusModeShowAlerts": 1,
+    "AutoSelectProfile": 0,
+    "AcceptCommands": 0,
+    "AcceptCommandsUnelevated": 0,
+    "OpenSettingsHotkey": "",
+    "CommandPaletteHotkey": "",
+    "TrackPlaytime": 0,
+    "NameBarMode": 0,
+    "GamepadEnabled": 0,
+    "GamepadBindings": "",
+    "AlertOpacityPercent": 100,
+    "AlertBorderThickness": 3,
+    "AlertCooldown": 5,
+    "AlertCooldownBySeverity": 0,
+    "AlertCooldownCritical": 5,
+    "AlertCooldownWarning": 5,
+    "AlertCooldownInfo": 5,
+    "AlertSoundFile": "",
+    "AlertFlashColor": "0xff0000",
+    "AlertHubEnabled": 0,
+    "AlertHubX": 0,
+    "AlertHubY": 0,
+    "AlertToastDirection": 5,
+    "AlertToastDuration": 6,
+    "AlertHubAutoHide": 0,
+    "AlertHubAutoHideSeconds": 5,
+    "SuppressAlertHubToastForActiveClient": 0,
+    "AlertHistoryEnabled": 1,
+    "AlertHistoryDays": 30,
+    "KeepAlertSnoozes": 0,
+    "AlertColors": {},
+    "AlertSounds": {},
+    "SoundCooldowns": {},
+    "SeverityColors": {
+      "critical": "#FF0000",
+      "warning": "#FFA500",
+      "info": "#4A9EFF"
+    },
+    "SeverityCooldowns": {
+      "critical": 5,
+      "warning": 15,
+      "info": 30
+    },
+    "SeverityFlashRates": {
+      "critical": 200,
+      "warning": 500,
+      "info": 1000
+    },
+    "SeverityTrayNotify": {
+      "critical": 1,
+      "warning": 0,
+      "info": 0
+    },
+    "EnabledAlertTypes": {
+      "attack": 1,
+      "warp_scramble": 1,
+      "decloak": 1,
+      "fleet_invite": 1,
+      "convo_request": 1,
+      "system_change": 1,
+      "mine_cargo_full": 0,
+      "mine_asteroid_depleted": 0,
+      "mine_crystal_broken": 0,
+      "mine_module_stopped": 0
+    },
+    "BadgeOnThumbnailAlertTypes": {},
+    "AlertSolidBorder": {},
+    "AlertDurations": {},
+    "ShowAlertTextOnThumbnails": 1,
+    "AlertTextPosition": "Bottom",
+    "StaticThumbnails": 0,
+    "ShowAlertBadgeOnThumbnails": 1,
+    "CustomColorPalette": null,
+    "SuspendThumbnailsWhenBackground": 0,
+    "CycleExclusionBadgePosition": "TopLeft",
+    "EnableChatLogMonitoring": 1,
+    "EnableGameLogMonitoring": 1,
+    "ChatLogDirectory": "",
+    "GameLogDirectory": "",
+    "StatOverlayConfig": {},
+    "GlobalStatMetrics": 0,
+    "ShowDpsOverlay": null,
+    "ShowLogiOverlay": null,
+    "ShowMiningOverlay": null,
+    "ShowRattingOverlay": null,
+    "IncludeNpcDamage": null,
+    "StatOverlayEnabled": 1,
+    "StatOverlayFontSize": 8,
+    "StatOverlayOpacity": 200,
+    "StatOverlayBgColor": "#1a1a2e",
+    "StatOverlayTextColor": "#00FF88",
+    "StatLogEnabled": 0,
+    "StatLogPath": "",
+    "StatLogRetentionDays": 30,
+    "StatsExcludeNpcDamage": 0,
+    "StatWindowPositions": {},
+    "RTSS_Enabled": 0,
+    "RTSS_IdleFPS": 15,
+    "RTSS_ShowFPS": 0,
+    "FpsOverlayMarginX": -1,
+    "FpsOverlayMarginY": -1,
+    "FpsOverlayTextSize": 0,
+    "Language": "",
+    "CharSelect_CyclingEnabled": 0,
+    "CharSelect_ForwardHotkey": "",
+    "CharSelect_BackwardHotkey": "",
+    "SettingsWindowWidth": 1080,
+    "SettingsWindowHeight": 1080,
+    "SettingsUiFontSize": 12,
+    "ReceivePreReleaseUpdates": 0,
+    "CheckForUpdatesOnStartup": 1,
+    "ShowBroadcastKeyHud": 0,
+    "BroadcastHudX": 0,
+    "BroadcastHudY": 0,
+    "AutoSoloClientAudio": 0,
+    "MuteAllClientAudioWhenNoneActive": 0,
+    "EveManagerUseESI": 1,
+    "EveBackupDir": "",
+    "EveSettingsDir": "",
+    "AccountCharacterMap": {},
+    "AccountLabels": {},
+    "ThumbnailGroups": [
+      {
+        "name": "Fleet",
+        "color": "#5BA8F5",
+        "members": [
+          "Main",
+          "Scout"
+        ]
+      }
+    ],
+    "Minimize_Delay": 100,
+    "ShowProcessStats": 0,
+    "ProcessStatsTextSize": 9,
+    "QuickSwitchHotkey": "",
+    "QuickSwitchCardOrder": [],
+    "ThumbnailAnnotations": {
+      "Main": "DPS"
+    },
+    "ThumbnailLabelStyles": {
+      "Main": {
+        "color": "#FF0000",
+        "size": 14
+      }
+    },
+    "EnableUnderFireIndicator": 1,
+    "UnderFireTimeoutSeconds": 5
+  }
+}

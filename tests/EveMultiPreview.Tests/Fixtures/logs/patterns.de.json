@@ -1,0 +1,323 @@
+{
+ "language": "de",
+ "origin": "pattern",
+ "header": "Empfänger",
+ "lines": [
+  {
+   "key": "warp_scramble",
+   "pattern": "Sie befinden sich innerhalb einer Warpunterbrechungszone. Halten Sie",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Sie befinden sich innerhalb einer Warpunterbrechungszone. Halten Sie",
+   "expect": [
+    "alert:warp_scramble:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "Ihr Tarnmodul wird aufgrund des Abstands zu einem nahe gelegenen",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Ihr Tarnmodul wird aufgrund des Abstands zu einem nahe gelegenen",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "Ihr Tarnmodul wird aufgrund des Abstands zu einem nahe gelegenen Objekt deaktiviert.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Ihr Tarnmodul wird aufgrund des Abstands zu einem nahe gelegenen Objekt deaktiviert.",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "Ihr Tarnmodul wird aufgrund eines Pulses von",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Ihr Tarnmodul wird aufgrund eines Pulses von",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "fleet_invite",
+   "pattern": ". Wenn Sie der Flotte beitreten, werden Sie für diese Corporation zum erlaubten Ziel, diese jedoch nicht für Sie, solange sie sich nicht entscheidet, Sie anzugreifen. Sind Sie sicher, dass Sie der Flotte beitreten möchten?",
+   "log": "game",
+   "template": "[ {ts} ] (question) . Wenn Sie der Flotte beitreten, werden Sie für diese Corporation zum erlaubten Ziel, diese jedoch nicht für Sie, solange sie sich nicht entscheidet, Sie anzugreifen. Sind Sie sicher, dass Sie der Flotte beitreten möchten?",
+   "expect": [
+    "alert:fleet_invite:warning"
+   ]
+  },
+  {
+   "key": "mining_cargo_full",
+   "pattern": "hat Aktionen beendet. Der Frachtraum des Schiffs ist voll.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) hat Aktionen beendet. Der Frachtraum des Schiffs ist voll.",
+   "expect": [
+    "alert:mine_cargo_full:warning"
+   ]
+  },
+  {
+   "key": "mining_cargo_full",
+   "pattern": "verteilt seine Ladung an frisch abgebautem Erz im All und schaltet dann ab. Ihr Frachtraum ist voll.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) verteilt seine Ladung an frisch abgebautem Erz im All und schaltet dann ab. Ihr Frachtraum ist voll.",
+   "expect": [
+    "alert:mine_cargo_full:warning"
+   ]
+  },
+  {
+   "key": "mining_depleted",
+   "pattern": "schaltet ab, da die abgebaute Materie nur noch ein ausgesaugter Schatten dessen ist, was sie einmal war.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) schaltet ab, da die abgebaute Materie nur noch ein ausgesaugter Schatten dessen ist, was sie einmal war.",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ]
+  },
+  {
+   "key": "mining_residue",
+   "pattern": "Einheiten aus",
+   "log": "game",
+   "template": "[ {ts} ] (mining) Einheiten aus",
+   "expect": []
+  },
+  {
+   "key": "mining_residue",
+   "pattern": "Einheiten aus Asteroid als Rückstände erschöpft",
+   "log": "game",
+   "template": "[ {ts} ] (mining) Einheiten aus Asteroid als Rückstände erschöpft",
+   "expect": []
+  },
+  {
+   "key": "mining_residue",
+   "pattern": "als Rückstände erschöpft",
+   "log": "game",
+   "template": "[ {ts} ] (mining) als Rückstände erschöpft",
+   "expect": []
+  },
+  {
+   "key": "convo_request",
+   "pattern": "lädt Sie zu einem Gespräch ein.",
+   "log": "game",
+   "template": "[ {ts} ] (None) {char} lädt Sie zu einem Gespräch ein.",
+   "expect": [
+    "alert:convo_request:warning"
+   ]
+  },
+  {
+   "key": "combat_miss",
+   "pattern": ") verfehlt Sie",
+   "log": "game",
+   "template": "[ {ts} ] (combat) {npc} ({ship}) verfehlt Sie",
+   "expect": [
+    "alert:attack:critical"
+   ]
+  },
+  {
+   "key": "combat_miss",
+   "pattern": "verfehlt Sie",
+   "log": "game",
+   "template": "[ {ts} ] (combat) {npc} verfehlt Sie",
+   "expect": [
+    "alert:attack:critical"
+   ]
+  },
+  {
+   "key": "mining_target_lost",
+   "pattern": "schaltet ab, da sein Ziel,",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {miner} schaltet ab, da sein Ziel,",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ]
+  },
+  {
+   "key": "mining_crystal_broken",
+   "pattern": "schaltet aufgrund der Zerstörung von",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {miner} schaltet aufgrund der Zerstörung von",
+   "expect": [
+    "alert:mine_crystal_broken:warning"
+   ]
+  },
+  {
+   "key": "mining_crystal_broken",
+   "pattern": "schaltet aufgrund der Zerstörung von",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {weapon} schaltet aufgrund der Zerstörung von",
+   "expect": []
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "Bergbaudrohne",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Bergbaudrohne schaltet ab, da sein Ziel,",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": "schaltet ab, da sein Ziel,"
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "Bergbaulaser",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Bergbaulaser schaltet ab, da sein Ziel,",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": "schaltet ab, da sein Ziel,"
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "Strip-Miner",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Strip-Miner schaltet ab, da sein Ziel,",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": "schaltet ab, da sein Ziel,"
+  },
+  {
+   "key": "logi_armor_to",
+   "pattern": "Panzerungs-Fernreparatur zu",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> Panzerungs-Fernreparatur zu {char}",
+   "expect": [
+    "repair_out:armor"
+   ]
+  },
+  {
+   "key": "logi_armor_by",
+   "pattern": "Panzerungs-Fernreparatur von",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> Panzerungs-Fernreparatur von {char}",
+   "expect": [
+    "repair_in:armor"
+   ]
+  },
+  {
+   "key": "logi_shield_to",
+   "pattern": "Schildfernbooster aktiviert zu",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> Schildfernbooster aktiviert zu {char}",
+   "expect": [
+    "repair_out:shield"
+   ]
+  },
+  {
+   "key": "logi_shield_by",
+   "pattern": "Schildfernbooster aktiviert von",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> Schildfernbooster aktiviert von {char}",
+   "expect": [
+    "repair_in:shield"
+   ]
+  },
+  {
+   "key": "logi_cap_to",
+   "pattern": "Fernenergiespeicher übertragen zu",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> Fernenergiespeicher übertragen zu {char}",
+   "expect": [
+    "repair_out:capacitor"
+   ]
+  },
+  {
+   "key": "logi_cap_by",
+   "pattern": "Fernenergiespeicher übertragen von",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> Fernenergiespeicher übertragen von {char}",
+   "expect": [
+    "repair_in:capacitor"
+   ]
+  },
+  {
+   "key": "jump_regex",
+   "pattern": "Springe\\s+von\\s+(.+?)\\s+nach\\s+(.+)",
+   "log": "game",
+   "template": "[ {ts} ] (None) Springe von {system} nach {system2}",
+   "expect": [
+    "system:{system2}",
+    "alert:system_change:info"
+   ]
+  },
+  {
+   "key": "undock_regex",
+   "pattern": "Abdocken\\s+von\\s+(.+?)\\s+zum\\s+Sonnensystem\\s+(.+?)\\.",
+   "log": "game",
+   "template": "[ {ts} ] (None) Abdocken von {station} zum Sonnensystem {system}.",
+   "expect": [
+    "system:{system}",
+    "alert:system_change:info"
+   ]
+  },
+  {
+   "key": "follow_warp_regex",
+   "pattern": "Folge\\s+(.+?)\\s+in\\s+den\\s+Warp",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Folge {char} in den Warp",
+   "expect": [
+    "alert:follow_warp:warning"
+   ]
+  },
+  {
+   "key": "regroup_regex",
+   "pattern": "Neugruppierung\\s+bei\\s+(.+)",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Neugruppierung bei {char}",
+   "expect": [
+    "alert:regroup:warning"
+   ]
+  },
+  {
+   "key": "mining_yield_regex",
+   "pattern": "Kritischer\\s+Bergbauerfolg!\\s+Sie\\s+haben\\s+zusätzliche\\s+(?<amount>[\\d.,\\s]+)\\s+Einheiten\\s+von\\s+(?<ore>.+?)\\s+abgebaut",
+   "log": "game",
+   "template": "[ {ts} ] (mining) Kritischer Bergbauerfolg! Sie haben zusätzliche {n} Einheiten von {ore} abgebaut",
+   "expect": [
+    "mining:ore:{n}:{ore}"
+   ]
+  },
+  {
+   "key": "mining_yield_regex",
+   "pattern": "Sie\\s+haben\\s+(?<amount>[\\d.,\\s]+)\\s+Einheiten\\s+(?<ore>.+?)\\s+abgebaut",
+   "log": "game",
+   "template": "[ {ts} ] (mining) Sie haben {n} Einheiten {ore} abgebaut",
+   "expect": [
+    "mining:ore:{n}:{ore}"
+   ]
+  },
+  {
+   "key": "local_regex",
+   "pattern": "Chatkanal\\s+geändert\\s+zu\\s*Lokal\\s*[:：]\\s*(.+)",
+   "log": "chat",
+   "template": "[ {ts} ] EVE-System > Chatkanal geändert zuLokal：{system}",
+   "expect": [
+    "system:{system}",
+    "alert:system_change:info"
+   ],
+   "sender": "EVE-System"
+  },
+  {
+   "key": "log_header_keys",
+   "pattern": "Charakter",
+   "log": "header",
+   "template": "[ {ts} ] (None) {char} is inviting you to a conversation.",
+   "expect": [
+    "alert:convo_request:warning"
+   ],
+   "pattern2": "is inviting you to a conversation."
+  },
+  {
+   "key": "log_header_keys",
+   "pattern": "Empfänger",
+   "log": "header",
+   "template": "[ {ts} ] (None) {char} is inviting you to a conversation.",
+   "expect": [
+    "alert:convo_request:warning"
+   ],
+   "pattern2": "is inviting you to a conversation."
+  }
+ ]
+}

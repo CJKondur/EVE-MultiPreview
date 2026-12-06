@@ -1,0 +1,316 @@
+{
+ "language": "ja",
+ "origin": "pattern",
+ "header": "傍聴者",
+ "lines": [
+  {
+   "key": "warp_scramble",
+   "pattern": "ワープ妨害のゾーン内です。ワープするには、",
+   "log": "game",
+   "template": "[ {ts} ] (notify) ワープ妨害のゾーン内です。ワープするには、",
+   "expect": [
+    "alert:warp_scramble:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "に接近したため、クロークが解除されます。",
+   "log": "game",
+   "template": "[ {ts} ] (notify) に接近したため、クロークが解除されます。",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "のパルスにより、クロークが解除されます。",
+   "log": "game",
+   "template": "[ {ts} ] (notify) のパルスにより、クロークが解除されます。",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "付近のオブジェクトに接近したため、クロークが解除されます。",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 付近のオブジェクトに接近したため、クロークが解除されます。",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "）のパルスにより、クロークが解除されます。",
+   "log": "game",
+   "template": "[ {ts} ] (notify) ）のパルスにより、クロークが解除されます。",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "fleet_invite",
+   "pattern": "と戦争状態にあるメンバーが所属しています。このフリートに参加すると、このコーポレーションから攻撃される可能性が発生します。ただし、相手から攻撃されるまで、あなたが攻撃を仕掛けることはできません。本当にこのフリートに参加しますか ?",
+   "log": "game",
+   "template": "[ {ts} ] (question) と戦争状態にあるメンバーが所属しています。このフリートに参加すると、このコーポレーションから攻撃される可能性が発生します。ただし、相手から攻撃されるまで、あなたが攻撃を仕掛けることはできません。本当にこのフリートに参加しますか ?",
+   "expect": [
+    "alert:fleet_invite:warning"
+   ]
+  },
+  {
+   "key": "mining_cargo_full",
+   "pattern": "で採掘されたばかりの鉱石は投棄され、モジュールは停止します。この鉱石は回収できません。カーゴホールドに空きスペースがありません。",
+   "log": "game",
+   "template": "[ {ts} ] (notify) で採掘されたばかりの鉱石は投棄され、モジュールは停止します。この鉱石は回収できません。カーゴホールドに空きスペースがありません。",
+   "expect": [
+    "alert:mine_cargo_full:warning"
+   ]
+  },
+  {
+   "key": "mining_cargo_full",
+   "pattern": "はオペレーションを完了しました。自艦のカーゴホールドは満載状態です。",
+   "log": "game",
+   "template": "[ {ts} ] (notify) はオペレーションを完了しました。自艦のカーゴホールドは満載状態です。",
+   "expect": [
+    "alert:mine_cargo_full:warning"
+   ]
+  },
+  {
+   "key": "mining_depleted",
+   "pattern": "を停止します。採掘していた豊富な資源はもうありません。",
+   "log": "game",
+   "template": "[ {ts} ] (notify) を停止します。採掘していた豊富な資源はもうありません。",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ]
+  },
+  {
+   "key": "mining_residue",
+   "pattern": "の残留物として消費されました",
+   "log": "game",
+   "template": "[ {ts} ] (mining) の残留物として消費されました",
+   "expect": []
+  },
+  {
+   "key": "mining_residue",
+   "pattern": "ユニットが残留物として消費されました",
+   "log": "game",
+   "template": "[ {ts} ] (mining) ユニットが残留物として消費されました",
+   "expect": []
+  },
+  {
+   "key": "convo_request",
+   "pattern": "があなたを個人会話に招待しています。",
+   "log": "game",
+   "template": "[ {ts} ] (None) {char}があなたを個人会話に招待しています。",
+   "expect": [
+    "alert:convo_request:warning"
+   ]
+  },
+  {
+   "key": "combat_miss",
+   "pattern": "からの攻撃を回避",
+   "log": "game",
+   "template": "[ {ts} ] (combat) {npc} からの攻撃を回避",
+   "expect": [
+    "alert:attack:critical"
+   ]
+  },
+  {
+   "key": "combat_miss",
+   "pattern": "）はあなたを外した",
+   "log": "game",
+   "template": "[ {ts} ] (combat) {npc} （{ship}）はあなたを外した",
+   "expect": [
+    "alert:attack:critical"
+   ]
+  },
+  {
+   "key": "mining_target_lost",
+   "pattern": "がロックオンされていません。",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {miner} がロックオンされていません。",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ]
+  },
+  {
+   "key": "mining_target_lost",
+   "pattern": "を停止します。ターゲット",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {miner} を停止します。ターゲット",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ]
+  },
+  {
+   "key": "mining_crystal_broken",
+   "pattern": "を停止します。装着されていた",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {miner} を停止します。装着されていた",
+   "expect": [
+    "alert:mine_crystal_broken:warning"
+   ]
+  },
+  {
+   "key": "mining_crystal_broken",
+   "pattern": "を停止します。装着されていた",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {weapon} を停止します。装着されていた",
+   "expect": []
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "ストリップマイナー",
+   "log": "game",
+   "template": "[ {ts} ] (notify) ストリップマイナー がロックオンされていません。",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": "がロックオンされていません。"
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "採掘レーザー",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 採掘レーザー がロックオンされていません。",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": "がロックオンされていません。"
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "採掘専門ドローン",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 採掘専門ドローン がロックオンされていません。",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": "がロックオンされていません。"
+  },
+  {
+   "key": "logi_armor_by",
+   "pattern": "から受けました",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> から受けました {char}",
+   "expect": [
+    "repair_in:armor"
+   ]
+  },
+  {
+   "key": "logi_cap_to",
+   "pattern": "に転送されました",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> に転送されました {char}",
+   "expect": [
+    "repair_out:capacitor"
+   ]
+  },
+  {
+   "key": "logi_cap_to",
+   "pattern": "リモートキャパシタが",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> リモートキャパシタが {char}",
+   "expect": [
+    "repair_out:capacitor"
+   ]
+  },
+  {
+   "key": "logi_cap_by",
+   "pattern": "リモートキャパシタを",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> リモートキャパシタを {char}",
+   "expect": [
+    "repair_in:capacitor"
+   ]
+  },
+  {
+   "key": "jump_regex",
+   "pattern": "(.+?)から(.+?)へジャンプ中",
+   "log": "game",
+   "template": "[ {ts} ] (None) {system}から{system2}へジャンプ中",
+   "expect": [
+    "system:{system2}",
+    "alert:system_change:info"
+   ]
+  },
+  {
+   "key": "undock_regex",
+   "pattern": "(.+?)\\s+から\\s+(.+?)\\s+へ出港",
+   "log": "game",
+   "template": "[ {ts} ] (None) {station} から {system} へ出港",
+   "expect": [
+    "system:{system}",
+    "alert:system_change:info"
+   ]
+  },
+  {
+   "key": "follow_warp_regex",
+   "pattern": "(.+?)\\s+の先導でワープします",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {char} の先導でワープします",
+   "expect": [
+    "alert:follow_warp:warning"
+   ]
+  },
+  {
+   "key": "regroup_regex",
+   "pattern": "(.+?)\\s+を中心に集合します",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {char} を中心に集合します",
+   "expect": [
+    "alert:regroup:warning"
+   ]
+  },
+  {
+   "key": "mining_yield_regex",
+   "pattern": "あなたは(?<amount>[\\d.,\\s]+)ユニットの(?<ore>.+?)を採掘しました",
+   "log": "game",
+   "template": "[ {ts} ] (mining) あなたは{n}ユニットの{ore}を採掘しました",
+   "expect": [
+    "mining:ore:{n}:{ore}"
+   ]
+  },
+  {
+   "key": "mining_yield_regex",
+   "pattern": "クリティカル採掘に成功！\\s+追加で(?<amount>[\\d.,\\s]+)ユニットの(?<ore>.+?)を採掘しました",
+   "log": "game",
+   "template": "[ {ts} ] (mining) クリティカル採掘に成功！ 追加で{n}ユニットの{ore}を採掘しました",
+   "expect": [
+    "mining:ore:{n}:{ore}"
+   ]
+  },
+  {
+   "key": "local_regex",
+   "pattern": "変更後のチャンネル名\\s+:\\s*ローカル\\s*[:：]\\s*(.+)",
+   "log": "chat",
+   "template": "[ {ts} ] EVE システム > 変更後のチャンネル名 :ローカル：{system}",
+   "expect": [
+    "system:{system}",
+    "alert:system_change:info"
+   ],
+   "sender": "EVE システム"
+  },
+  {
+   "key": "log_header_keys",
+   "pattern": "キャラクター",
+   "log": "header",
+   "template": "[ {ts} ] (None) {char} is inviting you to a conversation.",
+   "expect": [
+    "alert:convo_request:warning"
+   ],
+   "pattern2": "is inviting you to a conversation."
+  },
+  {
+   "key": "log_header_keys",
+   "pattern": "傍聴者",
+   "log": "header",
+   "template": "[ {ts} ] (None) {char} is inviting you to a conversation.",
+   "expect": [
+    "alert:convo_request:warning"
+   ],
+   "pattern2": "is inviting you to a conversation."
+  }
+ ]
+}

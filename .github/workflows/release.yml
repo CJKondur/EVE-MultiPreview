@@ -132,11 +132,33 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  # No draft release unless the tests pass on the tagged commit (the same two suites CI runs).
+  test:
+    name: Test
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the .NET SDK that global.json names
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          global-json-file: global.json
+
+      - name: Test the app
+        run: dotnet test tests/EveMultiPreview.Tests/EveMultiPreview.Tests.csproj -c Debug --filter "Category!=LocalOnly&Category!=KnownFailing"
+
+      - name: Test the Linux app's shared pages
+        run: dotnet test tests/EveMultiPreview.Linux.Tests.csproj -c Debug --filter "Category!=LocalOnly&Category!=KnownFailing"
+
   # The only job that may write to the repository, and it runs none of the repository's code:
   # it takes the files the build jobs made and attaches them to a new draft release.
   draft-release:
     name: Draft the release
-    needs: [build, build-linux]
+    needs: [build, build-linux, test]
     runs-on: windows-latest
     timeout-minutes: 15
     permissions:

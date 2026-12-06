@@ -1,0 +1,332 @@
+{
+ "language": "es",
+ "origin": "pattern",
+ "header": "Oyente",
+ "lines": [
+  {
+   "key": "warp_scramble",
+   "pattern": "Estás en una zona disruptora. Aléjate",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Estás en una zona disruptora. Aléjate",
+   "expect": [
+    "alert:warp_scramble:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "Tu camuflaje se desactiva por la cercanía de lo siguiente:",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Tu camuflaje se desactiva por la cercanía de lo siguiente:",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "Tu camuflaje se desactiva por proximidad a un objeto cercano.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Tu camuflaje se desactiva por proximidad a un objeto cercano.",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "Tu camuflaje se desactiva por un pulso de lo siguiente:",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Tu camuflaje se desactiva por un pulso de lo siguiente:",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "Tu camuflaje se desactiva por un pulso del elemento",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Tu camuflaje se desactiva por un pulso del elemento",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "fleet_invite",
+   "pattern": ". Si confirmas tu adhesión, te volverás vulnerable a esta corporación, aunque sus miembros no serán vulnerables a ti a menos que decidan atacarte. ¿Seguro que quieres unirte a esta flota?",
+   "log": "game",
+   "template": "[ {ts} ] (question) . Si confirmas tu adhesión, te volverás vulnerable a esta corporación, aunque sus miembros no serán vulnerables a ti a menos que decidan atacarte. ¿Seguro que quieres unirte a esta flota?",
+   "expect": [
+    "alert:fleet_invite:warning"
+   ]
+  },
+  {
+   "key": "mining_cargo_full",
+   "pattern": "Este módulo ha completado las operaciones:",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Este módulo ha completado las operaciones:",
+   "expect": [
+    "alert:mine_cargo_full:warning"
+   ]
+  },
+  {
+   "key": "mining_cargo_full",
+   "pattern": "dispersa la carga de menas recién extraídas en el espacio sin posibilidad de recuperarlas y luego se desactiva. Tu bodega está llena.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) dispersa la carga de menas recién extraídas en el espacio sin posibilidad de recuperarlas y luego se desactiva. Tu bodega está llena.",
+   "expect": [
+    "alert:mine_cargo_full:warning"
+   ]
+  },
+  {
+   "key": "mining_depleted",
+   "pattern": "se desactiva porque detecta que el recurso que estaba recolectando es una pálida sombra de lo que solía ser.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) se desactiva porque detecta que el recurso que estaba recolectando es una pálida sombra de lo que solía ser.",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ]
+  },
+  {
+   "key": "mining_residue",
+   "pattern": "Unidades adicionales de",
+   "log": "game",
+   "template": "[ {ts} ] (mining) Unidades adicionales de",
+   "expect": []
+  },
+  {
+   "key": "mining_residue",
+   "pattern": "desperdiciadas como residuo",
+   "log": "game",
+   "template": "[ {ts} ] (mining) desperdiciadas como residuo",
+   "expect": []
+  },
+  {
+   "key": "mining_residue",
+   "pattern": "unidades adicionales del asteroide desperdiciadas como residuo",
+   "log": "game",
+   "template": "[ {ts} ] (mining) unidades adicionales del asteroide desperdiciadas como residuo",
+   "expect": []
+  },
+  {
+   "key": "convo_request",
+   "pattern": "quiere hablar contigo.",
+   "log": "game",
+   "template": "[ {ts} ] (None) {char} quiere hablar contigo.",
+   "expect": [
+    "alert:convo_request:warning"
+   ]
+  },
+  {
+   "key": "combat_miss",
+   "pattern": ") falla.",
+   "log": "game",
+   "template": "[ {ts} ] (combat) {npc} ({ship}) falla.",
+   "expect": [
+    "alert:attack:critical"
+   ]
+  },
+  {
+   "key": "combat_miss",
+   "pattern": "no impacta en tu nave.",
+   "log": "game",
+   "template": "[ {ts} ] (combat) {npc} no impacta en tu nave.",
+   "expect": [
+    "alert:attack:critical"
+   ]
+  },
+  {
+   "key": "mining_target_lost",
+   "pattern": "se desactiva porque no se ha fijado su objetivo (",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {miner} se desactiva porque no se ha fijado su objetivo (",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ]
+  },
+  {
+   "key": "mining_crystal_broken",
+   "pattern": "se desactiva por la destrucción del elemento (",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {miner} se desactiva por la destrucción del elemento (",
+   "expect": [
+    "alert:mine_crystal_broken:warning"
+   ]
+  },
+  {
+   "key": "mining_crystal_broken",
+   "pattern": "se desactiva por la destrucción del elemento (",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {weapon} se desactiva por la destrucción del elemento (",
+   "expect": []
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "Dron minero",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Dron minero se desactiva porque no se ha fijado su objetivo (",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": "se desactiva porque no se ha fijado su objetivo ("
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "Láser minero",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Láser minero se desactiva porque no se ha fijado su objetivo (",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": "se desactiva porque no se ha fijado su objetivo ("
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "extractor minero",
+   "log": "game",
+   "template": "[ {ts} ] (notify) extractor minero se desactiva porque no se ha fijado su objetivo (",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": "se desactiva porque no se ha fijado su objetivo ("
+  },
+  {
+   "key": "logi_armor_to",
+   "pattern": "blindaje remoto reparado para",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> blindaje remoto reparado para {char}",
+   "expect": [
+    "repair_out:armor"
+   ]
+  },
+  {
+   "key": "logi_armor_by",
+   "pattern": "blindaje remoto reparado por",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> blindaje remoto reparado por {char}",
+   "expect": [
+    "repair_in:armor"
+   ]
+  },
+  {
+   "key": "logi_shield_to",
+   "pattern": "de escudo remoto potenciado de",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> de escudo remoto potenciado de {char}",
+   "expect": [
+    "repair_out:shield"
+   ]
+  },
+  {
+   "key": "logi_shield_by",
+   "pattern": "de escudo remoto potenciado por",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> de escudo remoto potenciado por {char}",
+   "expect": [
+    "repair_in:shield"
+   ]
+  },
+  {
+   "key": "logi_cap_to",
+   "pattern": "condensadores remotos transmitidos a",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> condensadores remotos transmitidos a {char}",
+   "expect": [
+    "repair_out:capacitor"
+   ]
+  },
+  {
+   "key": "logi_cap_by",
+   "pattern": "condensador remoto transmitido por",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> condensador remoto transmitido por {char}",
+   "expect": [
+    "repair_in:capacitor"
+   ]
+  },
+  {
+   "key": "jump_regex",
+   "pattern": "Saltando\\s+de\\s+(.+?)\\s+a\\s+(.+)",
+   "log": "game",
+   "template": "[ {ts} ] (None) Saltando de {system} a {system2}",
+   "expect": [
+    "system:{system2}",
+    "alert:system_change:info"
+   ]
+  },
+  {
+   "key": "undock_regex",
+   "pattern": "Desacoplando\\s+nave\\s+de\\s+(.+?)\\s+en\\s+dirección\\s+al\\s+sistema\\s+solar\\s+(.+?)\\.",
+   "log": "game",
+   "template": "[ {ts} ] (None) Desacoplando nave de {station} en dirección al sistema solar {system}.",
+   "expect": [
+    "system:{system}",
+    "alert:system_change:info"
+   ]
+  },
+  {
+   "key": "follow_warp_regex",
+   "pattern": "Siguiendo\\s+a\\s+(.+?)\\s+en\\s+warp\\.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Siguiendo a {char} en warp.",
+   "expect": [
+    "alert:follow_warp:warning"
+   ]
+  },
+  {
+   "key": "regroup_regex",
+   "pattern": "Reagrupándose\\s+con\\s+(.+?)\\.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Reagrupándose con {char}.",
+   "expect": [
+    "alert:regroup:warning"
+   ]
+  },
+  {
+   "key": "mining_yield_regex",
+   "pattern": "Has\\s+extraído\\s+(?<amount>[\\d.,\\s]+)\\s+unidades\\s+de\\s+(?<ore>.+)",
+   "log": "game",
+   "template": "[ {ts} ] (mining) Has extraído {n} unidades de {ore}",
+   "expect": [
+    "mining:ore:{n}:{ore}"
+   ]
+  },
+  {
+   "key": "mining_yield_regex",
+   "pattern": "¡Extracción\\s+crítica\\s+completada!\\s+Has\\s+extraído\\s+(?<amount>[\\d.,\\s]+)\\s+unidades\\s+adicionales\\s+de\\s+(?<ore>.+)",
+   "log": "game",
+   "template": "[ {ts} ] (mining) ¡Extracción crítica completada! Has extraído {n} unidades adicionales de {ore}",
+   "expect": [
+    "mining:ore:{n}:{ore}"
+   ]
+  },
+  {
+   "key": "local_regex",
+   "pattern": "El\\s+canal\\s+ha\\s+cambiado\\s+a\\s*Local\\s*[:：]\\s*(.+)",
+   "log": "chat",
+   "template": "[ {ts} ] Sistema EVE > El canal ha cambiado aLocal：{system}",
+   "expect": [
+    "system:{system}",
+    "alert:system_change:info"
+   ],
+   "sender": "Sistema EVE"
+  },
+  {
+   "key": "log_header_keys",
+   "pattern": "Oyente",
+   "log": "header",
+   "template": "[ {ts} ] (None) {char} is inviting you to a conversation.",
+   "expect": [
+    "alert:convo_request:warning"
+   ],
+   "pattern2": "is inviting you to a conversation."
+  },
+  {
+   "key": "log_header_keys",
+   "pattern": "Personaje",
+   "log": "header",
+   "template": "[ {ts} ] (None) {char} is inviting you to a conversation.",
+   "expect": [
+    "alert:convo_request:warning"
+   ],
+   "pattern2": "is inviting you to a conversation."
+  }
+ ]
+}

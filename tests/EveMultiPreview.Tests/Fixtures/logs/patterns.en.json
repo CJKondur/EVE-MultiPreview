@@ -1,0 +1,441 @@
+{
+ "language": "en",
+ "origin": "pattern",
+ "header": "Listener",
+ "lines": [
+  {
+   "key": "warp_scramble",
+   "pattern": "You are within a warp disruption zone. Get",
+   "log": "game",
+   "template": "[ {ts} ] (notify) You are within a warp disruption zone. Get",
+   "expect": [
+    "alert:warp_scramble:critical"
+   ]
+  },
+  {
+   "key": "warp_scramble",
+   "pattern": "warp disruption zone",
+   "log": "game",
+   "template": "[ {ts} ] (notify) warp disruption zone",
+   "expect": [
+    "alert:warp_scramble:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "Your cloak deactivates due to a pulse from a",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Your cloak deactivates due to a pulse from a",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "Your cloak deactivates due to proximity to a nearby",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Your cloak deactivates due to proximity to a nearby",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "Your cloak deactivates due to proximity to a nearby object.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Your cloak deactivates due to proximity to a nearby object.",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "cloak deactivates",
+   "log": "game",
+   "template": "[ {ts} ] (notify) cloak deactivates",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "fleet_invite",
+   "pattern": ". Confirming that you will join this fleet will make you vulnerable to this corporation, however they will not be vulnerable to you unless they decide to attack you. Are you sure you want to join this fleet?",
+   "log": "game",
+   "template": "[ {ts} ] (question) . Confirming that you will join this fleet will make you vulnerable to this corporation, however they will not be vulnerable to you unless they decide to attack you. Are you sure you want to join this fleet?",
+   "expect": [
+    "alert:fleet_invite:warning"
+   ]
+  },
+  {
+   "key": "fleet_invite",
+   "pattern": "join their fleet",
+   "log": "game",
+   "template": "[ {ts} ] (question) join their fleet",
+   "expect": [
+    "alert:fleet_invite:warning"
+   ]
+  },
+  {
+   "key": "mining_cargo_full",
+   "pattern": "cargo hold is full",
+   "log": "game",
+   "template": "[ {ts} ] (notify) cargo hold is full",
+   "expect": [
+    "alert:mine_cargo_full:warning"
+   ]
+  },
+  {
+   "key": "mining_cargo_full",
+   "pattern": "disperses its load of freshly mined ore into space unrecoverably, then deactivates. Your cargo hold is full.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) disperses its load of freshly mined ore into space unrecoverably, then deactivates. Your cargo hold is full.",
+   "expect": [
+    "alert:mine_cargo_full:warning"
+   ]
+  },
+  {
+   "key": "mining_cargo_full",
+   "pattern": "has completed operations. Ship's cargo hold is full.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) has completed operations. Ship's cargo hold is full.",
+   "expect": [
+    "alert:mine_cargo_full:warning"
+   ]
+  },
+  {
+   "key": "mining_depleted",
+   "pattern": "deactivates as it finds the resource it was harvesting a pale shadow of its former glory.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) deactivates as it finds the resource it was harvesting a pale shadow of its former glory.",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ]
+  },
+  {
+   "key": "mining_depleted",
+   "pattern": "pale shadow of its former glory",
+   "log": "game",
+   "template": "[ {ts} ] (notify) pale shadow of its former glory",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ]
+  },
+  {
+   "key": "mining_residue",
+   "pattern": "as residue",
+   "log": "game",
+   "template": "[ {ts} ] (mining) as residue",
+   "expect": []
+  },
+  {
+   "key": "mining_residue",
+   "pattern": "residue",
+   "log": "game",
+   "template": "[ {ts} ] (mining) residue",
+   "expect": []
+  },
+  {
+   "key": "mining_residue",
+   "pattern": "units depleted from",
+   "log": "game",
+   "template": "[ {ts} ] (mining) units depleted from",
+   "expect": []
+  },
+  {
+   "key": "mining_residue",
+   "pattern": "units depleted from asteroid as residue",
+   "log": "game",
+   "template": "[ {ts} ] (mining) units depleted from asteroid as residue",
+   "expect": []
+  },
+  {
+   "key": "convo_request",
+   "pattern": "inviting you to a conversation",
+   "log": "game",
+   "template": "[ {ts} ] (None) {char} inviting you to a conversation",
+   "expect": [
+    "alert:convo_request:warning"
+   ]
+  },
+  {
+   "key": "convo_request",
+   "pattern": "is inviting you to a conversation.",
+   "log": "game",
+   "template": "[ {ts} ] (None) {char} is inviting you to a conversation.",
+   "expect": [
+    "alert:convo_request:warning"
+   ]
+  },
+  {
+   "key": "combat_miss",
+   "pattern": ") misses you",
+   "log": "game",
+   "template": "[ {ts} ] (combat) {npc} ({ship}) misses you",
+   "expect": [
+    "alert:attack:critical"
+   ]
+  },
+  {
+   "key": "combat_miss",
+   "pattern": "misses you",
+   "log": "game",
+   "template": "[ {ts} ] (combat) {npc} misses you",
+   "expect": [
+    "alert:attack:critical"
+   ],
+   "pve": []
+  },
+  {
+   "key": "mining_target_lost",
+   "pattern": "deactivates because its target,",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {miner} deactivates because its target,",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ]
+  },
+  {
+   "key": "mining_crystal_broken",
+   "pattern": "deactivates due to the destruction",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {miner} deactivates due to the destruction",
+   "expect": [
+    "alert:mine_crystal_broken:warning"
+   ]
+  },
+  {
+   "key": "mining_crystal_broken",
+   "pattern": "deactivates due to the destruction of the",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {miner} deactivates due to the destruction of the",
+   "expect": [
+    "alert:mine_crystal_broken:warning"
+   ]
+  },
+  {
+   "key": "mining_crystal_broken",
+   "pattern": "deactivates due to the destruction",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {weapon} deactivates due to the destruction",
+   "expect": []
+  },
+  {
+   "key": "mining_crystal_broken",
+   "pattern": "deactivates due to the destruction of the",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {weapon} deactivates due to the destruction of the",
+   "expect": []
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "Harvester",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Harvester deactivates because its target,",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": "deactivates because its target,"
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "Miner ",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Miner deactivates because its target,",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": "deactivates because its target,"
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "Mining Drone",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Mining Drone deactivates because its target,",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": "deactivates because its target,"
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "Mining Laser",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Mining Laser deactivates because its target,",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": "deactivates because its target,"
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "Strip Miner",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Strip Miner deactivates because its target,",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": "deactivates because its target,"
+  },
+  {
+   "key": "logi_armor_to",
+   "pattern": "remote armor repaired to",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> remote armor repaired to {char}",
+   "expect": [
+    "repair_out:armor"
+   ]
+  },
+  {
+   "key": "logi_armor_by",
+   "pattern": "remote armor repaired by",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> remote armor repaired by {char}",
+   "expect": [
+    "repair_in:armor"
+   ]
+  },
+  {
+   "key": "logi_shield_to",
+   "pattern": "remote shield boosted to",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> remote shield boosted to {char}",
+   "expect": [
+    "repair_out:shield"
+   ]
+  },
+  {
+   "key": "logi_shield_by",
+   "pattern": "remote shield boosted by",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> remote shield boosted by {char}",
+   "expect": [
+    "repair_in:shield"
+   ]
+  },
+  {
+   "key": "logi_cap_to",
+   "pattern": "remote capacitor transmitted to",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> remote capacitor transmitted to {char}",
+   "expect": [
+    "repair_out:capacitor"
+   ]
+  },
+  {
+   "key": "logi_cap_by",
+   "pattern": "remote capacitor transmitted by",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> remote capacitor transmitted by {char}",
+   "expect": [
+    "repair_in:capacitor"
+   ]
+  },
+  {
+   "key": "jump_regex",
+   "pattern": "Jumping\\s+from\\s+(.+?)\\s+to\\s+(.+)",
+   "log": "game",
+   "template": "[ {ts} ] (None) Jumping from {system} to {system2}",
+   "expect": [
+    "system:{system2}",
+    "alert:system_change:info"
+   ]
+  },
+  {
+   "key": "undock_regex",
+   "pattern": "Undocking\\s+from\\s+(.+?)\\s+to\\s+(.+?)\\s+solar\\s+system\\.",
+   "log": "game",
+   "template": "[ {ts} ] (None) Undocking from {station} to {system} solar system.",
+   "expect": [
+    "system:{system}",
+    "alert:system_change:info"
+   ]
+  },
+  {
+   "key": "follow_warp_regex",
+   "pattern": "Following\\s+(.+?)\\s+in\\s+warp",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Following {char} in warp",
+   "expect": [
+    "alert:follow_warp:warning"
+   ]
+  },
+  {
+   "key": "regroup_regex",
+   "pattern": "Regrouping\\s+to\\s+(.+)",
+   "log": "game",
+   "template": "[ {ts} ] (notify) Regrouping to {char}",
+   "expect": [
+    "alert:regroup:warning"
+   ]
+  },
+  {
+   "key": "mining_yield_regex",
+   "pattern": "Critical\\s+mining\\s+success!\\s+You\\s+mined\\s+an\\s+additional\\s+(?<amount>[\\d.,\\s]+)\\s+units\\s+of\\s+(?<ore>.+)",
+   "log": "game",
+   "template": "[ {ts} ] (mining) Critical mining success! You mined an additional {n} units of {ore}",
+   "expect": [
+    "mining:ore:{n}:{ore}"
+   ]
+  },
+  {
+   "key": "mining_yield_regex",
+   "pattern": "You\\s+mined\\s+(?<amount>[\\d.,\\s]+)\\s+units\\s+of\\s+(?<ore>.+)",
+   "log": "game",
+   "template": "[ {ts} ] (mining) You mined {n} units of {ore}",
+   "expect": [
+    "mining:ore:{n}:{ore}"
+   ]
+  },
+  {
+   "key": "local_regex",
+   "pattern": "Channel\\s+changed\\s+to\\s*Local\\s*[:：]\\s*(.+)",
+   "log": "chat",
+   "template": "[ {ts} ] EVE System > Channel changed toLocal：{system}",
+   "expect": [
+    "system:{system}",
+    "alert:system_change:info"
+   ],
+   "sender": "EVE System"
+  },
+  {
+   "key": "warp_scramble_combat",
+   "pattern": "warp scramble attempt",
+   "log": "game",
+   "template": "[ {ts} ] (combat) warp scramble attempt from {npc} to you!",
+   "expect": [
+    "alert:warp_scramble:critical"
+   ],
+   "pve": []
+  },
+  {
+   "key": "warp_scramble_combat",
+   "pattern": "warp disruption attempt",
+   "log": "game",
+   "template": "[ {ts} ] (combat) warp disruption attempt from {npc} to you!",
+   "expect": [
+    "alert:warp_scramble:critical"
+   ],
+   "pve": []
+  },
+  {
+   "key": "log_header_keys",
+   "pattern": "Character",
+   "log": "header",
+   "template": "[ {ts} ] (None) {char} is inviting you to a conversation.",
+   "expect": [
+    "alert:convo_request:warning"
+   ],
+   "pattern2": "is inviting you to a conversation."
+  },
+  {
+   "key": "log_header_keys",
+   "pattern": "Listener",
+   "log": "header",
+   "template": "[ {ts} ] (None) {char} is inviting you to a conversation.",
+   "expect": [
+    "alert:convo_request:warning"
+   ],
+   "pattern2": "is inviting you to a conversation."
+  }
+ ]
+}

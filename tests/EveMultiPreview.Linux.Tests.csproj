@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- S2: the Linux app's sources (shared files, Linux shims, the Linux window) compiled for a Windows test host, so the
+       shared settings pages can be built and read headless. It sits directly in tests/ because SharedSources.props names
+       its files relative to a project one folder below the repo root. Nothing here is created as a window. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <IsPublishable>false</IsPublishable>
+    <RootNamespace>EveMultiPreview.Linux.Tests</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+    <!-- Linux/Program.cs has the app's Main. -->
+    <GenerateProgramFile>false</GenerateProgramFile>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+    <PackageReference Include="Avalonia" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Themes.Simple" Version="12.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Compile Include="..\Models\*.cs" LinkBase="Shared\Models" />
+    <Compile Include="..\Converters\*.cs" LinkBase="Shared\Converters" />
+    <Compile Include="..\Linux\**\*.cs" Exclude="..\Linux\obj\**;..\Linux\bin\**" LinkBase="Linux" />
+    <Compile Include="LinuxCheck\*.cs" />
+    <EmbeddedResource Include="..\Resources\Strings.*.xaml" WithCulture="false" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\Linux\Resources\LinuxStrings.*.xaml" WithCulture="false" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\Icon.ico" LogicalName="Icon.ico" />
+    <EmbeddedResource Include="..\Resources\alert_patterns.json" LogicalName="EveMultiPreview.Resources.alert_patterns.json" />
+    <!-- S4: the Windows look files and the fonts' licences, as the Linux app embeds them. -->
+    <EmbeddedResource Include="..\SettingsUi\Styles\*.xaml" Exclude="..\SettingsUi\Styles\Windows11Controls.xaml" WithCulture="false" LogicalName="Look.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\Resources\Fonts\**\OFL.txt" WithCulture="false" LogicalName="Font.%(RecursiveDir)OFL.txt" />
+  </ItemGroup>
+  <Import Project="..\Linux\SharedSources.props" />
+
+</Project>
