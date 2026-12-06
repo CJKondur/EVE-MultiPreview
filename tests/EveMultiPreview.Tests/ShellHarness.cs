@@ -62,8 +62,11 @@ public sealed class ShellHarness : IDisposable
             UiStyles.UseLanguage(fontLanguage ?? "en");   // the look's title and key fonts, as App's language makes them
             if (fontLanguage != null) Shell.FontFamily = UiFont.For(fontLanguage);
             Root.UpdateLayout();
-            if (Math.Abs(Shell.ActualWidth - width) > 1 || Math.Abs(Shell.ActualHeight - 800) > 1)
-                throw new InvalidOperationException($"the harness window is {Shell.ActualWidth:F0} x {Shell.ActualHeight:F0}, not {width:F0} x 800");
+            // The window's own minimum (it grows with the settings' text size) may make it wider than asked; the screen
+            // must never make it narrower.
+            double wantWidth = Math.Max(width, Shell.MinWidth), wantHeight = Math.Max(800, Shell.MinHeight);
+            if (Math.Abs(Shell.ActualWidth - wantWidth) > 1 || Math.Abs(Shell.ActualHeight - wantHeight) > 1)
+                throw new InvalidOperationException($"the harness window is {Shell.ActualWidth:F0} x {Shell.ActualHeight:F0}, not {wantWidth:F0} x {wantHeight:F0}");
         }
         catch
         {
