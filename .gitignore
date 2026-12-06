@@ -43,9 +43,17 @@ StreamDeckPlugin/**/logs/
 !Resources/EVE.MultiPreview.streamDeckPlugin
 
 # ── Local only: git holds just what builds the app, plus the release workflow, README and LICENSE ──
-# (owner 2026-10-28). Tests, the Stream Deck plugin, tools, plans and notes stay on the owner's PC.
+# (owner 2026-10-28). The Stream Deck plugin, tools, plans and notes stay on the owner's PC.
+# Tests are in git since 2026-12-06 so CI runs them, except players' real config files (they hold character
+# names) and any real game or chat logs and screenshots someone drops beside the fixtures.
 EveMultiPreview.sln
-tests/
+tests/**/Fixtures/real-configs/
+tests/**/*.log
+tests/**/*.txt
+tests/**/*.png
+tests/**/*.jpg
+# Fixtures/logs holds the alert-pattern JSON the log tests read (no real logs); the Logs/ rule above would hide it.
+!tests/**/Fixtures/logs/
 StreamDeckPlugin/
 tools/
 docs/

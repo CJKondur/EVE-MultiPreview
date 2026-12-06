@@ -1,0 +1,600 @@
+{
+ "language": "en",
+ "lines": [
+  {
+   "shape": "combat.hit.in.player",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffcc0000><b>1</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>Fixture Alpha[FIXT1](Rifter)</b><font size=10><color=0x77ffffff> - 125mm Gatling AutoCannon II - Hits"
+  },
+  {
+   "shape": "combat.hit.in.player",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffcc0000><b>1</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>Fixture Bravo Two[GLD.N](Sabre)</b><font size=10><color=0x77ffffff> - Heavy Pulse Laser II - Grazes"
+  },
+  {
+   "shape": "combat.hit.in.player",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffcc0000><b>12</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>F1xture Charlie[-F-X-](Guardian)</b><font size=10><color=0x77ffffff> - Scourge Fury Heavy Missile - Smashes"
+  },
+  {
+   "shape": "combat.hit.in.player",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffcc0000><b>123</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>golden delta[9FX](Vexor Navy Issue)</b><font size=10><color=0x77ffffff> - Hobgoblin II - Glances Off"
+  },
+  {
+   "shape": "combat.hit.in.player",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffcc0000><b>123</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>Echo O'Fixture[F1X9](Machariel)</b><font size=10><color=0x77ffffff> - 125mm Gatling AutoCannon II - Penetrates"
+  },
+  {
+   "shape": "combat.hit.in.player",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffcc0000><b>123</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>Fox-Trot Golden[FIXT1](Rifter)</b><font size=10><color=0x77ffffff> - Heavy Pulse Laser II - Wrecks"
+  },
+  {
+   "shape": "combat.hit.in.npc.weapon",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffcc0000><b>12</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>Guristas Despoiler</b><font size=10><color=0x77ffffff> - Scourge Fury Heavy Missile - Hits"
+  },
+  {
+   "shape": "combat.hit.in.npc.weapon",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffcc0000><b>123</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>Angel Outer Zarzakh Dramiel</b><font size=10><color=0x77ffffff> - Hobgoblin II - Penetrates"
+  },
+  {
+   "shape": "combat.hit.in.npc.weapon",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffcc0000><b>12</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>Sansha's Minion</b><font size=10><color=0x77ffffff> - 125mm Gatling AutoCannon II - Grazes"
+  },
+  {
+   "shape": "combat.hit.in.npc.weapon",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffcc0000><b>12</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>Dire Pithum Mortifier</b><font size=10><color=0x77ffffff> - Heavy Pulse Laser II - Glances Off"
+  },
+  {
+   "shape": "combat.hit.in.npc.weapon",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffcc0000><b>123</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>Arch Gistum Centurion</b><font size=10><color=0x77ffffff> - Scourge Fury Heavy Missile - Smashes"
+  },
+  {
+   "shape": "combat.hit.in.npc.weapon",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffcc0000><b>12</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>Guristas Despoiler</b><font size=10><color=0x77ffffff> - Hobgoblin II - Wrecks"
+  },
+  {
+   "shape": "combat.hit.in.npc",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffcc0000><b>1</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>Angel Outer Zarzakh Dramiel</b><font size=10><color=0x77ffffff> - Grazes"
+  },
+  {
+   "shape": "combat.hit.in.npc",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffcc0000><b>1</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>Sansha's Minion</b><font size=10><color=0x77ffffff> - Hits"
+  },
+  {
+   "shape": "combat.hit.in.npc",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffcc0000><b>12</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>Dire Pithum Mortifier</b><font size=10><color=0x77ffffff> - Glances Off"
+  },
+  {
+   "shape": "combat.hit.in.npc",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffcc0000><b>12</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>Arch Gistum Centurion</b><font size=10><color=0x77ffffff> - Smashes"
+  },
+  {
+   "shape": "combat.hit.in.npc",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffcc0000><b>12</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>Guristas Despoiler</b><font size=10><color=0x77ffffff> - Penetrates"
+  },
+  {
+   "shape": "combat.hit.in.npc",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffcc0000><b>12</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>Angel Outer Zarzakh Dramiel</b><font size=10><color=0x77ffffff> - Wrecks"
+  },
+  {
+   "shape": "combat.hit.out.player",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xff00ffff><b>123</b> <color=0x77ffffff><font size=10>to</font> <b><color=0xffffffff>G0lden[GLD.N](Sabre)</b><font size=10><color=0x77ffffff> - 125mm Gatling AutoCannon II - Hits"
+  },
+  {
+   "shape": "combat.hit.out.player",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xff00ffff><b>12</b> <color=0x77ffffff><font size=10>to</font> <b><color=0xffffffff>Fixture Alpha[-F-X-](Guardian)</b><font size=10><color=0x77ffffff> - Heavy Pulse Laser II - Smashes"
+  },
+  {
+   "shape": "combat.hit.out.npc",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xff00ffff><b>12</b> <color=0x77ffffff><font size=10>to</font> <b><color=0xffffffff>Sansha's Minion</b><font size=10><color=0x77ffffff> - Scourge Fury Heavy Missile - Hits"
+  },
+  {
+   "shape": "combat.hit.out.npc",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xff00ffff><b>123</b> <color=0x77ffffff><font size=10>to</font> <b><color=0xffffffff>Dire Pithum Mortifier</b><font size=10><color=0x77ffffff> - Hobgoblin II - Penetrates"
+  },
+  {
+   "shape": "combat.hit.out.npc",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xff00ffff><b>123</b> <color=0x77ffffff><font size=10>to</font> <b><color=0xffffffff>Arch Gistum Centurion</b><font size=10><color=0x77ffffff> - 125mm Gatling AutoCannon II - Smashes"
+  },
+  {
+   "shape": "combat.miss.in.drone",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) Hobgoblin II belonging to Fixture Bravo Two misses you completely - Hobgoblin II"
+  },
+  {
+   "shape": "combat.miss.in.drone",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) Warrior II belonging to F1xture Charlie misses you completely - Warrior II"
+  },
+  {
+   "shape": "combat.miss.in.weapon",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) golden delta misses you completely - Heavy Pulse Laser II"
+  },
+  {
+   "shape": "combat.miss.in.weapon",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) Echo O'Fixture misses you completely - Scourge Fury Heavy Missile"
+  },
+  {
+   "shape": "combat.miss.in.npc",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) Guristas Despoiler misses you completely"
+  },
+  {
+   "shape": "combat.miss.in.npc",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) Angel Outer Zarzakh Dramiel misses you completely"
+  },
+  {
+   "shape": "combat.miss.in.npc",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) Sansha's Minion misses you completely"
+  },
+  {
+   "shape": "combat.miss.out",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) Your Hammerhead II misses Dire Pithum Mortifier completely - Hammerhead II"
+  },
+  {
+   "shape": "combat.miss.out",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) Your Hobgoblin II misses Arch Gistum Centurion completely - Hobgoblin II"
+  },
+  {
+   "shape": "combat.tackle.in.player",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffffffff><b>Warp disruption attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b><font size=12><color=0xFFFFFFFF><b>Fox-Trot Golden</b> </color></font><font size=12><color=0xFFFFB300>[FIXAL]</color></font><font size=12>[9FX]</font> <font size=12><color=0xFFFFFFFF><b>Vexor Navy Issue</b></color></font></b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font>you!"
+  },
+  {
+   "shape": "combat.tackle.in.player",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b><font size=12><color=0xFFFFFFFF><b>G0lden</b> </color></font><font size=12><color=0xFFFFB300>[GOLD.]</color></font><font size=12>[F1X9]</font> <font size=12><color=0xFFFFFFFF><b>Machariel</b></color></font></b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font>you!"
+  },
+  {
+   "shape": "combat.tackle.in.player",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffffffff><b>Warp disruption attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b><font size=12><color=0xFFFFFFFF><b>Fixture Alpha</b> </color></font><font size=12><color=0xFFFFB300>[F I X]</color></font><font size=12>[FIXT1]</font> <font size=12><color=0xFFFFFFFF><b>Rifter</b></color></font></b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font>you!"
+  },
+  {
+   "shape": "combat.tackle.in.player",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b><font size=12><color=0xFFFFFFFF><b>Fixture Bravo Two</b> </color></font><font size=12><color=0xFFFFB300>[.FXG.]</color></font><font size=12>[GLD.N]</font> <font size=12><color=0xFFFFFFFF><b>Sabre</b></color></font></b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font>you!"
+  },
+  {
+   "shape": "combat.tackle.in.player.noalliance",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b><font size=12><color=0xFFFFFFFF><b>F1xture Charlie</b> </color></font><font size=12>[-F-X-]</font> <font size=12><color=0xFFFFFFFF><b>Guardian</b></color></font></b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font>you!"
+  },
+  {
+   "shape": "combat.tackle.in.player.noalliance",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffffffff><b>Warp disruption attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b><font size=12><color=0xFFFFFFFF><b>golden delta</b> </color></font><font size=12>[9FX]</font> <font size=12><color=0xFFFFFFFF><b>Vexor Navy Issue</b></color></font></b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font>you!"
+  },
+  {
+   "shape": "combat.tackle.in.npc",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b>Guristas Despoiler</b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font>you!"
+  },
+  {
+   "shape": "combat.tackle.in.npc",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffffffff><b>Warp disruption attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b>Angel Outer Zarzakh Dramiel</b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font>you!"
+  },
+  {
+   "shape": "combat.tackle.others",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffffffff><b>Warp disruption attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b><font size=12><color=0xFFFFFFFF><b>Echo O'Fixture</b> </color></font><font size=12><color=0xFFFFB300>[FIXAL]</color></font><font size=12>[F1X9]</font> <font size=12><color=0xFFFFFFFF><b>Machariel</b></color></font></b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font><font size=12><color=0xFFFFFFFF><b>Fox-Trot Golden</b> </color></font><font size=12><color=0xFFFFB300>[GOLD.]</color></font><font size=12>[FIXT1]</font> <font size=12><color=0xFFFFFFFF><b>Rifter</b></color></font>"
+  },
+  {
+   "shape": "combat.tackle.others",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b><font size=12><color=0xFFFFFFFF><b>G0lden</b> </color></font><font size=12><color=0xFFFFB300>[F I X]</color></font><font size=12>[GLD.N]</font> <font size=12><color=0xFFFFFFFF><b>Sabre</b></color></font></b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font><font size=12><color=0xFFFFFFFF><b>Fixture Alpha</b> </color></font><font size=12><color=0xFFFFB300>[.FXG.]</color></font><font size=12>[-F-X-]</font> <font size=12><color=0xFFFFFFFF><b>Guardian</b></color></font>"
+  },
+  {
+   "shape": "combat.tackle.out",
+   "origin": "synthetic",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b>you</b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font><font size=12><color=0xFFFFFFFF><b>Fixture Bravo Two</b> </color></font><font size=12><color=0xFFFFB300>[FIXAL]</color></font><font size=12>[9FX]</font> <font size=12><color=0xFFFFFFFF><b>Vexor Navy Issue</b></color></font>"
+  },
+  {
+   "shape": "combat.tackle.out",
+   "origin": "synthetic",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffffffff><b>Warp disruption attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b>you</b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font><font size=12><color=0xFFFFFFFF><b>F1xture Charlie</b> </color></font><font size=12><color=0xFFFFB300>[GOLD.]</color></font><font size=12>[F1X9]</font> <font size=12><color=0xFFFFFFFF><b>Machariel</b></color></font>"
+  },
+  {
+   "shape": "combat.rep.in.armor",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffccff66><b>1</b><color=0x77ffffff><font size=10> remote armor repaired by </font><b><color=0xffffffff><font size=12><color=0xFFFFFFFF><b>golden delta</b> </color></font><font size=12><color=0xFFFFB300>[F I X]</color></font><font size=12>[FIXT1]</font> <font size=12><color=0xFFFFFFFF><b>Rifter</b></color></font></b><color=0x77ffffff><font size=10> - Large Remote Armor Repairer II</font>"
+  },
+  {
+   "shape": "combat.rep.out.armor",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffccff66><b>123</b><color=0x77ffffff><font size=10> remote armor repaired to </font><b><color=0xffffffff><font size=12><color=0xFFFFFFFF><b>Echo O'Fixture</b> </color></font><font size=12><color=0xFFFFB300>[.FXG.]</color></font><font size=12>[GLD.N]</font> <font size=12><color=0xFFFFFFFF><b>Sabre</b></color></font></b><color=0x77ffffff><font size=10> - Large Remote Shield Booster II</font>"
+  },
+  {
+   "shape": "combat.rep.in.shield",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffccff66><b>123</b><color=0x77ffffff><font size=10> remote shield boosted by </font><b><color=0xffffffff><font size=12><color=0xFFFFFFFF><b>Fox-Trot Golden</b> </color></font><font size=12><color=0xFFFFB300>[FIXAL]</color></font><font size=12>[-F-X-]</font> <font size=12><color=0xFFFFFFFF><b>Guardian</b></color></font></b><color=0x77ffffff><font size=10> - Large Remote Capacitor Transmitter II</font>"
+  },
+  {
+   "shape": "combat.rep.out.shield",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffccff66><b>123</b><color=0x77ffffff><font size=10> remote shield boosted to </font><b><color=0xffffffff><font size=12><color=0xFFFFFFFF><b>G0lden</b> </color></font><font size=12><color=0xFFFFB300>[GOLD.]</color></font><font size=12>[9FX]</font> <font size=12><color=0xFFFFFFFF><b>Vexor Navy Issue</b></color></font></b><color=0x77ffffff><font size=10> - Small Tractor Beam I</font>"
+  },
+  {
+   "shape": "combat.rep.in.cap",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffccff66><b>123</b><color=0x77ffffff><font size=10> remote capacitor transmitted by </font><b><color=0xffffffff><font size=12><color=0xFFFFFFFF><b>Fixture Alpha</b> </color></font><font size=12><color=0xFFFFB300>[F I X]</color></font><font size=12>[F1X9]</font> <font size=12><color=0xFFFFFFFF><b>Machariel</b></color></font></b><color=0x77ffffff><font size=10> - Salvager I</font>"
+  },
+  {
+   "shape": "combat.rep.out.cap",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffccff66><b>12</b><color=0x77ffffff><font size=10> remote capacitor transmitted to </font><b><color=0xffffffff><font size=12><color=0xFFFFFFFF><b>Fixture Bravo Two</b> </color></font><font size=12><color=0xFFFFB300>[.FXG.]</color></font><font size=12>[FIXT1]</font> <font size=12><color=0xFFFFFFFF><b>Rifter</b></color></font></b><color=0x77ffffff><font size=10> - Heavy Energy Neutralizer II</font>"
+  },
+  {
+   "shape": "combat.neut.in",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0xffe57f7f><b>12 GJ</b><color=0x77ffffff><font size=10> energy neutralized </font><b><color=0xffffffff>Sansha's Minion</b><color=0x77ffffff><font size=10> - Large Remote Armor Repairer II</font>"
+  },
+  {
+   "shape": "combat.jammed",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (combat) <color=0x77ffffff><font size=10>You're</font> <color=0xffffffff><b>jammed</b> <color=0x77ffffff><font size=10>by</font> <color=0xffffffff><b>Dire Pithum Mortifier</b><color=0x77ffffff><font size=10> - Large Remote Shield Booster II</font>"
+  },
+  {
+   "shape": "notify.follow",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Following F1xture Charlie in warp"
+  },
+  {
+   "shape": "notify.follow",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Following golden delta in warp"
+  },
+  {
+   "shape": "notify.follow",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Following Echo O'Fixture in warp"
+  },
+  {
+   "shape": "notify.regroup",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Regrouping to Fox-Trot Golden"
+  },
+  {
+   "shape": "notify.regroup",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Regrouping to G0lden"
+  },
+  {
+   "shape": "notify.regroup.bare",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Regrouping"
+  },
+  {
+   "shape": "notify.decloak",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Your cloak deactivates due to proximity to a nearby Stargate (Caldari System)."
+  },
+  {
+   "shape": "notify.decloak",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Your cloak deactivates due to proximity to a nearby Mobile Tractor Unit."
+  },
+  {
+   "shape": "notify.decloak",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Your cloak deactivates due to proximity to a nearby 'Wetu' Mobile Depot."
+  },
+  {
+   "shape": "notify.bubble.ship",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) You are within a warp disruption zone. Get 12345.6 meters from Fixture Alpha's Sabre to warp."
+  },
+  {
+   "shape": "notify.bubble.ship",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) You are within a warp disruption zone. Get 12345.6 meters from Fixture Bravo Two's Guardian to warp."
+  },
+  {
+   "shape": "notify.bubble.probe",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) You are within a warp disruption zone. Get 12345.6 meters from Warp Disrupt Probe to warp."
+  },
+  {
+   "shape": "notify.mine.cargo_full",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Your Miner II has completed operations. Ship's cargo hold is full."
+  },
+  {
+   "shape": "notify.mine.cargo_full",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Your Modulated Strip Miner II has completed operations. Ship's cargo hold is full."
+  },
+  {
+   "shape": "notify.mine.cargo_full",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Your Ice Harvester II has completed operations. Ship's cargo hold is full."
+  },
+  {
+   "shape": "notify.mine.depleted",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Modulated Deep Core Miner II deactivates as it finds the resource it was harvesting a pale shadow of its former glory."
+  },
+  {
+   "shape": "notify.mine.depleted",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Miner II deactivates as it finds the resource it was harvesting a pale shadow of its former glory."
+  },
+  {
+   "shape": "notify.mine.depleted",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Modulated Strip Miner II deactivates as it finds the resource it was harvesting a pale shadow of its former glory."
+  },
+  {
+   "shape": "notify.mine.crystal",
+   "origin": "synthetic",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Ice Harvester II deactivates due to the destruction of the Veldspar Mining Crystal II it was fitted with."
+  },
+  {
+   "shape": "notify.mine.crystal",
+   "origin": "synthetic",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Modulated Deep Core Miner II deactivates due to the destruction of the Scordite Mining Crystal I it was fitted with."
+  },
+  {
+   "shape": "notify.weapon.crystal",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Hobgoblin II deactivates due to the destruction of the Scorch M it was fitted with."
+  },
+  {
+   "shape": "notify.weapon.crystal",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) 125mm Gatling AutoCannon II deactivates due to the destruction of the Conflagration L it was fitted with."
+  },
+  {
+   "shape": "notify.mine.target_lost",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Miner II deactivates because its target, Veldspar, is not locked."
+  },
+  {
+   "shape": "notify.mine.target_lost",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Modulated Strip Miner II deactivates because its target, Dense Veldspar, is not locked."
+  },
+  {
+   "shape": "notify.mine.gone",
+   "origin": "synthetic",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Ice Harvester II deactivates as the item it was targeted at is no longer present."
+  },
+  {
+   "shape": "notify.mine.gone",
+   "origin": "synthetic",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Modulated Deep Core Miner II deactivates as the item it was targeted at is no longer present."
+  },
+  {
+   "shape": "notify.mine.strayed",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Miner II deactivates without transfering ore to your cargo hold because your ship has strayed to a distance of 12345.67 m, beyond its mining range of 12345.67 m."
+  },
+  {
+   "shape": "notify.mine.strayed",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Modulated Strip Miner II deactivates without transfering ore to your cargo hold because your ship has strayed to a distance of 12345.67 m, beyond its mining range of 12345.67 m."
+  },
+  {
+   "shape": "notify.module.target_lost",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Large Remote Capacitor Transmitter II deactivates because its target, F1xture Charlie, is not locked."
+  },
+  {
+   "shape": "notify.module.target_lost",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Small Tractor Beam I deactivates because its target, golden delta, is not locked."
+  },
+  {
+   "shape": "notify.module.gone",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Salvager I deactivates as the item it was targeted at is no longer present."
+  },
+  {
+   "shape": "notify.module.explode",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Heavy Energy Neutralizer II deactivates as Arch Gistum Centurion begins to explode."
+  },
+  {
+   "shape": "notify.burst",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) Your <b>Mining Foreman Burst II</b> has applied bonuses to <b>12</b> fleet members."
+  },
+  {
+   "shape": "notify.drones.back",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) All drones returning to drone bay"
+  },
+  {
+   "shape": "question.fleet_invite",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (question) <a href=\"showinfo:1377//9900000001\">Echo O'Fixture</a> wants you to join their fleet, do you accept?<br><br>NOTE: Attacking members of your fleet is not a CONCORD sanctioned activity and may result in security status loss and police response."
+  },
+  {
+   "shape": "question.fleet_invite",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (question) <a href=\"showinfo:1377//9900000002\">Fox-Trot Golden</a> wants you to join their fleet, do you accept?<br><br>NOTE: Attacking members of your fleet is not a CONCORD sanctioned activity and may result in security status loss and police response."
+  },
+  {
+   "shape": "question.fleet_invite",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (question) <a href=\"showinfo:1377//9900000003\">G0lden</a> wants you to join their fleet, do you accept?<br><br>NOTE: Attacking members of your fleet is not a CONCORD sanctioned activity and may result in security status loss and police response."
+  },
+  {
+   "shape": "question.fleet_join_confirm",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (question) Are you sure you want to join the fleet commanded by <a href=\"showinfo:1377//9900000001\">Fixture Alpha</a>?"
+  },
+  {
+   "shape": "question.fleet_join_confirm",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (question) Are you sure you want to join the fleet commanded by <a href=\"showinfo:1377//9900000002\">Fixture Bravo Two</a>?"
+  },
+  {
+   "shape": "none.convo",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (None) <a href=showinfo:1377//9900000003>F1xture Charlie</a> is inviting you to a conversation."
+  },
+  {
+   "shape": "none.convo",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (None) <a href=showinfo:1377//9900000001>golden delta</a> is inviting you to a conversation."
+  },
+  {
+   "shape": "none.convo",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (None) <a href=showinfo:1377//9900000002>Echo O'Fixture</a> is inviting you to a conversation."
+  },
+  {
+   "shape": "none.jump",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (None) Jumping from Jita to Perimeter"
+  },
+  {
+   "shape": "none.jump",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (None) Jumping from Amarr to Dodixie"
+  },
+  {
+   "shape": "none.jump",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (None) Jumping from New Caldari to Old Man Star"
+  },
+  {
+   "shape": "none.jump",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (None) Jumping from HED-GP to EC-P8R"
+  },
+  {
+   "shape": "none.undock",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (None) Undocking from Jita IV - Moon 4 - Caldari Navy Assembly Plant to M-OEE8 solar system."
+  },
+  {
+   "shape": "none.undock",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (None) Undocking from Amarr VIII (Oris) - Emperor Family Academy to Thera solar system."
+  },
+  {
+   "shape": "none.undock",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (None) Undocking from Dodixie IX - Moon 20 - Federation Navy Assembly Plant to Jita solar system."
+  },
+  {
+   "shape": "mining.yield.gas",
+   "origin": "synthetic",
+   "line": "[ 2026.01.01 00:00:00 ] (mining) <color=0x77ffffff>You mined <font size=12><color=#ff8dc169>1234<color=0x77ffffff><font size=10> units of <color=0xffffffff><font size=12>Fullerite-C50"
+  },
+  {
+   "shape": "mining.yield.ice",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (mining) <color=0x77ffffff>You mined <font size=12><color=#ff8dc169>1<color=0x77ffffff><font size=10> units of <color=0xffffffff><font size=12>Blue Ice"
+  },
+  {
+   "shape": "mining.yield.ore",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (mining) <color=0x77ffffff>You mined <font size=12><color=#ff8dc169>12<color=0x77ffffff><font size=10> units of <color=0xffffffff><font size=12>Scordite"
+  },
+  {
+   "shape": "mining.yield.ore",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (mining) <color=0x77ffffff>You mined <font size=12><color=#ff8dc169>12<color=0x77ffffff><font size=10> units of <color=0xffffffff><font size=12>Pyroxeres"
+  },
+  {
+   "shape": "mining.crit.ore",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (mining) <color=#fff0ff45>Critical mining success!<color=0x77ffffff><font size=10> You mined an additional <color=#fff0ff45><font size=12>123<color=0x77ffffff><font size=10> units of <color=0xffffffff><font size=12>Veldspar"
+  },
+  {
+   "shape": "mining.residue",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (mining) <color=0x77ffffff>Additional <font size=12><color=#ffff454b>123<color=0x77ffffff><font size=10> units depleted from asteroid as residue"
+  },
+  {
+   "shape": "bounty",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (bounty) <font size=12><b><color=0xff00aa00>1,234,567 ISK</b><color=0x77ffffff> added to next bounty payout"
+  },
+  {
+   "shape": "bounty",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (bounty) <font size=12><b><color=0xff00aa00>1,234 ISK</b><color=0x77ffffff> added to next bounty payout"
+  },
+  {
+   "shape": "bounty",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (bounty) <font size=12><b><color=0xff00aa00>123 ISK</b><color=0x77ffffff> added to next bounty payout"
+  },
+  {
+   "shape": "bounty.adjusted",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] (bounty) <font size=12><b><color=0xff00aa00>123 ISK</b><color=0x77ffffff> added to next bounty payout (payment adjusted)"
+  },
+  {
+   "shape": "chat.local",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] EVE System > Channel changed to Local : Perimeter"
+  },
+  {
+   "shape": "chat.local",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] EVE System > Channel changed to Local : Amarr"
+  },
+  {
+   "shape": "chat.local",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] EVE System > Channel changed to Local : Dodixie"
+  },
+  {
+   "shape": "chat.local",
+   "origin": "real",
+   "line": "[ 2026.01.01 00:00:00 ] EVE System > Channel changed to Local : New Caldari"
+  },
+  {
+   "shape": "chat.spoof",
+   "origin": "synthetic",
+   "line": "[ 2026.01.01 00:00:00 ] Fox-Trot Golden > Channel changed to Local : Old Man Star"
+  },
+  {
+   "shape": "chat.spoof",
+   "origin": "synthetic",
+   "line": "[ 2026.01.01 00:00:00 ] G0lden > Channel changed to Local : HED-GP"
+  },
+  {
+   "shape": "chat.spoof.jump",
+   "origin": "synthetic",
+   "line": "[ 2026.01.01 00:00:00 ] Fixture Alpha > Jumping from EC-P8R to M-OEE8"
+  },
+  {
+   "shape": "game.spoof.local",
+   "origin": "synthetic",
+   "line": "[ 2026.01.01 00:00:00 ] (notify) EVE System > Channel changed to Local : Thera"
+  }
+ ]
+}

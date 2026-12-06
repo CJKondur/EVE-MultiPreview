@@ -1,0 +1,325 @@
+{
+ "language": "ko",
+ "origin": "pattern",
+ "header": "청취자",
+ "lines": [
+  {
+   "key": "warp_scramble",
+   "pattern": "워프 디스럽션 지대 안에 있습니다. 워프하려면",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 워프 디스럽션 지대 안에 있습니다. 워프하려면",
+   "expect": [
+    "alert:warp_scramble:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "(으)로 인해 클로킹이 해제됩니다.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) (으)로 인해 클로킹이 해제됩니다.",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": ")에서 발생한 펄스로 인해 클로킹이 해제됩니다.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) )에서 발생한 펄스로 인해 클로킹이 해제됩니다.",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "에서 발생한 펄스로 인해 클로킹이 해제됩니다.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 에서 발생한 펄스로 인해 클로킹이 해제됩니다.",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "주변 물체로 인해 클로킹이 해제됩니다.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 주변 물체로 인해 클로킹이 해제됩니다.",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "fleet_invite",
+   "pattern": "코퍼레이션과 전쟁 중인 함대원을 포함하고 있습니다. 함대에 가입하는 것은 당신이 해당 코퍼레이션의 공격에는 취약해지지만, 해당 코퍼레이션은 먼저 공격하기 전까지 취약해지지 않는다는 것을 의미합니다. 정말로 해당 함대에 가입하시겠습니까?",
+   "log": "game",
+   "template": "[ {ts} ] (question) 코퍼레이션과 전쟁 중인 함대원을 포함하고 있습니다. 함대에 가입하는 것은 당신이 해당 코퍼레이션의 공격에는 취약해지지만, 해당 코퍼레이션은 먼저 공격하기 전까지 취약해지지 않는다는 것을 의미합니다. 정말로 해당 함대에 가입하시겠습니까?",
+   "expect": [
+    "alert:fleet_invite:warning"
+   ]
+  },
+  {
+   "key": "mining_cargo_full",
+   "pattern": "은(는) 채굴한 광물을 우주에 버리고 비활성화되었습니다. 화물실이 꽉 찼습니다.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 은(는) 채굴한 광물을 우주에 버리고 비활성화되었습니다. 화물실이 꽉 찼습니다.",
+   "expect": [
+    "alert:mine_cargo_full:warning"
+   ]
+  },
+  {
+   "key": "mining_cargo_full",
+   "pattern": "이(가) 작동을 끝마쳤습니다. 함선의 화물실이 꽉 차 있습니다.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 이(가) 작동을 끝마쳤습니다. 함선의 화물실이 꽉 차 있습니다.",
+   "expect": [
+    "alert:mine_cargo_full:warning"
+   ]
+  },
+  {
+   "key": "mining_depleted",
+   "pattern": "채굴하고 있던 대상이 사라지고",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 채굴하고 있던 대상이 사라지고",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ]
+  },
+  {
+   "key": "mining_residue",
+   "pattern": "추가 손실",
+   "log": "game",
+   "template": "[ {ts} ] (mining) 추가 손실",
+   "expect": []
+  },
+  {
+   "key": "mining_residue",
+   "pattern": "추가로 손실",
+   "log": "game",
+   "template": "[ {ts} ] (mining) 추가로 손실",
+   "expect": []
+  },
+  {
+   "key": "convo_request",
+   "pattern": "이(가) 대화에 초대했습니다.",
+   "log": "game",
+   "template": "[ {ts} ] (None) {char}이(가) 대화에 초대했습니다.",
+   "expect": [
+    "alert:convo_request:warning"
+   ]
+  },
+  {
+   "key": "combat_miss",
+   "pattern": ") 플레이어를 빗나감",
+   "log": "game",
+   "template": "[ {ts} ] (combat) {npc} ({ship}) 플레이어를 빗나감",
+   "expect": [
+    "alert:attack:critical"
+   ]
+  },
+  {
+   "key": "combat_miss",
+   "pattern": "이(가) 당신을 빗나감",
+   "log": "game",
+   "template": "[ {ts} ] (combat) {npc} 이(가) 당신을 빗나감",
+   "expect": [
+    "alert:attack:critical"
+   ]
+  },
+  {
+   "key": "mining_target_lost",
+   "pattern": "이(가) 타겟팅되지 않았기 때문에 비활성화되었습니다.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {miner} 이(가) 타겟팅되지 않았기 때문에 비활성화되었습니다.",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ]
+  },
+  {
+   "key": "mining_crystal_broken",
+   "pattern": "의 상태가 비활성화 되었습니다.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {miner} 의 상태가 비활성화 되었습니다.",
+   "expect": [
+    "alert:mine_crystal_broken:warning"
+   ]
+  },
+  {
+   "key": "mining_crystal_broken",
+   "pattern": "의 상태가 비활성화 되었습니다.",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {weapon} 의 상태가 비활성화 되었습니다.",
+   "expect": []
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "가속 채굴기",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 가속 채굴기 이(가) 타겟팅되지 않았기 때문에 비활성화되었습니다.",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": "이(가) 타겟팅되지 않았기 때문에 비활성화되었습니다."
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "채굴 드론",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 채굴 드론 이(가) 타겟팅되지 않았기 때문에 비활성화되었습니다.",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": "이(가) 타겟팅되지 않았기 때문에 비활성화되었습니다."
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "채굴 레이저",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 채굴 레이저 이(가) 타겟팅되지 않았기 때문에 비활성화되었습니다.",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": "이(가) 타겟팅되지 않았기 때문에 비활성화되었습니다."
+  },
+  {
+   "key": "logi_armor_to",
+   "pattern": "원격 장갑 수리 -",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> 원격 장갑 수리 - {char}",
+   "expect": [
+    "repair_out:armor"
+   ]
+  },
+  {
+   "key": "logi_armor_by",
+   "pattern": ": 원격 장갑 수리받음 -",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> : 원격 장갑 수리받음 - {char}",
+   "expect": [
+    "repair_in:armor"
+   ]
+  },
+  {
+   "key": "logi_shield_to",
+   "pattern": "원격 실드 충전 -",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> 원격 실드 충전 - {char}",
+   "expect": [
+    "repair_out:shield"
+   ]
+  },
+  {
+   "key": "logi_shield_by",
+   "pattern": "원격 실드 충전받음 -",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> 원격 실드 충전받음 - {char}",
+   "expect": [
+    "repair_in:shield"
+   ]
+  },
+  {
+   "key": "logi_cap_to",
+   "pattern": "캐패시터 원격 전송-",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> 캐패시터 원격 전송- {char}",
+   "expect": [
+    "repair_out:capacitor"
+   ]
+  },
+  {
+   "key": "logi_cap_by",
+   "pattern": "캐패시터 원격 전송받음 -",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> 캐패시터 원격 전송받음 - {char}",
+   "expect": [
+    "repair_in:capacitor"
+   ]
+  },
+  {
+   "key": "jump_regex",
+   "pattern": "점프\\s+중\\s+\\-\\s+(.+?)\\s+출발,\\s+(.+?)\\s+도착",
+   "log": "game",
+   "template": "[ {ts} ] (None) 점프 중 - {system} 출발, {system2} 도착",
+   "expect": [
+    "system:{system2}",
+    "alert:system_change:info"
+   ]
+  },
+  {
+   "key": "undock_regex",
+   "pattern": "(.+?)에서\\s+도킹\\s+해제하여\\s+(.+?)\\s+항성계로\\s+이동합니다\\.",
+   "log": "game",
+   "template": "[ {ts} ] (None) {station}에서 도킹 해제하여 {system} 항성계로 이동합니다.",
+   "expect": [
+    "system:{system}",
+    "alert:system_change:info"
+   ]
+  },
+  {
+   "key": "follow_warp_regex",
+   "pattern": "워프로\\s+(.+?)을\\(를\\)\\s+따라가는\\s+중",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 워프로 {char}을(를) 따라가는 중",
+   "expect": [
+    "alert:follow_warp:warning"
+   ]
+  },
+  {
+   "key": "regroup_regex",
+   "pattern": "(.+?)\\(으\\)로재집결\\s+중",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {char}(으)로재집결 중",
+   "expect": [
+    "alert:regroup:warning"
+   ]
+  },
+  {
+   "key": "mining_yield_regex",
+   "pattern": "(?<ore>.+?)\\s+(?<amount>[\\d.,\\s]+)유닛\\s+채굴",
+   "log": "game",
+   "template": "[ {ts} ] (mining) {ore} {n}유닛 채굴",
+   "expect": [
+    "mining:ore:{n}:{ore}"
+   ]
+  },
+  {
+   "key": "mining_yield_regex",
+   "pattern": "대량\\s+채굴\\s+성공!\\s+(?<ore>.+?)\\s+광물\\s+(?<amount>[\\d.,\\s]+)유닛을\\s+추가로\\s+채굴했습니다\\.",
+   "log": "game",
+   "template": "[ {ts} ] (mining) 대량 채굴 성공! {ore} 광물 {n}유닛을 추가로 채굴했습니다.",
+   "expect": [
+    "mining:ore:{n}:{ore}"
+   ]
+  },
+  {
+   "key": "local_regex",
+   "pattern": "채널\\s+이름\\s+변경됨\\s*지역\\s*[:：]\\s*(.+)",
+   "log": "chat",
+   "template": "[ {ts} ] 이브 시스템 > 채널 이름 변경됨지역：{system}",
+   "expect": [
+    "system:{system}",
+    "alert:system_change:info"
+   ],
+   "sender": "이브 시스템"
+  },
+  {
+   "key": "log_header_keys",
+   "pattern": "청취자",
+   "log": "header",
+   "template": "[ {ts} ] (None) {char} is inviting you to a conversation.",
+   "expect": [
+    "alert:convo_request:warning"
+   ],
+   "pattern2": "is inviting you to a conversation."
+  },
+  {
+   "key": "log_header_keys",
+   "pattern": "캐릭터",
+   "log": "header",
+   "template": "[ {ts} ] (None) {char} is inviting you to a conversation.",
+   "expect": [
+    "alert:convo_request:warning"
+   ],
+   "pattern2": "is inviting you to a conversation."
+  }
+ ]
+}

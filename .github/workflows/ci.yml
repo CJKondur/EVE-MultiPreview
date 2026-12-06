@@ -39,6 +39,58 @@ jobs:
       - name: Build the app (a warning fails it)
         run: dotnet build EveMultiPreview.csproj -c Debug -warnaserror "-warnnotaserror:NU1901;NU1902;NU1903;NU1904"
 
+      # The tests were written on a player's desktop: 1920 x 1080 or larger, Windows' dark app theme. A hosted runner
+      # has a 1024 x 768 screen and the light theme, which shrink windows and work areas and change the palette the app
+      # follows (Windows settings: "Choose your app mode").
+      - name: Give the runner a player's desktop
+        shell: pwsh
+        run: |
+          Add-Type -TypeDefinition @'
+          using System.Runtime.InteropServices;
+          public static class Display {
+              [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+              public struct DEVMODE {
+                  [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string dmDeviceName;
+                  public short dmSpecVersion, dmDriverVersion, dmSize, dmDriverExtra; public int dmFields;
+                  public int dmPositionX, dmPositionY, dmDisplayOrientation, dmDisplayFixedOutput;
+                  public short dmColor, dmDuplex, dmYResolution, dmTTOption, dmCollate;
+                  [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string dmFormName;
+                  public short dmLogPixels; public int dmBitsPerPel, dmPelsWidth, dmPelsHeight, dmDisplayFlags, dmDisplayFrequency;
+                  public int dmICMMethod, dmICMIntent, dmMediaType, dmDitherType, dmReserved1, dmReserved2, dmPanningWidth, dmPanningHeight;
+              }
+              [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern bool EnumDisplaySettings(string d, int mode, ref DEVMODE m);
+              [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int ChangeDisplaySettings(ref DEVMODE m, int flags);
+              public static int Set(int w, int h) {
+                  var m = new DEVMODE(); m.dmSize = (short)Marshal.SizeOf(typeof(DEVMODE));
+                  EnumDisplaySettings(null, -1, ref m);
+                  m.dmPelsWidth = w; m.dmPelsHeight = h; m.dmFields = 0x80000 | 0x100000;
+                  return ChangeDisplaySettings(ref m, 0);
+              }
+          }
+          '@
+          $result = [Display]::Set(1920, 1080)
+          if ($result -ne 0) { throw "ChangeDisplaySettings returned $result" }
+          $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'
+          New-Item -Path $key -Force | Out-Null
+          New-ItemProperty -Path $key -Name AppsUseLightTheme -Value 0 -PropertyType DWord -Force | Out-Null
+          Add-Type -AssemblyName System.Windows.Forms
+          "Screen: " + [System.Windows.Forms.Screen]::PrimaryScreen.Bounds + "  work area: " + [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea
+
+      # The tests. A failing test fails the run. Fixtures/real-configs (players' own files, local only) is not in git:
+      # ConfigCompatibilityTests makes rows only for fixture folders that exist, so here it tests the committed
+      # Fixtures/configs corpus and nothing else. Two categories are left out, each test tagged with its reason:
+      #   LocalOnly    - reads files that are not in git (docs/, tools/golden-logs); scripts/pre-release-check.ps1 runs them.
+      #   KnownFailing - fails on main today; the tag's comment says why (mostly #124 to #126: the code changed, the test did not). Fix the
+      #                  code or the test, then remove the tag: a KnownFailing test is a bug report, not a pass.
+      #   CiEnvironment - passes on a desktop PC, fails only on GitHub's hosted runner (no interactive session,
+      #                  slow VM); the tag says why. CI leaves it out of the app tests; scripts/pre-release-check.ps1 runs it.
+      - name: Test the app
+        run: dotnet test tests/EveMultiPreview.Tests/EveMultiPreview.Tests.csproj -c Debug --blame --filter "Category!=LocalOnly&Category!=KnownFailing&Category!=CiEnvironment"
+
+      # The Linux app's shared settings pages, compiled for a Windows test host (see its csproj).
+      - name: Test the Linux app's shared pages
+        run: dotnet test tests/EveMultiPreview.Linux.Tests.csproj -c Debug --filter "Category!=LocalOnly&Category!=KnownFailing"
+
   build-linux:
     name: Build the Linux app
     runs-on: ubuntu-latest

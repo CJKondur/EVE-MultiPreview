@@ -1,0 +1,394 @@
+{
+ "language": "zh",
+ "origin": "pattern",
+ "header": "收听者",
+ "lines": [
+  {
+   "key": "warp_scramble",
+   "pattern": "你正处在跃迁干扰区域内。在离",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 你正处在跃迁干扰区域内。在离",
+   "expect": [
+    "alert:warp_scramble:critical"
+   ]
+  },
+  {
+   "key": "warp_scramble",
+   "pattern": "你正处在跃迁干扰区域内。距离",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 你正处在跃迁干扰区域内。距离",
+   "expect": [
+    "alert:warp_scramble:critical"
+   ]
+  },
+  {
+   "key": "warp_scramble",
+   "pattern": "试图跃迁扰频",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 试图跃迁扰频",
+   "expect": [
+    "alert:warp_scramble:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "由于附近物体的影响，你的隐形状态已解除。",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 由于附近物体的影响，你的隐形状态已解除。",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "的影响，你的隐形状态已解除。",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 的影响，你的隐形状态已解除。",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "decloak",
+   "pattern": "的脉冲波影响，你的隐形状态已解除。",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 的脉冲波影响，你的隐形状态已解除。",
+   "expect": [
+    "alert:decloak:critical"
+   ]
+  },
+  {
+   "key": "fleet_invite",
+   "pattern": "军团处于交战状态。若你确认加入这支舰队，那么你会很容易受到该军团的攻击。但除非该军团决定攻击你，否则他们不能受到你的攻击。你确定要加入这支舰队吗？",
+   "log": "game",
+   "template": "[ {ts} ] (question) 军团处于交战状态。若你确认加入这支舰队，那么你会很容易受到该军团的攻击。但除非该军团决定攻击你，否则他们不能受到你的攻击。你确定要加入这支舰队吗？",
+   "expect": [
+    "alert:fleet_invite:warning"
+   ]
+  },
+  {
+   "key": "fleet_invite",
+   "pattern": "邀请你加入舰队",
+   "log": "game",
+   "template": "[ {ts} ] (question) 邀请你加入舰队",
+   "expect": [
+    "alert:fleet_invite:warning"
+   ]
+  },
+  {
+   "key": "mining_cargo_full",
+   "pattern": "不可逆转地将刚开采的矿石丢弃进太空中，然后停止运转。你的货柜舱满了。",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 不可逆转地将刚开采的矿石丢弃进太空中，然后停止运转。你的货柜舱满了。",
+   "expect": [
+    "alert:mine_cargo_full:warning"
+   ]
+  },
+  {
+   "key": "mining_cargo_full",
+   "pattern": "完成了操作。舰船的货柜舱满了。",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 完成了操作。舰船的货柜舱满了。",
+   "expect": [
+    "alert:mine_cargo_full:warning"
+   ]
+  },
+  {
+   "key": "mining_depleted",
+   "pattern": "由于开采资源已尽，",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 由于开采资源已尽，",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ]
+  },
+  {
+   "key": "mining_residue",
+   "pattern": "单位从",
+   "log": "game",
+   "template": "[ {ts} ] (mining) 单位从",
+   "expect": []
+  },
+  {
+   "key": "mining_residue",
+   "pattern": "单位从小行星耗竭，成为残渣",
+   "log": "game",
+   "template": "[ {ts} ] (mining) 单位从小行星耗竭，成为残渣",
+   "expect": []
+  },
+  {
+   "key": "mining_residue",
+   "pattern": "耗竭，成为残渣",
+   "log": "game",
+   "template": "[ {ts} ] (mining) 耗竭，成为残渣",
+   "expect": []
+  },
+  {
+   "key": "convo_request",
+   "pattern": "邀请你进行对话。",
+   "log": "game",
+   "template": "[ {ts} ] (None) {char}邀请你进行对话。",
+   "expect": [
+    "alert:convo_request:warning"
+   ]
+  },
+  {
+   "key": "combat_miss",
+   "pattern": "没打中你",
+   "log": "game",
+   "template": "[ {ts} ] (combat) {npc} 没打中你",
+   "expect": [
+    "alert:attack:critical"
+   ]
+  },
+  {
+   "key": "combat_miss",
+   "pattern": "没有击中你",
+   "log": "game",
+   "template": "[ {ts} ] (combat) {npc} 没有击中你",
+   "expect": [
+    "alert:attack:critical"
+   ]
+  },
+  {
+   "key": "combat_miss",
+   "pattern": "）没有击中你",
+   "log": "game",
+   "template": "[ {ts} ] (combat) {npc} （{ship}）没有击中你",
+   "expect": [
+    "alert:attack:critical"
+   ]
+  },
+  {
+   "key": "mining_target_lost",
+   "pattern": "未锁定，",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {miner} 未锁定，",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ]
+  },
+  {
+   "key": "mining_crystal_broken",
+   "pattern": "所装配的",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {miner} 所装配的",
+   "expect": [
+    "alert:mine_crystal_broken:warning"
+   ]
+  },
+  {
+   "key": "mining_crystal_broken",
+   "pattern": "自动关闭，因为它所装配到的",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {miner} 自动关闭，因为它所装配到的",
+   "expect": [
+    "alert:mine_crystal_broken:warning"
+   ]
+  },
+  {
+   "key": "mining_crystal_broken",
+   "pattern": "所装配的",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {weapon} 所装配的",
+   "expect": []
+  },
+  {
+   "key": "mining_crystal_broken",
+   "pattern": "自动关闭，因为它所装配到的",
+   "log": "game",
+   "template": "[ {ts} ] (notify) {weapon} 自动关闭，因为它所装配到的",
+   "expect": []
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "采矿无人机",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 采矿无人机 未锁定，",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": "未锁定，"
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "采矿激光器",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 采矿激光器 未锁定，",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": "未锁定，"
+  },
+  {
+   "key": "mining_module_names",
+   "pattern": "露天采矿器",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 露天采矿器 未锁定，",
+   "expect": [
+    "alert:mine_asteroid_depleted:info"
+   ],
+   "pattern2": "未锁定，"
+  },
+  {
+   "key": "logi_armor_to",
+   "pattern": "远程装甲维修量至",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> 远程装甲维修量至 {char}",
+   "expect": [
+    "repair_out:armor"
+   ]
+  },
+  {
+   "key": "logi_armor_by",
+   "pattern": "远程装甲维修量由",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> 远程装甲维修量由 {char}",
+   "expect": [
+    "repair_in:armor"
+   ]
+  },
+  {
+   "key": "logi_shield_to",
+   "pattern": "远程护盾回充增量至",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> 远程护盾回充增量至 {char}",
+   "expect": [
+    "repair_out:shield"
+   ]
+  },
+  {
+   "key": "logi_shield_by",
+   "pattern": "远程护盾回充增量由",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> 远程护盾回充增量由 {char}",
+   "expect": [
+    "repair_in:shield"
+   ]
+  },
+  {
+   "key": "logi_cap_to",
+   "pattern": "远程电容传输至",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> 远程电容传输至 {char}",
+   "expect": [
+    "repair_out:capacitor"
+   ]
+  },
+  {
+   "key": "logi_cap_by",
+   "pattern": "远程电容传输量由",
+   "log": "game",
+   "template": "[ {ts} ] (combat) <color=0xffccff66><b>{n}</b> 远程电容传输量由 {char}",
+   "expect": [
+    "repair_in:capacitor"
+   ]
+  },
+  {
+   "key": "jump_regex",
+   "pattern": "从(.+?)跳到(.+)",
+   "log": "game",
+   "template": "[ {ts} ] (None) 从{system}跳到{system2}",
+   "expect": [
+    "system:{system2}",
+    "alert:system_change:info"
+   ]
+  },
+  {
+   "key": "undock_regex",
+   "pattern": "正在从\\s+(.+?)\\s+离站进入\\s+(.+?)\\s+恒星系。",
+   "log": "game",
+   "template": "[ {ts} ] (None) 正在从 {station} 离站进入 {system} 恒星系。",
+   "expect": [
+    "system:{system}",
+    "alert:system_change:info"
+   ]
+  },
+  {
+   "key": "follow_warp_regex",
+   "pattern": "跟随(.+?)跃迁",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 跟随{char}跃迁",
+   "expect": [
+    "alert:follow_warp:warning"
+   ]
+  },
+  {
+   "key": "regroup_regex",
+   "pattern": "重新集合在(.+?)周围",
+   "log": "game",
+   "template": "[ {ts} ] (notify) 重新集合在{char}周围",
+   "expect": [
+    "alert:regroup:warning"
+   ]
+  },
+  {
+   "key": "mining_yield_regex",
+   "pattern": "你开采了(?<amount>[\\d.,\\s]+)个单位的(?<ore>.+)",
+   "log": "game",
+   "template": "[ {ts} ] (mining) 你开采了{n}个单位的{ore}",
+   "expect": [
+    "mining:ore:{n}:{ore}"
+   ]
+  },
+  {
+   "key": "mining_yield_regex",
+   "pattern": "你挖掘到(?<amount>[\\d.,\\s]+)单位的(?<ore>.+)",
+   "log": "game",
+   "template": "[ {ts} ] (mining) 你挖掘到{n}单位的{ore}",
+   "expect": [
+    "mining:ore:{n}:{ore}"
+   ]
+  },
+  {
+   "key": "mining_yield_regex",
+   "pattern": "出现采矿暴击！你额外挖掘到(?<amount>[\\d.,\\s]+)单位的(?<ore>.+)",
+   "log": "game",
+   "template": "[ {ts} ] (mining) 出现采矿暴击！你额外挖掘到{n}单位的{ore}",
+   "expect": [
+    "mining:ore:{n}:{ore}"
+   ]
+  },
+  {
+   "key": "local_regex",
+   "pattern": "频道更换为\\s*本地\\s*[:：]\\s*(.+)",
+   "log": "chat",
+   "template": "[ {ts} ] EVE系统 > 频道更换为本地：{system}",
+   "expect": [
+    "system:{system}",
+    "alert:system_change:info"
+   ],
+   "sender": "EVE系统"
+  },
+  {
+   "key": "log_header_keys",
+   "pattern": "人物",
+   "log": "header",
+   "template": "[ {ts} ] (None) {char} is inviting you to a conversation.",
+   "expect": [
+    "alert:convo_request:warning"
+   ],
+   "pattern2": "is inviting you to a conversation."
+  },
+  {
+   "key": "log_header_keys",
+   "pattern": "人物角色",
+   "log": "header",
+   "template": "[ {ts} ] (None) {char} is inviting you to a conversation.",
+   "expect": [
+    "alert:convo_request:warning"
+   ],
+   "pattern2": "is inviting you to a conversation."
+  },
+  {
+   "key": "log_header_keys",
+   "pattern": "收听者",
+   "log": "header",
+   "template": "[ {ts} ] (None) {char} is inviting you to a conversation.",
+   "expect": [
+    "alert:convo_request:warning"
+   ],
+   "pattern2": "is inviting you to a conversation."
+  }
+ ]
+}
