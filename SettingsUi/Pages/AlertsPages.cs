@@ -35,6 +35,7 @@ public static class AlertsPages
         {
             "alerts.events.dpsThreshold", "alerts.events.dpsSeconds", "alerts.events.repsSeconds", "alerts.events.combatNote",
         }),
+        new HelpTopic(EventsId, "stoppedShooting", new[] { "alerts.events.stoppedShootingSeconds" }),
         new HelpTopic(EventsId, "memory", new[] { "alerts.events.memoryLimit", "alerts.events.memoryGrowth", "alerts.events.memoryMinutes" }),
         new HelpTopic(EventsId, "clientStops", new[] { "alerts.events.clientNote" }),
         new HelpTopic(EventsId, "idle", new[] { "alerts.events.idleMinutes" }),
@@ -153,6 +154,9 @@ public static class AlertsPages
             Combat("alerts.events.dpsSeconds", s => s.DpsAlertSeconds, CombatOptions.MinSeconds, CombatOptions.MaxSeconds, "L.S.Unit.Sec"),
             Combat("alerts.events.repsSeconds", s => s.RepsStoppedSeconds, CombatOptions.MinRepsSeconds, CombatOptions.MaxRepsSeconds, "L.S.Unit.Sec"),
             new InfoItem("alerts.events.combatNote", InfoSeverity.Info),
+            // App reads it on its half-second timer while "Stopped shooting" is on (ShootingWatch.Seconds), so a change
+            // only saves. Shown whether the event is on or not, as the combat numbers are.
+            Combat("alerts.events.stoppedShootingSeconds", s => s.StoppedShootingSeconds, ShootingWatch.MinSeconds, ShootingWatch.MaxSeconds, "L.S.Unit.Sec"),
             // IDEAS #45: App reads the three at each look while the event is on (MemoryOptions.Of), so a change only saves.
             // Shown whether the event is on or not, as the combat numbers are.
             Combat("alerts.events.memoryLimit", s => s.MemoryAlertMb, MemoryOptions.MinLimitMb, MemoryOptions.MaxLimitMb, "L.S.Unit.Mb"),

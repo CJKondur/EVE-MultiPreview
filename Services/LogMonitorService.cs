@@ -178,6 +178,8 @@ public sealed class LogMonitorService : IDisposable
     public event Action<string, string, string, bool>? SystemMoved;
     public event Action<DamageEvent>? DamageReceived;       // Player took damage
     public event Action<DamageEvent>? DamageDealt;          // Player dealt damage (for stat tracker)
+    public event Action<string>? OutgoingMiss;              // Player's weapon/drone missed a target (English combat log)
+    public event Action<string>? TravelStarted;             // Character jumped, undocked, or followed a fleet warp/regroup (fires immediately, regardless of alert toggles/cooldowns)
     public event Action<RepairEvent>? RepairReceived;       // Player received remote repairs
     public event Action<MiningEvent>? MiningYield;          // Mining cycle completed
     public event Action<string, string, string>? AlertTriggered; // (characterName, alertType, severity)
@@ -1777,17 +1779,25 @@ public sealed class LogMonitorService : IDisposable
         DiagnosticsService.LogAlerts($"[Read] ❌ A line in {Path.GetFileName(path)} made a parser or a listener throw {type}; it was skipped");
     }
 
-    /// <summary>A subscriber of <see cref="SystemMoved"/> threw: its exception TYPE and stack are recorded, as for a bad line, but
-    /// never its message (it can quote a character or a system). The move goes on to SystemChanged and its alert.</summary>
-    private void RecordListenerThrow(Exception ex)
+    /// <summary>A subscriber of a non-alert event (<see cref="SystemMoved"/> or <see cref="TravelStarted"/>) threw:
+    /// its exception TYPE and stack are recorded, as for a bad line, but never its message (it can quote a character
+    /// or a system). The move or alert goes on.</summary>
+    private void RecordListenerThrow(Exception ex, string what = "system-move", string source = "LogMonitor:SystemMoved")
     {
         if (_stopped) return;
         string type = ex.GetType().Name;
-        var record = new InvalidOperationException("A system-move listener threw: " + type);
+        var record = new InvalidOperationException($"A {what} listener threw: " + type);
         try { ExceptionDispatchInfo.SetRemoteStackTrace(record, ex.StackTrace ?? ""); }
         catch (Exception) { /* the record is then written without a stack */ }
-        Errors.Record(record, "LogMonitor:SystemMoved", DateTime.Now);
-        DiagnosticsService.LogAlerts($"[System] ❌ A system-move listener threw {type}; the move went on");
+        Errors.Record(record, source, DateTime.Now);
+        DiagnosticsService.LogAlerts($"[System] ❌ A {what} listener threw {type}; processing went on");
+    }
+
+    private void NotifyTravelStarted(string character)
+    {
+        if (TravelStarted is not { } onTravel) return;
+        try { onTravel(character); }
+        catch (Exception ex) { RecordListenerThrow(ex, "travel-start", "LogMonitor:TravelStarted"); }
     }
 
     /// <summary>
@@ -2152,7 +2162,7 @@ public sealed class LogMonitorService : IDisposable
         // hold a name another player chose (a ship's name stands in the bubble line of whoever flies into its
         // bubble), so a tag is never looked for there: a ship named "x (combat) x" once took the bubble line away
         // from the Warp scrambled check, and one named like an undock line moved the character to another system.
-        var own = ReadOwnTag(line);
+        var own = ReadOwnTag(line, out var body);
 
         // ── System change from game logs (jump / undock) ──
         // Localized in every client, so the destination system is extracted with a
@@ -2164,6 +2174,9 @@ public sealed class LogMonitorService : IDisposable
         var destSystem = ExtractSystemFromLine(line, LogType.GameLog, own);
         if (!string.IsNullOrEmpty(destSystem))
         {
+            // Notify travel start immediately (before any chat deferral or same-system undock dedup)
+            // so watches like ShootingWatch disarm before a jump tunnel finishes.
+            NotifyTravelStarted(character);
             // If this character's chat log reports systems, let chat settle it on
             // arrival instead of announcing the destination at jump initiation (#98).
             // Held only briefly — FlushPendingGameSystems applies it if chat stays
@@ -2178,6 +2191,15 @@ public sealed class LogMonitorService : IDisposable
         // ── Combat events ──
         if (HasTag(own, OwnTag.Combat, line, "(combat)"))
         {
+            // Bare English outgoing miss ("Your <weapon/drone> misses <target> completely ..."):
+            // checked before the incoming-miss branch so a target starting with "you" (e.g.
+            // "your target") cannot fire an incoming attack alert, and without running the
+            // damage regex in ParseCombatLine.
+            if (own == OwnTag.Combat && IsOutgoingMissBody(body))
+            {
+                OutgoingMiss?.Invoke(character);
+                return;
+            }
             // AHK L678: attack alert fires on BOTH damage hits (0xffcc0000) AND misses.
             // ParseCombatLine handles damage lines. Miss lines have no damage number,
             // so they must be caught separately here.
@@ -2319,11 +2341,13 @@ public sealed class LogMonitorService : IDisposable
         {
             if (AlertPatterns.CaptureLast(line, "follow_warp_regex") != null)
             {
+                NotifyTravelStarted(character);
                 TriggerAlert(character, "follow_warp", "warning");
                 return;
             }
             if (AlertPatterns.CaptureLast(line, "regroup_regex") != null)
             {
+                NotifyTravelStarted(character);
                 TriggerAlert(character, "regroup", "warning");
                 return;
             }
@@ -2431,8 +2455,9 @@ public sealed class LogMonitorService : IDisposable
     /// player chose. Missing when the line doesn't start with a bracketed timestamp followed by " (tag)": a header, or
     /// the second line of a message that runs over several lines. Spans only, on every line of every game log: no
     /// allocation and no regex.</summary>
-    private static OwnTag ReadOwnTag(string line)
+    private static OwnTag ReadOwnTag(string line, out ReadOnlySpan<char> body)
     {
+        body = default;
         var text = line.AsSpan().TrimStart();
         if (text.Length == 0 || text[0] != '[') return OwnTag.Missing;
         int close = text.IndexOf(']');
@@ -2440,6 +2465,7 @@ public sealed class LogMonitorService : IDisposable
         var tag = text[(close + 3)..];
         int end = tag.IndexOf(')');
         if (end < 0) return OwnTag.Missing;
+        body = tag[(end + 1)..];
         return tag[..end] switch
         {
             "combat" => OwnTag.Combat,
@@ -3025,7 +3051,7 @@ public sealed class LogMonitorService : IDisposable
         // did, and "(None) Jumping from A to Amarr" too. The caller passes the tag when it has read it already (the
         // live reader); the startup scans read it here. A line with no tag in its place is read as before: a jump
         // needs "(None)" somewhere in it, an undock needs nothing.
-        var own = ownTag ?? ReadOwnTag(line);
+        var own = ownTag ?? ReadOwnTag(line, out _);
         if (own != OwnTag.Missing && own != OwnTag.None) return null;
         if (own == OwnTag.None || line.Contains("(None)"))
         {
@@ -3122,6 +3148,20 @@ public sealed class LogMonitorService : IDisposable
                 return true;
         }
         return false;
+    }
+
+    /// <summary>True for the body directly behind a line's own "(combat)" tag on a bare English outgoing miss line:
+    /// " Your &lt;weapon/drone&gt; misses &lt;target&gt; completely - &lt;weapon/drone&gt;".
+    /// Rejects color markup (so pilot or ship names in hit/tackle/ewar lines cannot spoof it) and rejects incoming
+    /// misses ("misses you completely").</summary>
+    private static bool IsOutgoingMissBody(ReadOnlySpan<char> body)
+    {
+        if (!body.StartsWith(" Your ".AsSpan(), StringComparison.Ordinal)) return false;
+        if (body.Contains("<color=".AsSpan(), StringComparison.Ordinal)) return false;
+        if (body.Contains("misses you completely".AsSpan(), StringComparison.Ordinal)) return false;
+        int misses = body.IndexOf(" misses ".AsSpan(), StringComparison.Ordinal);
+        if (misses < 0) return false;
+        return body[(misses + " misses ".Length)..].Contains(" completely".AsSpan(), StringComparison.Ordinal);
     }
 
     private static bool IsNpc(string name)

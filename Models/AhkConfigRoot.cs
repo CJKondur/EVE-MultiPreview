@@ -140,6 +140,7 @@ public class AhkConfigRoot
         s.DpsAlertThreshold = g.DpsAlertThreshold;
         s.DpsAlertSeconds = g.DpsAlertSeconds;
         s.RepsStoppedSeconds = g.RepsStoppedSeconds;
+        s.StoppedShootingSeconds = g.StoppedShootingSeconds;
         s.PushAlerts = g.PushAlerts != 0;
         s.PushAlertsFrom = g.PushAlertsFrom;
         s.PushMention = g.PushMention;
@@ -523,6 +524,7 @@ public class AhkConfigRoot
         g.DpsAlertThreshold = s.DpsAlertThreshold;
         g.DpsAlertSeconds = s.DpsAlertSeconds;
         g.RepsStoppedSeconds = s.RepsStoppedSeconds;
+        g.StoppedShootingSeconds = s.StoppedShootingSeconds;
         g.PushAlerts = s.PushAlerts ? 1 : 0;
         g.PushAlertsFrom = s.PushAlertsFrom;
         g.PushMention = s.PushMention;
@@ -1482,6 +1484,10 @@ public class AhkGlobalSettings
 
     [JsonPropertyName("RepsStoppedSeconds")]
     public int RepsStoppedSeconds { get; set; } = 10;
+
+    // The Stopped shooting grace period in seconds: a file without it loads 15.
+    [JsonPropertyName("StoppedShootingSeconds")]
+    public int StoppedShootingSeconds { get; set; } = 15;
 
     // Alerts to a Discord webhook (IDEAS #2), new after 2.3.42: a file without them loads off, critical only, only
     // while away, no link. The link is kept DPAPI-encrypted for the Windows user (WebhookSecret), never in plain.

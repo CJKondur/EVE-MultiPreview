@@ -2993,4 +2993,10 @@
     <sys:String x:Key="L.Pair.Allow">Allow</sys:String>
     <sys:String x:Key="L.Pair.Deny">Deny</sys:String>
     <sys:String x:Key="L.Pair.Allowed">Commands from other programs are on</sys:String>
+    <!-- Stopped shooting alert -->
+    <sys:String x:Key="L.AlertEvt.stopped_shooting">Stopped shooting</sys:String>
+    <sys:String x:Key="L.S.alerts.events.stoppedShootingSeconds">Stopped shooting: grace period</sys:String>
+    <sys:String x:Key="L.S.alerts.events.stoppedShootingSeconds.Desc">How long after the last shot a character may go without shooting before the alert is raised.</sys:String>
+    <sys:String x:Key="L.Help.alerts.events.stoppedShooting.Title">Stopped shooting</sys:String>
+    <sys:String x:Key="L.Help.alerts.events.stoppedShooting.Body">**Stopped shooting** tells you a character that was firing has stopped — a target died, weapons deactivated, or ammo ran out. Turn it on in the event table (under Combat), or switch it on for a single group under **Alerts per group** (for example, your DPS group); it is off until you do.&#x0A;&#x0A;- A character is armed as soon as it deals damage (PvP or PvE, in any EVE language) or fires a missed shot (English client). A character that has not shot since login is never alerted.&#x0A;- **Grace period** (3 to 300 seconds, default 15 seconds) lets slow weapons, missile flight time, and target switching pass without raising a false alert.&#x0A;- The alert fires once per lull and re-arms the next time the character shoots.&#x0A;- Jumping into another system, undocking, taking a fleet warp or regroup, or logging out disarms the character so travelling does not alert. EVE does not log solo warps or docking, so ending a fight without jumping or fleet-warping raises at most one alert until you shoot again.</sys:String>
 </ResourceDictionary>

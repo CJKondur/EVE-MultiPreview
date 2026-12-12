@@ -25,9 +25,10 @@ public sealed class Alerts : IDisposable
     private readonly XIdle _idle = new();
 
     // The events MultiPreview works out itself (AlertEvents.Derived), raised through StragglerAlerts.Raise as App raises them:
-    // "Left behind" (IDEAS #5), "Character idle" (#7), "Client memory high" (#45), and the client ones handed in by the app.
+    // "Left behind" (IDEAS #5), "Character idle" (#7), "Stopped shooting", "Client memory high" (#45), and the client ones handed in by the app.
     private readonly StragglerWatch _stragglers = new();
     private readonly IdleWatch _idleWatch = new();
+    private readonly ShootingWatch _shootingWatch = new();
     private readonly MemoryWatch _memoryWatch = new();
     private readonly StragglerAlerts _derived;
 
@@ -217,12 +218,14 @@ public sealed class Alerts : IDisposable
 
         var (chat, game) = EveLogs.Folders(S);
         _monitor.AlertTriggered += OnAlert;
-        // App.xaml.cs's handlers for the derived events, on the log thread: every move (whether the event is on or not), and
-        // what counts as a character working (IdleWatch notes it only while "Character idle" is on).
+        // App.xaml.cs's handlers for the derived events, on the log thread: every move (whether the event is on or not),
+        // what counts as a character working (IdleWatch notes it only while "Character idle" is on), and what arms or
+        // disarms ShootingWatch (noted only while "Stopped shooting" is on).
         _monitor.SystemChanged += (character, system) =>
         {
             _stragglers.Moved(character, system, DateTime.UtcNow);
             _idleWatch.Moved(character, DateTime.UtcNow);
+            _shootingWatch.Disarm(character);
         };
         _monitor.SystemMoved += (character, from, to, backfill) => Jumps.Moved(character, to, from, backfill);   // S8: App's handler
         _monitor.DamageReceived += d =>
@@ -232,7 +235,9 @@ public sealed class Alerts : IDisposable
             // App's SignalUnderFire (S6): the under-fire border, on the UI thread.
             if (!d.SuppressUnderFire && UnderFire is { } fire && !string.IsNullOrEmpty(d.CharacterName)) Dispatcher.UIThread.Post(() => fire(d.CharacterName));
         };
-        _monitor.DamageDealt += d => { Stats.RecordDamage(d.CharacterName, d.Amount, false, d.IsNpc); _idleWatch.Active(d.CharacterName, DateTime.UtcNow); };
+        _monitor.DamageDealt += d => { Stats.RecordDamage(d.CharacterName, d.Amount, false, d.IsNpc); _idleWatch.Active(d.CharacterName, DateTime.UtcNow); _shootingWatch.Shot(d.CharacterName, DateTime.UtcNow); };
+        _monitor.OutgoingMiss += character => _shootingWatch.Shot(character, DateTime.UtcNow);
+        _monitor.TravelStarted += character => _shootingWatch.Disarm(character);
         _monitor.MiningYield += m => { Stats.RecordMining(m.CharacterName, m.Amount, m.MineType); _idleWatch.Active(m.CharacterName, DateTime.UtcNow); };
         _monitor.RepairReceived += r => { Stats.RecordRepair(r.CharacterName, r.Amount, r.IsIncoming, r.RepairType); _idleWatch.Active(r.CharacterName, DateTime.UtcNow); };
         _monitor.BountyReceived += b => { Stats.RecordBounty(b.CharacterName, b.Amount); _idleWatch.Active(b.CharacterName, DateTime.UtcNow); };
@@ -258,12 +263,13 @@ public sealed class Alerts : IDisposable
         _monitor.SetSeverityCooldowns(LogMonitorService.SeverityWaits(S));
     }
 
-    /// <summary>Whether an event is on for everyone or (IDEAS #31) for some group: App's ClientEventOn / MemoryOn / IdleOn.</summary>
-    public bool EventOn(string key) => ClientWatch.IsOn(S, key) || _profiles.OnForSomeone(key);
+    /// <summary>Whether an event is on for everyone or (IDEAS #31) for some group: App's ClientEventOn / MemoryOn / IdleOn / ShootingOn.</summary>
+    public bool EventOn(string key) => SettingsUi.AlertFields.IsOn(S, key) || _profiles.OnForSomeone(key);
 
-    /// <summary>App's LookForStragglers and FollowIdle, twice a second on the UI thread: a member a jump wave left behind,
-    /// a character that was working and stopped. A failure costs that look, never the timer.</summary>
-    public void LookDerived(DateTime utcNow, IEnumerable<string> loggedIn)
+    /// <summary>App's LookForStragglers, FollowIdle and FollowShooting, twice a second on the UI thread: a member a jump
+    /// wave left behind, a character that was working and stopped, or one that stopped shooting. A failure costs that
+    /// look, never the timer.</summary>
+    public void LookDerived(DateTime utcNow, IReadOnlyCollection<string> loggedIn)
     {
         _derived.Look(utcNow);
         LookEscalation(utcNow);
@@ -272,11 +278,27 @@ public sealed class Alerts : IDisposable
             if (!EventOn(IdleWatch.EventKey))
             {
                 if (_idleWatch.Enabled) { _idleWatch.Enabled = false; _idleWatch.Forget(); }
-                return;
             }
-            _idleWatch.Enabled = true;
-            foreach (var alert in _idleWatch.Check(utcNow, loggedIn, IdleWatch.Minutes(S)))
-                Raise(utcNow, alert.Character, IdleWatch.EventKey, IdleWatch.Severity, alert.Text);
+            else
+            {
+                _idleWatch.Enabled = true;
+                foreach (var alert in _idleWatch.Check(utcNow, loggedIn, IdleWatch.Minutes(S)))
+                    Raise(utcNow, alert.Character, IdleWatch.EventKey, IdleWatch.Severity, alert.Text);
+            }
+        }
+        catch (Exception ex) { ErrorLog.Shared.Record(ex, "App", DateTime.Now); }
+        try
+        {
+            if (!EventOn(ShootingWatch.EventKey))
+            {
+                _shootingWatch.Enabled = false;
+            }
+            else
+            {
+                _shootingWatch.Enabled = true;
+                foreach (var alert in _shootingWatch.Check(utcNow, loggedIn, ShootingWatch.Seconds(S)))
+                    Raise(utcNow, alert.Character, ShootingWatch.EventKey, ShootingWatch.Severity, alert.Text);
+            }
         }
         catch (Exception ex) { ErrorLog.Shared.Record(ex, "App", DateTime.Now); }
     }

@@ -73,7 +73,7 @@ public static class LiveState
     /// <c>AlertEvents.Listed</c> so a new event cannot be forgotten.</summary>
     public static IReadOnlyList<string> EventKeys { get; } = new[]
     {
-        "attack", "warp_scramble", "decloak", "neutralized", "jammed", "dps_high", "reps_stopped", "drones_returning", "logi_idle",
+        "attack", "warp_scramble", "decloak", "neutralized", "jammed", "dps_high", "reps_stopped", "drones_returning", "logi_idle", "stopped_shooting",
         "fleet_invite", "convo_request", "follow_warp", "regroup",
         "system_change", "straggler",
         "mine_cargo_full", "mine_asteroid_depleted", "mine_crystal_broken", "mine_module_stopped",

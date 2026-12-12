@@ -94,6 +94,7 @@
     <Compile Include="..\Services\SettingsRestore.cs" Link="Shared\Services\SettingsRestore.cs" />
     <Compile Include="..\Services\SettingsService.cs" Link="Shared\Services\SettingsService.cs" />
     <Compile Include="..\Services\ShareCode.cs" Link="Shared\Services\ShareCode.cs" />
+    <Compile Include="..\Services\ShootingWatch.cs" Link="Shared\Services\ShootingWatch.cs" />
     <Compile Include="..\Services\Speech.cs" Link="Shared\Services\Speech.cs" />
     <Compile Include="..\Services\SpokenAlerts.cs" Link="Shared\Services\SpokenAlerts.cs" />
     <Compile Include="..\Services\SpokenWay.cs" Link="Shared\Services\SpokenWay.cs" />
