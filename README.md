@@ -97,7 +97,7 @@ The tray menu has the quick toggles: pause hotkeys, do not disturb, focus mode, 
 
 Read from EVE's own chat and game logs, so they work for every client, not just the one in front.
 
-- **24 events**, including under attack, warp scrambled, decloaked, neutralized, jammed, reps stopped, left behind, fleet invite, cargo full, asteroid depleted and client not responding.
+- **25 events**, including under attack, warp scrambled, decloaked, neutralized, jammed, reps stopped, left behind, fleet invite, cargo full, asteroid depleted and client not responding.
 - **Three severities** (critical, warning, info), each with its own colour, thumbnail border, badge and text.
 - **Sounds:** your own files or built-in tones, per group if you like. Also spoken alerts, Windows notifications, and **Discord webhooks** to get alerts on your phone.
 - **Alert hub** with toasts, enlarge-on-alert, repeating critical alerts, snooze, do not disturb and quiet hours.

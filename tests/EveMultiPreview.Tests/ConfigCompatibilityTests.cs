@@ -87,6 +87,7 @@ public class ConfigCompatibilityTests
         ("DpsAlertThreshold", "400"),
         ("DpsAlertSeconds", "10"),
         ("RepsStoppedSeconds", "10"),
+        ("StoppedShootingSeconds", "15"),
         ("PushAlerts", "0"), ("PushAlertsFrom", "0"), ("PushOnlyWhenAway", "1"), ("PushDiscordWebhook", "\"\""),
         // IDEAS batch 8 (Plan 12), each off or at its default in a file without it:
         ("KeepPcAwake", "0"),

@@ -2992,4 +2992,10 @@
     <sys:String x:Key="L.Pair.Allow">허용</sys:String> <!-- draft -->
     <sys:String x:Key="L.Pair.Deny">거부</sys:String> <!-- draft -->
     <sys:String x:Key="L.Pair.Allowed">다른 프로그램의 명령 받기가 켜졌어요</sys:String> <!-- draft -->
+    <!-- Stopped shooting alert -->
+    <sys:String x:Key="L.AlertEvt.stopped_shooting">사격 중단</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.stoppedShootingSeconds">사격 중단: 유예 시간</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.stoppedShootingSeconds.Desc">마지막 사격 후 알림이 울리기까지 사격이 없어도 되는 시간입니다.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.events.stoppedShooting.Title">사격 중단</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.events.stoppedShooting.Body">**사격 중단**은 공격 중이던 캐릭터가 사격을 멈췄을 때(타깃 처치, 무장 비활성화, 탄약 소진 등) 알려줍니다. 이벤트 표(전투)나 **그룹별 알림**(예: DPS 그룹)에서 켜세요(기본값 꺼짐).&#x0A;&#x0A;- 피해를 주거나(PvP·PvE, 모든 EVE 언어 지원) 빗나간 사격(영어 클라이언트)이 기록되면 감지가 시작됩니다. 로그인 후 한 번도 사격하지 않은 캐릭터에는 알림이 울리지 않습니다.&#x0A;- **유예 시간**(3~300초, 기본값 15초)으로 느린 무기 주기, 미사일 비행 시간, 타깃 전환 중의 오탐을 방지합니다.&#x0A;- 중단당 한 번 알림이 울리며 다음 사격 시 다시 활성화됩니다.&#x0A;- 성계 점프, 출항, 플릿 워프, 리그룹, 로그아웃 시 감지가 해제되어 이동 중에는 알림이 울리지 않습니다. EVE는 단독 워프나 입항을 기록하지 않으므로, 점프나 플릿 워프 없이 전투를 마치면 다시 사격할 때까지 최대 한 번만 알림이 울립니다.</sys:String> <!-- draft -->
 </ResourceDictionary>
