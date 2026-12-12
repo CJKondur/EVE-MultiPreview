@@ -114,7 +114,7 @@ public class CombatEventsTests
         Assert.Equal(new[] { "neutralized", "jammed", "dps_high", "reps_stopped", "drones_returning", "logi_idle" }, AlertEvents.OptIn.Select(e => e.Key));   // P13 added the fifth, P109 the sixth
         Assert.All(AlertEvents.OptIn.Skip(2).Take(2), e => Assert.Equal(("critical", "combat"), (e.Severity, e.Group)));
         Assert.True(AlertEvents.IsOptIn("dps_high") && AlertEvents.IsOptIn("reps_stopped"));
-        Assert.Equal(24, AlertEvents.Listed.Count);                  // batch 13 added the sixth derived event, Client ready; P13 the fifth opt-in, Drones returning; P109 the sixth, Logi idle
+        Assert.Equal(25, AlertEvents.Listed.Count);                  // batch 13 added Client ready; P13 Drones returning; P109 Logi idle; Stopped shooting added the 25th
         Assert.Equal(("Incoming DPS high", "Reps stopped"), (AlertHub.EventDisplayName("dps_high"), AlertHub.EventDisplayName("reps_stopped")));
         foreach (var language in new[] { "en", "de", "es", "fr", "it", "ja", "ko", "ru", "zh" })
         {

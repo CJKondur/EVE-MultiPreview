@@ -3011,4 +3011,10 @@
     <sys:String x:Key="L.Pair.Allow">Разрешить</sys:String> <!-- draft -->
     <sys:String x:Key="L.Pair.Deny">Запретить</sys:String> <!-- draft -->
     <sys:String x:Key="L.Pair.Allowed">Команды от других программ включены</sys:String> <!-- draft -->
+    <!-- Stopped shooting alert -->
+    <sys:String x:Key="L.AlertEvt.stopped_shooting">Огонь прекращён</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.stoppedShootingSeconds">Огонь прекращён: задержка</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.stoppedShootingSeconds.Desc">Сколько секунд после последнего выстрела персонаж может не стрелять до срабатывания оповещения.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.events.stoppedShooting.Title">Огонь прекращён</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.events.stoppedShooting.Body">**Огонь прекращён** сообщает, когда стрелявший персонаж перестал вести огонь. Включите событие в таблице (раздел «Бой») или для отдельной группы в разделе **Оповещения по группам**; по умолчанию оно выключено.&#x0A;&#x0A;- Персонаж ставится на контроль при нанесении урона или промахе (английский клиент).&#x0A;- **Задержка** (от 3 до 300 с, по умолчанию 15 с) сглаживает медленные циклы орудий, подлёт ракет и смену цели.&#x0A;- Оповещение срабатывает один раз за паузу и снова взводится при следующем выстреле.&#x0A;- Прыжок в другую систему, флотовый варп, перегруппировка или выход из игры снимают контроль.</sys:String> <!-- draft -->
 </ResourceDictionary>

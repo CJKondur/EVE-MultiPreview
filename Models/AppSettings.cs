@@ -267,6 +267,12 @@ public class AppSettings
     /// key has it off. New key: 10 in a file without it.</summary>
     public int RepsStoppedSeconds { get; set; } = 10;
 
+    /// <summary>"Stopped shooting": seconds a character that was shooting may go without dealing damage or firing a missed
+    /// shot before the event is raised (3 to 300). The event itself is switched on in EnabledAlertTypes under
+    /// "stopped_shooting", and a file without that key has it off. Read by App through ShootingWatch.Seconds. New key: 15
+    /// in a file without it.</summary>
+    public int StoppedShootingSeconds { get; set; } = 15;
+
     /// <summary>Alerts to a Discord webhook, which the Discord app on a phone shows (IDEAS #2), read by PushWay for every
     /// alert that got past the gates: on or off, from which severity (0 critical only, 1 critical and warning, 2 all),
     /// and whether only while Windows saw no input for PushWay.AwayAfter. PushDiscordWebhook is WebhookSecret's kept

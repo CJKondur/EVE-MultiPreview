@@ -3009,4 +3009,10 @@
     <sys:String x:Key="L.Pair.Allow">Consenti</sys:String> <!-- draft -->
     <sys:String x:Key="L.Pair.Deny">Nega</sys:String> <!-- draft -->
     <sys:String x:Key="L.Pair.Allowed">I comandi da altri programmi sono attivi</sys:String> <!-- draft -->
+    <!-- Stopped shooting alert -->
+    <sys:String x:Key="L.AlertEvt.stopped_shooting">Ha smesso di sparare</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.stoppedShootingSeconds">Ha smesso di sparare: periodo di grazia</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.stoppedShootingSeconds.Desc">Per quanto tempo un personaggio può restare senza sparare dopo l'ultimo colpo prima che scatti l'avviso.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.events.stoppedShooting.Title">Ha smesso di sparare</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.events.stoppedShooting.Body">**Ha smesso di sparare** ti avvisa quando un personaggio che stava sparando smette di fare fuoco. Attivalo nella tabella eventi (sotto Combattimento) o per un singolo gruppo in **Avvisi per gruppo**; è disattivato finché non lo fai.&#x0A;&#x0A;- Un personaggio viene armato appena infligge danni o manca un colpo (client inglese).&#x0A;- Il **periodo di grazia** (3–300 secondi, predefinito 15 secondi) copre armi lente, tempo di volo dei missili e cambi di bersaglio.&#x0A;- L'avviso scatta una volta per pausa e si riarma al colpo successivo.&#x0A;- Un salto in un altro sistema, un warp di flotta, un regroup o la disconnessione disarma il personaggio.</sys:String> <!-- draft -->
 </ResourceDictionary>

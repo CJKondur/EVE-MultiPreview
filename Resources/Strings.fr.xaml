@@ -2994,4 +2994,10 @@
     <sys:String x:Key="L.Pair.Allow">Autoriser</sys:String> <!-- draft -->
     <sys:String x:Key="L.Pair.Deny">Refuser</sys:String> <!-- draft -->
     <sys:String x:Key="L.Pair.Allowed">Les commandes d'autres programmes sont activées</sys:String> <!-- draft -->
+    <!-- Stopped shooting alert -->
+    <sys:String x:Key="L.AlertEvt.stopped_shooting">Tir arrêté</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.stoppedShootingSeconds">Tir arrêté : délai de grâce</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.stoppedShootingSeconds.Desc">Durée après le dernier tir pendant laquelle un personnage peut cesser de tirer avant le déclenchement de l'alerte.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.events.stoppedShooting.Title">Tir arrêté</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.events.stoppedShooting.Body">**Tir arrêté** vous prévient lorsqu'un personnage qui tirait cesse de faire feu. Activez-le dans le tableau des événements (sous Combat) ou pour un seul groupe sous **Alertes par groupe** ; il est désactivé tant que vous ne le faites pas.&#x0A;&#x0A;- Un personnage est armé dès qu'il inflige des dégâts ou manque un tir (client anglais).&#x0A;- Le **délai de grâce** (3 à 300 secondes, 15 secondes par défaut) couvre les armes lentes, le temps de vol des missiles et les changements de cible.&#x0A;- L'alerte se déclenche une fois par pause et se réarme au tir suivant.&#x0A;- Un saut vers un autre système, un warp de flotte, un regroupement ou une déconnexion désarme le personnage.</sys:String> <!-- draft -->
 </ResourceDictionary>

@@ -178,6 +178,8 @@ public sealed class LogMonitorService : IDisposable
     public event Action<string, string, string, bool>? SystemMoved;
     public event Action<DamageEvent>? DamageReceived;       // Player took damage
     public event Action<DamageEvent>? DamageDealt;          // Player dealt damage (for stat tracker)
+    public event Action<string>? OutgoingMiss;              // Player's weapon/drone missed a target (English combat log)
+    public event Action<string>? FleetMoved;                // Character followed a fleet warp or regroup (fires regardless of alert toggles/cooldowns)
     public event Action<RepairEvent>? RepairReceived;       // Player received remote repairs
     public event Action<MiningEvent>? MiningYield;          // Mining cycle completed
     public event Action<string, string, string>? AlertTriggered; // (characterName, alertType, severity)
@@ -2316,11 +2318,13 @@ public sealed class LogMonitorService : IDisposable
         {
             if (AlertPatterns.CaptureLast(line, "follow_warp_regex") != null)
             {
+                FleetMoved?.Invoke(character);
                 TriggerAlert(character, "follow_warp", "warning");
                 return;
             }
             if (AlertPatterns.CaptureLast(line, "regroup_regex") != null)
             {
+                FleetMoved?.Invoke(character);
                 TriggerAlert(character, "regroup", "warning");
                 return;
             }
@@ -2579,6 +2583,11 @@ public sealed class LogMonitorService : IDisposable
         // and the reader then never got past the line.
         if (!damageMatch.Success || !int.TryParse(damageMatch.Groups[2].Value, out int amount))
         {
+            if (OutgoingMiss is { } onMiss && IsOutgoingMiss(line))
+            {
+                onMiss(character);
+                return;
+            }
             TackleFromCombatLine(line, character);
             return;
         }
@@ -3067,6 +3076,27 @@ public sealed class LogMonitorService : IDisposable
     /// bare ("... misses you completely"). Anything else, localized lines included, is false.</summary>
     private static bool IsPlayerOrDroneMiss(string line) =>
         line.Contains(" belonging to ", StringComparison.Ordinal) || MissWithWeapon.IsMatch(line);
+
+    /// <summary>True for a bare English outgoing miss line in a game log:
+    /// "[ ts ] (combat) Your &lt;weapon/drone&gt; misses &lt;target&gt; completely - &lt;weapon/drone&gt;".
+    /// Requires the line's own (combat) tag directly behind the timestamp (so a missing-tag continuation line cannot
+    /// match), rejects lines with color markup (so pilot or ship names in hit/tackle/ewar lines cannot spoof it), and
+    /// rejects incoming misses ("misses you completely").</summary>
+    internal static bool IsOutgoingMiss(string line)
+    {
+        if (line.Contains("<color=", StringComparison.Ordinal)) return false;
+        var text = line.AsSpan().TrimStart();
+        if (text.Length == 0 || text[0] != '[') return false;
+        int close = text.IndexOf(']');
+        const string CombatTag = " (combat) ";
+        if (close < 0 || !text[(close + 1)..].StartsWith(CombatTag.AsSpan(), StringComparison.Ordinal)) return false;
+        var body = text[(close + 1 + CombatTag.Length)..];
+        if (!body.StartsWith("Your ".AsSpan(), StringComparison.Ordinal)) return false;
+        if (body.Contains("misses you completely".AsSpan(), StringComparison.Ordinal)) return false;
+        int misses = body.IndexOf(" misses ".AsSpan(), StringComparison.Ordinal);
+        if (misses < 0) return false;
+        return body[(misses + " misses ".Length)..].Contains(" completely".AsSpan(), StringComparison.Ordinal);
+    }
 
     private static bool IsNpc(string name)
     {

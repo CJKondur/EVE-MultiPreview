@@ -2991,4 +2991,10 @@
     <sys:String x:Key="L.Pair.Allow">Erlauben</sys:String> <!-- draft -->
     <sys:String x:Key="L.Pair.Deny">Ablehnen</sys:String> <!-- draft -->
     <sys:String x:Key="L.Pair.Allowed">Befehle von anderen Programmen sind an</sys:String> <!-- draft -->
+    <!-- Stopped shooting alert -->
+    <sys:String x:Key="L.AlertEvt.stopped_shooting">Feuer eingestellt</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.stoppedShootingSeconds">Feuer eingestellt: Schonzeit</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.stoppedShootingSeconds.Desc">Wie lange ein Charakter nach dem letzten Schuss nicht feuern darf, bevor der Alarm ausgelöst wird.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.events.stoppedShooting.Title">Feuer eingestellt</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.events.stoppedShooting.Body">**Feuer eingestellt** meldet, wenn ein Charakter, der geschossen hat, aufgehört hat zu feuern. Schalte es in der Ereignistabelle (unter Kampf) oder für eine einzelne Gruppe unter **Alarme pro Gruppe** ein; bis dahin ist es aus.&#x0A;&#x0A;- Ein Charakter wird scharfgeschaltet, sobald er Schaden verursacht oder im englischen Client verfehlt.&#x0A;- Die **Schonzeit** (3 bis 300 Sekunden, Standard 15 Sekunden) überbrückt langsame Waffen, Raketenflugzeiten und Zielwechsel.&#x0A;- Der Alarm wird einmal pro Pause ausgelöst und beim nächsten Schuss erneut scharfgeschaltet.&#x0A;- Ein Systemwechsel, Flottenwarp, Regroup oder Ausloggen entschärft den Charakter.</sys:String> <!-- draft -->
 </ResourceDictionary>

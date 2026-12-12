@@ -2992,4 +2992,10 @@
     <sys:String x:Key="L.Pair.Allow">許可</sys:String> <!-- draft -->
     <sys:String x:Key="L.Pair.Deny">拒否</sys:String> <!-- draft -->
     <sys:String x:Key="L.Pair.Allowed">ほかのプログラムからのコマンドがオンになりました</sys:String> <!-- draft -->
+    <!-- Stopped shooting alert -->
+    <sys:String x:Key="L.AlertEvt.stopped_shooting">射撃停止</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.stoppedShootingSeconds">射撃停止：猶予時間</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.stoppedShootingSeconds.Desc">最後の射撃からアラートが発生するまでの待機時間。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.events.stoppedShooting.Title">射撃停止</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.events.stoppedShooting.Body">**射撃停止**は、攻撃していたキャラクターが射撃を止めたときに通知します。イベント表（戦闘）または**グループごとのアラート**で有効にしてください（初期状態はオフ）。&#x0A;&#x0A;- ダメージを与えるか射撃ミス（英語クライアント）が記録されると監視が開始されます。&#x0A;- **猶予時間**（3～300秒、初期値15秒）により、サイクルの長い武装やミサイル飛翔時間、ターゲット切替での誤通知を防ぎます。&#x0A;- 停止ごとに1回通知し、次の射撃で再度監視します。&#x0A;- 星系ジャンプ、フリートワープ、リグループ、ログアウトで監視を解除します。</sys:String> <!-- draft -->
 </ResourceDictionary>

@@ -25,12 +25,12 @@ public class StragglerEventTests : IDisposable
         // IDEAS #45 added the second derived event, "Client memory high" (the eighteenth).
         // IDEAS #22 added two derived events, Client not responding and Client closed unexpectedly
         // IDEAS #7 added the fifth derived event, Character idle
-        Assert.Equal(6, AlertEvents.Derived.Count);                              // batch 13 added the sixth derived event, Client ready
+        Assert.Equal(7, AlertEvents.Derived.Count);                              // batch 13 added Client ready; Stopped shooting added the seventh derived event
         var derived = AlertEvents.Derived[0];
         Assert.Equal(new AlertEventDef("straggler", "warning", "travel"), derived);
         Assert.Equal(new[]
         {
-            "attack", "warp_scramble", "decloak", "neutralized", "jammed", "dps_high", "reps_stopped", "drones_returning", "logi_idle", "fleet_invite", "convo_request", "follow_warp", "regroup",
+            "attack", "warp_scramble", "decloak", "neutralized", "jammed", "dps_high", "reps_stopped", "drones_returning", "logi_idle", "stopped_shooting", "fleet_invite", "convo_request", "follow_warp", "regroup",
             "system_change", "straggler", "mine_cargo_full", "mine_asteroid_depleted", "mine_crystal_broken", "mine_module_stopped",
             "client_memory", "client_hung", "client_closed",                 // IDEAS #22 added two derived events, Client not responding and Client closed unexpectedly
             "char_idle",                                                      // IDEAS #7 added the fifth derived event, Character idle
@@ -38,7 +38,7 @@ public class StragglerEventTests : IDisposable
         }, AlertEvents.Listed.Select(e => e.Key));
         Assert.Same(derived, AlertEvents.Find("straggler"));
         Assert.Equal("attack", AlertEvents.Find("attack").Key);
-        Assert.Equal(24, AlertEvents.SearchEntries(key => key, key => key).Count);   // batch 13 added the sixth derived event, Client ready; P13 the fifth opt-in, Drones returning; P109 Logi idle
+        Assert.Equal(25, AlertEvents.SearchEntries(key => key, key => key).Count);   // batch 13 added Client ready; P13 Drones returning; P109 Logi idle; Stopped shooting added the 25th
 
         Assert.Equal("Left behind", AlertHub.EventDisplayName("straggler"));
         Assert.Equal("Left behind", TestStrings.English()["L.AlertEvt.straggler"]);
@@ -83,7 +83,7 @@ public class StragglerEventTests : IDisposable
         var listed = AlertEvents.Listed.Select(e => e.Key).ToList();
         var table = new EventTableEditor(_t.Ctx);
         var keys = table.Keys.ToList();
-        Assert.Equal(24, keys.Count);                                                      // P13 added Drones returning (the 23rd), P109 Logi idle (the 24th); IDEAS #45: and "Client memory high" under Clients
+        Assert.Equal(25, keys.Count);                                                      // P13 added Drones returning (the 23rd), P109 Logi idle (the 24th), Stopped shooting (the 25th); IDEAS #45: and "Client memory high" under Clients
                                                                                            // IDEAS #22 added two derived events, Client not responding and Client closed unexpectedly
                                                                                            // IDEAS #7 added the fifth derived event, Character idle
                                                                                            // batch 13 added the sixth derived event, Client ready
@@ -92,7 +92,7 @@ public class StragglerEventTests : IDisposable
 
         // The sound table has a row for each of the eighteen too: its own file, Play and the sound quiet time.
         var sounds = new SoundTableEditor(_t.Ctx);
-        Assert.Equal(24, sounds.Keys.Count);                                               // batch 13 added the sixth derived event, Client ready; P13 Drones returning; P109 Logi idle
+        Assert.Equal(25, sounds.Keys.Count);                                               // batch 13 added Client ready; P13 Drones returning; P109 Logi idle; Stopped shooting added the 25th
         Assert.Equal(listed, sounds.Keys);
         Assert.Equal(listed, RowsOf(sounds));
         sounds.Refresh();

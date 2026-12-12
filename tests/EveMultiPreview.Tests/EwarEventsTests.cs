@@ -466,7 +466,7 @@ public class EwarEventsTests
         Assert.False(AlertEvents.IsOptIn("attack") || AlertEvents.IsOptIn(StragglerWatch.EventKey) || AlertEvents.IsOptIn("custom:ab12cd34"));
         Assert.Equal(new[]
         {
-            "attack", "warp_scramble", "decloak", "neutralized", "jammed", "dps_high", "reps_stopped", "drones_returning", "logi_idle", "fleet_invite", "convo_request", "follow_warp", "regroup",
+            "attack", "warp_scramble", "decloak", "neutralized", "jammed", "dps_high", "reps_stopped", "drones_returning", "logi_idle", "stopped_shooting", "fleet_invite", "convo_request", "follow_warp", "regroup",
             "system_change", "straggler", "mine_cargo_full", "mine_asteroid_depleted", "mine_crystal_broken", "mine_module_stopped",
             "client_memory",                        // IDEAS #45 added the second derived event
             "client_hung", "client_closed",         // IDEAS #22 added two derived events, Client not responding and Client closed unexpectedly

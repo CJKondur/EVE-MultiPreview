@@ -91,6 +91,9 @@ public partial class App : Application
     /// <summary>"Character idle" (IDEAS #7): noted on the log thread while the event is on, asked on the half-second
     /// timer (FollowIdle).</summary>
     private readonly IdleWatch _idleWatch = new();
+    /// <summary>"Stopped shooting": noted on the log thread while the event is on, asked on the half-second timer
+    /// (FollowShooting).</summary>
+    private readonly ShootingWatch _shootingWatch = new();
 
     /// <summary>IDEAS #35: focus mode is on. Not saved: off at every start, as Hide all is. The window's thread only.</summary>
     private bool _focusModeOn;
@@ -526,7 +529,10 @@ public partial class App : Application
             {
                 _statTracker.RecordDamage(dmg.CharacterName, dmg.Amount, false, dmg.IsNpc);
                 _idleWatch.Active(dmg.CharacterName, DateTime.UtcNow);   // IDEAS #7
+                _shootingWatch.Shot(dmg.CharacterName, DateTime.UtcNow);
             };
+            _logMonitor.OutgoingMiss += (charName) => _shootingWatch.Shot(charName, DateTime.UtcNow);
+            _logMonitor.FleetMoved += (charName) => _shootingWatch.Disarm(charName);
             _logMonitor.MiningYield += (mining) =>
             {
                 _statTracker.RecordMining(mining.CharacterName, mining.Amount, mining.MineType);
@@ -549,6 +555,7 @@ public partial class App : Application
                 // reader and ends this handler, and it must not cost the watch a move.
                 _stragglers.Moved(charName, systemName, DateTime.UtcNow);
                 _idleWatch.Moved(charName, DateTime.UtcNow);   // IDEAS #7: a jump into another system starts the count again
+                _shootingWatch.Disarm(charName);
                 _thumbnailManager.UpdateCharacterSystem(charName, systemName);
             };
             // IDEAS P10: the jump count for {jumps}. Its own event, raised before SystemChanged, because it needs where the
@@ -854,6 +861,7 @@ public partial class App : Application
                 FollowDowntime();
                 FollowTranquility();
                 FollowIdle();
+                FollowShooting();
                 FollowFocusMode();
                 FollowAutoProfile();
                 FollowNameBar();          // IDEAS #38
@@ -1531,6 +1539,34 @@ public partial class App : Application
             foreach (var alert in _idleWatch.Check(now, _thumbnailManager.GetActiveCharacterNames(), IdleWatch.Minutes(s)))
             {
                 try { _stragglerAlerts.Raise(now, alert.Character, IdleWatch.EventKey, IdleWatch.Severity, alert.Text); }
+                catch (Exception ex) { LogError(ex); }
+            }
+        }
+        catch (Exception ex) { LogError(ex); }
+    }
+
+    /// <summary>Whether "Stopped shooting" is looked for: on for everyone, or for some group.</summary>
+    private bool ShootingOn(EveMultiPreview.Models.AppSettings s) =>
+        ShootingWatch.IsOn(s) || _alertProfiles.OnForSomeone(ShootingWatch.EventKey);
+
+    /// <summary>Twice a second: has a character that was shooting stopped for longer than the grace period? While the
+    /// event is off nothing is noted and nothing kept. A failure is logged and the next tick tries again.</summary>
+    private void FollowShooting()
+    {
+        try
+        {
+            if (_isShuttingDown || _settings == null || _thumbnailManager == null || _stragglerAlerts == null) return;
+            var s = _settings.Settings;
+            if (!ShootingOn(s))
+            {
+                if (_shootingWatch.Enabled) { _shootingWatch.Enabled = false; _shootingWatch.Forget(); }
+                return;
+            }
+            _shootingWatch.Enabled = true;
+            var now = DateTime.UtcNow;
+            foreach (var alert in _shootingWatch.Check(now, _thumbnailManager.GetActiveCharacterNames(), ShootingWatch.Seconds(s)))
+            {
+                try { _stragglerAlerts.Raise(now, alert.Character, ShootingWatch.EventKey, ShootingWatch.Severity, alert.Text); }
                 catch (Exception ex) { LogError(ex); }
             }
         }
