@@ -117,7 +117,10 @@ public class StallWatchTests
     public void AnOpMarker_OffTheUiThread_DoesNothing()
     {
         using var w = Watch();
-        Task.Run(() => { using (StallWatch.Op("worker")) { } }).Wait();
+        // A plain thread, joined: the rest of the test must stay on this (the UI) thread, which an await would not promise.
+        var worker = new Thread(() => { using (StallWatch.Op("worker")) { } });
+        worker.Start();
+        worker.Join();
         w.Tick(_clock = 0);
         using (StallWatch.Op("outer"))
         {

@@ -379,7 +379,7 @@ public class CommandPipeTests
     /// <summary>Review Focus 5: an old one-byte consumer reads the outcome of a query, hangs up with the rest unread, and the
     /// server goes on to the next client: the hang-up is still read as the end of a turn.</summary>
     [Fact]
-    public void AnOldClient_ReadsTheOutcomeByteOfAQuery_HangsUp_AndTheServerGoesOn()
+    public async Task AnOldClient_ReadsTheOutcomeByteOfAQuery_HangsUp_AndTheServerGoesOn()
     {
         using var served = new Served(query: Answer);
         using (var pipe = Client(served.Name))
@@ -388,7 +388,7 @@ public class CommandPipeTests
             pipe.Flush();
             var one = new byte[1];
             using var limit = new CancellationTokenSource(Plenty);
-            Assert.Equal(1, pipe.ReadAsync(one, limit.Token).AsTask().GetAwaiter().GetResult());
+            Assert.Equal(1, await pipe.ReadAsync(one, limit.Token));
             Assert.Equal(0, one[0]);
         }
         Assert.Equal(RemoteOutcome.Done, CommandPipe.Send(served.Name, new RemoteCommand(RemoteVerb.ToggleThumbnails, ""), Plenty));
@@ -398,7 +398,7 @@ public class CommandPipeTests
 
     /// <summary>Ruling 5, on the wire: the outcome byte, two bytes of length (big-endian), then the text.</summary>
     [Fact]
-    public void AQueryReply_IsTheOutcomeByte_TheLength_ThenTheText()
+    public async Task AQueryReply_IsTheOutcomeByte_TheLength_ThenTheText()
     {
         using var served = new Served(query: Answer);
         using var pipe = Client(served.Name);
@@ -407,7 +407,7 @@ public class CommandPipeTests
         var text = Encoding.UTF8.GetBytes("Fixture Alpha\nFixture Bravo\n");
         var reply = new byte[3 + text.Length];
         using var limit = new CancellationTokenSource(Plenty);
-        pipe.ReadExactlyAsync(reply, limit.Token).AsTask().GetAwaiter().GetResult();
+        await pipe.ReadExactlyAsync(reply, limit.Token);
         Assert.Equal(new byte[] { 0, 0, (byte)text.Length }.Concat(text).ToArray(), reply);
     }
 

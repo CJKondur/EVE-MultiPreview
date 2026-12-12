@@ -221,7 +221,7 @@ public class ConfigCompatibilityTests
         Assert.True(saved.AsSpan().SequenceEqual(File.ReadAllBytes(golden)), "The save differs from allow-pairing-off.golden.json; line endings count.");
         var text = Utf8.GetString(saved);
         Assert.Matches("\"AcceptCommandsUnelevated\": 0,\\r\\n    \"AllowPairingRequests\": 0,\\r\\n", text);
-        Assert.Equal(1, Regex.Matches(text, "\"AllowPairingRequests\"").Count);
+        Assert.Single(Regex.Matches(text, "\"AllowPairingRequests\""));
 
         var again = new SettingsService(path);
         again.Load();

@@ -1130,7 +1130,7 @@ public class AlertHistoryTests : IDisposable
         Assert.Equal(new[] { "e0" }, Keys(before));
         Assert.Equal(0, before.BadLines);
         Assert.Equal(1, store.LinesParsed);
-        Assert.Equal(1, store.Read(DateTime.MinValue, 100).Entries.Count);
+        Assert.Single(store.Read(DateTime.MinValue, 100).Entries);
         Assert.Equal(1, store.LinesParsed);                                   // still unfinished: not looked at
 
         AppendBytes(bytes[cut..]);
@@ -1322,7 +1322,7 @@ public class AlertHistoryTests : IDisposable
     /// while a line is added. No read throws, none sees a damaged or missing day, and every line is parsed once.</summary>
     [Fact]
     [Trait("Category", "KnownFailing")] // fails on GitHub's runner (318 lines parsed for 60), passed 25 of 25 locally: entries and bad-line counts stay right, but ReadDay drops its cache when a file of the same length shows a new write time (likely Windows setting it when the writer closes its handle) and re-reads it from the start. A harmless re-parse in the app; fix SameFile, then remove the tag
-    public void ReadsFromSeveralThreads_ParseEveryLineOnce()
+    public async Task ReadsFromSeveralThreads_ParseEveryLineOnce()
     {
         Put("");
         var store = Store();
@@ -1336,7 +1336,7 @@ public class AlertHistoryTests : IDisposable
             }
         })).ToArray();
         for (int i = 0; i < 60; i++) AppendBytes(Utf8NoBom.GetBytes(Stored(i) + "\n"));
-        Assert.True(Task.WaitAll(readers, Wait));
+        await Task.WhenAll(readers).WaitAsync(Wait);   // throws TimeoutException if the readers do not finish in time
         Assert.Equal(0, problems);
         Assert.Equal(60, store.Read(DateTime.MinValue, 1000).Entries.Count);
         Assert.Equal(60, store.LinesParsed);

@@ -249,7 +249,7 @@ public class SettingsServiceSaveTests : IDisposable
         int check = src.IndexOf("if (onlyIfPending && !_savePending) return;", core, StringComparison.Ordinal);
         int clear = src.IndexOf("_savePending = false;", core, StringComparison.Ordinal);
         Assert.True(lockAt > core && check > lockAt && clear > check);
-        Assert.Equal(1, System.Text.RegularExpressions.Regex.Matches(src, @"_savePending = false;").Count);   // cleared nowhere else
+        Assert.Single(System.Text.RegularExpressions.Regex.Matches(src, @"_savePending = false;"));   // cleared nowhere else
         Assert.DoesNotContain("if (_savePending)", src);
         Assert.Contains("Elapsed += (_, _) => SaveCore(onlyIfPending: true);", src);
         int dispose = src.IndexOf("public void Dispose()", StringComparison.Ordinal);
