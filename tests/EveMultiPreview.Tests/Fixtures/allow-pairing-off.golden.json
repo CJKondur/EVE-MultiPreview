@@ -178,6 +178,7 @@
     "DpsAlertThreshold": 400,
     "DpsAlertSeconds": 10,
     "RepsStoppedSeconds": 10,
+    "StoppedShootingSeconds": 15,
     "PushAlerts": 0,
     "PushAlertsFrom": 0,
     "PushMention": 0,
