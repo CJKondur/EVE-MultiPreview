@@ -348,6 +348,7 @@ public class AhkConfigRoot
                 profile.NotLoggedInColor = ts.NotLoggedInColor ?? "#555555";
                 // Per-profile PvE / enlarge (#124): profile keys win; older files seed from global_Settings.
                 profile.PveMode = ts.PVEMode.HasValue ? ts.PVEMode.Value != 0 : globalPve;
+                profile.IgnoreSmartbombDamage = ts.IgnoreSmartbombDamage != 0;
                 profile.EnlargeOnAlert = ts.EnlargeOnAlert.HasValue ? ts.EnlargeOnAlert.Value != 0 : globalEnlarge;
                 profile.EnlargeOnAlertFrom = ts.EnlargeOnAlertFrom ?? globalEnlargeFrom;
                 profile.EnlargeOnAlertPercent = ts.EnlargeOnAlertPercent ?? globalEnlargePercent;
@@ -717,6 +718,7 @@ public class AhkConfigRoot
                 NotLoggedInIndicator = profile.NotLoggedInIndicator,
                 NotLoggedInColor = profile.NotLoggedInColor,
                 PVEMode = profile.PveMode ? 1 : 0,
+                IgnoreSmartbombDamage = profile.IgnoreSmartbombDamage ? 1 : 0,
                 EnlargeOnAlert = profile.EnlargeOnAlert ? 1 : 0,
                 EnlargeOnAlertFrom = profile.EnlargeOnAlertFrom,
                 EnlargeOnAlertPercent = profile.EnlargeOnAlertPercent,
@@ -1042,6 +1044,9 @@ public class AhkThumbnailSettings
     /// <summary>PvE Mode for this profile (#124). Null = not in the file; load seeds from global_Settings.</summary>
     [JsonPropertyName("PVEMode")]
     public int? PVEMode { get; set; }
+
+    [JsonPropertyName("IgnoreSmartbombDamage")]
+    public int IgnoreSmartbombDamage { get; set; }
 
     /// <summary>Enlarge on alert for this profile (#124). Null = seed from global_Settings.</summary>
     [JsonPropertyName("EnlargeOnAlert")]

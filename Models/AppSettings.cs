@@ -697,6 +697,7 @@ public class AppSettings
 
     // Per-profile alert look / PvE filters (#124)
     [JsonIgnore] public bool PveMode { get => _cp.PveMode; set => _cp.PveMode = value; }
+    [JsonIgnore] public bool IgnoreSmartbombDamage { get => _cp.IgnoreSmartbombDamage; set => _cp.IgnoreSmartbombDamage = value; }
     [JsonIgnore] public bool EnlargeOnAlert { get => _cp.EnlargeOnAlert; set => _cp.EnlargeOnAlert = value; }
     [JsonIgnore] public int EnlargeOnAlertFrom { get => _cp.EnlargeOnAlertFrom; set => _cp.EnlargeOnAlertFrom = value; }
     [JsonIgnore] public int EnlargeOnAlertPercent { get => _cp.EnlargeOnAlertPercent; set => _cp.EnlargeOnAlertPercent = value; }
@@ -963,6 +964,8 @@ public class Profile
     // global_Settings; load seeds each profile from global when the profile keys are missing.
     /// <summary>PvE Mode: no NPC attack alerts for this profile.</summary>
     public bool PveMode { get; set; } = false;
+    /// <summary>Ignore smartbomb damage: no attack alert or under-fire border pulse on incoming smartbomb hits for this profile.</summary>
+    public bool IgnoreSmartbombDamage { get; set; } = false;
     /// <summary>Enlarge the thumbnail on an alert (IDEAS #13) for this profile.</summary>
     public bool EnlargeOnAlert { get; set; } = false;
     public int EnlargeOnAlertFrom { get; set; } = 0;

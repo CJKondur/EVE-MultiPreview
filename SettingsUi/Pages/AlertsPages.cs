@@ -27,7 +27,7 @@ public static class AlertsPages
         {
             "alerts.events.chatLog", "alerts.events.chatFolder", "alerts.events.gameLog", "alerts.events.gameFolder",
         }),
-        new HelpTopic(EventsId, "combat", new[] { "alerts.events.pve", "alerts.events.underFire", "alerts.events.underFireTime" }),
+        new HelpTopic(EventsId, "combat", new[] { "alerts.events.pve", "alerts.events.ignoreSmartbomb", "alerts.events.underFire", "alerts.events.underFireTime" }),
         new HelpTopic(EventsId, "table", new[] { EventTableId, "alerts.events.repeatWait", "alerts.events.repeatBySeverity" }),
         new HelpTopic(EventsId, "ewar", new[] { "alerts.events.ewarNote" }),
         new HelpTopic(EventsId, "straggler", new[] { "alerts.events.stragglerWait" }),
@@ -100,8 +100,9 @@ public static class AlertsPages
         }),
         new SectionDef("alerts.events.combat", new PageItem[]
         {
-            // App pushes PveMode to the log monitor on Applied.
+            // App pushes PveMode and IgnoreSmartbombDamage to the log monitor on Applied.
             Toggle("alerts.events.pve", s => s.PveMode, "ChkPveMode"),
+            new SettingItem(Setting.Toggle("alerts.events.ignoreSmartbomb", s => s.IgnoreSmartbombDamage)),
             // ThumbnailManager.SignalUnderFire reads both at every hit.
             Toggle("alerts.events.underFire", s => s.EnableUnderFireIndicator, "ChkUnderFire"),
             new SettingItem(Setting.Number("alerts.events.underFireTime", s => s.UnderFireTimeoutSeconds, 1, 600, "L.S.Unit.Sec") with

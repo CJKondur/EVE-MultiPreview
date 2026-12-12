@@ -230,7 +230,7 @@ public sealed class Alerts : IDisposable
             Stats.RecordDamage(d.CharacterName, d.Amount, true, d.IsNpc, damageType: d.Type);
             _idleWatch.Active(d.CharacterName, DateTime.UtcNow);
             // App's SignalUnderFire (S6): the under-fire border, on the UI thread.
-            if (UnderFire is { } fire && !string.IsNullOrEmpty(d.CharacterName)) Dispatcher.UIThread.Post(() => fire(d.CharacterName));
+            if (!d.SuppressUnderFire && UnderFire is { } fire && !string.IsNullOrEmpty(d.CharacterName)) Dispatcher.UIThread.Post(() => fire(d.CharacterName));
         };
         _monitor.DamageDealt += d => { Stats.RecordDamage(d.CharacterName, d.Amount, false, d.IsNpc); _idleWatch.Active(d.CharacterName, DateTime.UtcNow); };
         _monitor.MiningYield += m => { Stats.RecordMining(m.CharacterName, m.Amount, m.MineType); _idleWatch.Active(m.CharacterName, DateTime.UtcNow); };
@@ -252,6 +252,7 @@ public sealed class Alerts : IDisposable
     private void ApplyMonitorOptions()
     {
         _monitor.PveMode = S.PveMode;
+        _monitor.IgnoreSmartbombDamage = S.IgnoreSmartbombDamage;
         _monitor.SetCooldown(S.AlertCooldown);
         if (S.SeverityCooldowns != null) _monitor.SetEventCooldowns(S.SeverityCooldowns);
         _monitor.SetSeverityCooldowns(LogMonitorService.SeverityWaits(S));

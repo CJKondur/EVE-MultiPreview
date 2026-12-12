@@ -185,6 +185,9 @@ public sealed class LogMonitorService : IDisposable
 
     // PvE NPC filtering (matches AHK LogMonitor.ahk complete NPC lists)
     public bool PveMode { get; set; }
+    // Ignore incoming smartbomb damage for attack alerts and under-fire flashes (written on UI thread, read on reader thread)
+    private volatile bool _ignoreSmartbombDamage;
+    public bool IgnoreSmartbombDamage { get => _ignoreSmartbombDamage; set => _ignoreSmartbombDamage = value; }
 
     // ── NPC Faction Prefixes ──────────────────────────────────────────
     // Comprehensive list of all EVE Online NPC naming prefixes.
@@ -2622,30 +2625,11 @@ public sealed class LogMonitorService : IDisposable
             // player's, so PvE mode never drops a player's hit; it alerts as it does with PvE mode off.
             bool isNpc = nameMatch.Success && IsNpc(entityName);
 
-            // Extract weapon/ammo string for damage-type classification (issue #11).
-            // EVE line usually has a trailing " - Weapon Name - Quality" bold block.
-            string weaponText = "";
-            var weaponMatch = Regex.Match(line, @"<b>\s*-\s*(.*?)\s*-\s*[^<]*</b>");
-            if (weaponMatch.Success)
-                weaponText = Regex.Replace(weaponMatch.Groups[1].Value, @"<[^>]+>", "").Trim();
+            // Extract weapon/ammo string for damage-type classification (issue #11) and smartbomb filtering.
+            string weaponText = ExtractWeaponText(line, damageMatch.Index + damageMatch.Length);
             var damageType = DamageTypeClassifier.Classify(weaponText);
+            bool suppressSmartbomb = _ignoreSmartbombDamage && IsSmartbombWeapon(weaponText);
 
-            // PvE mode: still record damage for stats, just don't trigger alert
-            if (PveMode && isNpc)
-            {
-                DamageReceived?.Invoke(new DamageEvent
-                {
-                    Timestamp = DateTime.UtcNow,
-                    Amount = amount,
-                    SourceName = entityName,
-                    CharacterName = character,
-                    IsNpc = true,
-                    Type = damageType,
-                });
-                return;
-            }
-
-            _lastEventTime = Environment.TickCount64;
             DamageReceived?.Invoke(new DamageEvent
             {
                 Timestamp = DateTime.UtcNow,
@@ -2653,8 +2637,15 @@ public sealed class LogMonitorService : IDisposable
                 SourceName = entityName,
                 CharacterName = character,
                 IsNpc = isNpc,
+                SuppressUnderFire = suppressSmartbomb,
                 Type = damageType,
             });
+
+            // PvE mode / ignore smartbomb damage: damage is recorded above, just don't trigger alert
+            if (PveMode && isNpc) return;
+            if (suppressSmartbomb) return;
+
+            _lastEventTime = Environment.TickCount64;
             TriggerAlert(character, "attack", "critical");
             return;
         }
@@ -3068,6 +3059,71 @@ public sealed class LogMonitorService : IDisposable
     private static bool IsPlayerOrDroneMiss(string line) =>
         line.Contains(" belonging to ", StringComparison.Ordinal) || MissWithWeapon.IsMatch(line);
 
+    private static readonly Regex HtmlTags = new(@"<[^>]*>", RegexOptions.Compiled);
+    private static readonly Regex LegacyWeaponBlock = new(@"<b>\s*-\s*((?:(?!</b>).)*?)\s*-\s*[^<]*</b>",
+        RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+    private static string StripHtmlTags(string text) =>
+        text.IndexOf('<') < 0 ? text : HtmlTags.Replace(text, "");
+
+    private static readonly string[] SmartbombWeaponKeywords =
+    {
+        "smartbomb",
+        "shockwave charge",            // Meta EM smartbombs (e.g. Large 'Vehemence' Shockwave Charge)
+        "explosive charge",            // Meta Explosive smartbombs (e.g. Large 'Notos' Explosive Charge)
+        "rudimentary concussion bomb", // Meta Kinetic smartbombs (excludes Stealth Bomber "Concussion Bomb")
+        "degenerative concussion bomb",// Storyline Kinetic smartbombs
+        "bombe intelligente",          // French client fallback when <localized> has two Latin strings
+        "bomba inteligente",           // Spanish client fallback when <localized> has two Latin strings
+    };
+
+    /// <summary>Extracts the weapon/module text from an incoming combat damage line, looking only behind the
+    /// attacker block so a pilot or ship name can never spoof a weapon. On a weaponless single-dash NPC line
+    /// (e.g. <c>... - Hits</c>), the single trailing segment is returned because it has the same shape as a
+    /// quality-less weapon line.</summary>
+    public static string ExtractWeaponText(string line, int afterDamageEnd)
+    {
+        if (string.IsNullOrEmpty(line) || (uint)afterDamageEnd >= (uint)line.Length) return "";
+
+        int lastClose = line.LastIndexOf("</b>", StringComparison.OrdinalIgnoreCase);
+        if (lastClose < afterDamageEnd) return "";
+
+        // Modern EVE logs write " - Weapon - Quality" (or " - Weapon") after the attacker's closing </b>.
+        string tail = StripHtmlTags(line[(lastClose + 4)..]).Trim();
+        if (tail.StartsWith('-'))
+        {
+            tail = tail[1..].Trim();
+            int qualitySep = tail.LastIndexOf(" - ", StringComparison.Ordinal);
+            if (qualitySep >= 0)
+                tail = tail[..qualitySep].Trim();
+            return tail;
+        }
+
+        // Legacy fallback: "<b> - Weapon - Quality</b>" as a second bold block strictly after the attacker's </b>.
+        int firstClose = line.IndexOf("</b>", afterDamageEnd, StringComparison.OrdinalIgnoreCase);
+        if (firstClose >= 0 && firstClose < lastClose)
+        {
+            var legacy = LegacyWeaponBlock.Match(line, firstClose + 4);
+            if (legacy.Success)
+                return StripHtmlTags(legacy.Groups[1].Value).Trim();
+        }
+
+        return "";
+    }
+
+    /// <summary>True when <paramref name="weaponText"/> names an EVE smartbomb module (T1/T2/Faction/Deadspace/Officer
+    /// or Meta/Storyline variant), never matching Stealth Bomber bombs.</summary>
+    public static bool IsSmartbombWeapon(string weaponText)
+    {
+        if (string.IsNullOrEmpty(weaponText)) return false;
+        foreach (var keyword in SmartbombWeaponKeywords)
+        {
+            if (weaponText.Contains(keyword, StringComparison.OrdinalIgnoreCase))
+                return true;
+        }
+        return false;
+    }
+
     private static bool IsNpc(string name)
     {
         if (string.IsNullOrEmpty(name)) return false;
@@ -3220,6 +3276,9 @@ public record DamageEvent
     public string CharacterName { get; init; } = "";
     public bool IsMining { get; init; }
     public bool IsNpc { get; init; }
+    /// <summary>True when this hit's attack alert and under-fire border were suppressed (e.g. smartbomb while
+    /// <see cref="LogMonitorService.IgnoreSmartbombDamage"/> is on). Decided once per hit on the reader thread.</summary>
+    public bool SuppressUnderFire { get; init; }
 
     /// <summary>Best-effort damage-type classification from the weapon/ammo string
     /// in the EVE combat log (issue #11). Unknown for outgoing damage and for any

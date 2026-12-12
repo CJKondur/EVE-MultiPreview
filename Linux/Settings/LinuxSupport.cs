@@ -132,6 +132,7 @@ internal static class LinuxSupport
         // ── Alerts › Events ──
         ["alerts.events.chatLog"] = S, ["alerts.events.chatFolder"] = S, ["alerts.events.gameLog"] = S, ["alerts.events.gameFolder"] = S,
         ["alerts.events.pve"] = S,            // Linux/Alerts.cs ApplyMonitorOptions (S3)
+        ["alerts.events.ignoreSmartbomb"] = S, // Linux/Alerts.cs ApplyMonitorOptions + DamageReceived
         ["alerts.events.underFire"] = S, ["alerts.events.underFireTime"] = S,   // S6: Alerts.UnderFire, Previews.UnderFireLook
         ["alerts.events.repeatWait"] = S, ["alerts.events.repeatBySeverity"] = S,
         ["alerts.events.table"] = S, ["alerts.events.ewarNote"] = S, ["alerts.events.stragglerWait"] = S,
