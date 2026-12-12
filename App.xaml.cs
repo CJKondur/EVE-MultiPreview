@@ -403,8 +403,12 @@ public partial class App : Application
                 _thumbnailManager?.ApplyAllClientSlots();
             else if (_settings.Settings.TrackClientPositions)
                 _thumbnailManager?.RestoreAllClientPositions();
-            // #124: PvE Mode is per-profile — push it to the log monitor on every switch.
-            if (_logMonitor != null) _logMonitor.PveMode = _settings.Settings.PveMode;
+            // #124: PvE Mode and Ignore smartbomb damage are per-profile — push them to the log monitor on every switch.
+            if (_logMonitor != null)
+            {
+                _logMonitor.PveMode = _settings.Settings.PveMode;
+                _logMonitor.IgnoreSmartbombDamage = _settings.Settings.IgnoreSmartbombDamage;
+            }
             // IDEAS #31: a group's members can differ per profile, so for whom an event is on is worked out again.
             ApplyAlertSwitches();
             // And so is whether anything has to look once a second: "Left behind" may be on only for a group that
@@ -509,6 +513,7 @@ public partial class App : Application
             _logMonitor.IsOnFor = _alertProfiles.IsOn;   // IDEAS P88: an event off for the character's group uses up none of the quiet time
             _logMonitor.CanReach = (who, type) => alertTargets == null || AlertDispatcher.CanReach(alertTargets, who, type);   // P67: a muted, snoozed or window-less listener does not claim a line
             _logMonitor.PveMode = _settings.Settings.PveMode;
+            _logMonitor.IgnoreSmartbombDamage = _settings.Settings.IgnoreSmartbombDamage;
             _logMonitor.SetCooldown(_settings.Settings.AlertCooldown);
             _logMonitor.SetSettings(_settings.Settings);
 
@@ -521,7 +526,8 @@ public partial class App : Application
             _logMonitor.DamageReceived += (dmg) =>
             {
                 _statTracker.RecordDamage(dmg.CharacterName, dmg.Amount, true, dmg.IsNpc, damageType: dmg.Type);
-                _thumbnailManager?.SignalUnderFire(dmg.CharacterName);
+                if (!dmg.SuppressUnderFire)
+                    _thumbnailManager?.SignalUnderFire(dmg.CharacterName);
                 Debug.WriteLine($"[App:Alert] 🔴 Damage received: {dmg.Amount} from '{dmg.SourceName}' to '{dmg.CharacterName}' (NPC={dmg.IsNpc})");
                 _idleWatch.Active(dmg.CharacterName, DateTime.UtcNow);   // IDEAS #7
             };
@@ -2528,6 +2534,7 @@ public partial class App : Application
             if (_logMonitor != null && _settings != null)
             {
                 _logMonitor.PveMode = _settings.Settings.PveMode;
+                _logMonitor.IgnoreSmartbombDamage = _settings.Settings.IgnoreSmartbombDamage;
                 _logMonitor.SetCooldown(_settings.Settings.AlertCooldown);
                 ApplyAlertSwitches();   // IDEAS #31: which events are on, for the log monitor and for the gate
                 if (_settings.Settings.SeverityCooldowns != null)
