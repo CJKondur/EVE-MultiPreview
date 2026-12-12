@@ -532,7 +532,7 @@ public partial class App : Application
                 _shootingWatch.Shot(dmg.CharacterName, DateTime.UtcNow);
             };
             _logMonitor.OutgoingMiss += (charName) => _shootingWatch.Shot(charName, DateTime.UtcNow);
-            _logMonitor.FleetMoved += (charName) => _shootingWatch.Disarm(charName);
+            _logMonitor.TravelStarted += (charName) => _shootingWatch.Disarm(charName);
             _logMonitor.MiningYield += (mining) =>
             {
                 _statTracker.RecordMining(mining.CharacterName, mining.Amount, mining.MineType);
@@ -1559,7 +1559,7 @@ public partial class App : Application
             var s = _settings.Settings;
             if (!ShootingOn(s))
             {
-                if (_shootingWatch.Enabled) { _shootingWatch.Enabled = false; _shootingWatch.Forget(); }
+                _shootingWatch.Enabled = false;
                 return;
             }
             _shootingWatch.Enabled = true;

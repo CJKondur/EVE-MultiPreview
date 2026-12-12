@@ -3014,5 +3014,5 @@
     <sys:String x:Key="L.S.alerts.events.stoppedShootingSeconds">停止开火：宽限时间</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.stoppedShootingSeconds.Desc">最后一次开火后经过多久未再开火时触发警报。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.events.stoppedShooting.Title">停止开火</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.alerts.events.stoppedShooting.Body">**停止开火**会在原本正在攻击的角色停止射击时提醒你。请在事件表（战斗）或**按分组设置警报**中启用；默认关闭。&#x0A;&#x0A;- 角色造成伤害或发生未命中射击（英文客户端）后即开始监控。&#x0A;- **宽限时间**（3 至 300 秒，默认 15 秒）可避免因长循环武器、导弹飞行或切换目标而误报。&#x0A;- 每次停火只触发一次警报，下次开火后重新武装。&#x0A;- 跳跃至其他星系、舰队跃迁、集结或退出登录会解除监控。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.events.stoppedShooting.Body">**停止开火**会在原本正在攻击的角色停止射击时提醒你（例如目标被击毁、武器关闭或弹药耗尽）。请在事件表（战斗）或**按分组设置警报**（例如你的 DPS 分组）中启用；默认关闭。&#x0A;&#x0A;- 角色造成伤害（PvP 或 PvE，任意 EVE 语言）或发生未命中射击（英文客户端）后即开始监控。自登录后从未开火的角色永远不会触发警报。&#x0A;- **宽限时间**（3 至 300 秒，默认 15 秒）可避免因长循环武器、导弹飞行或切换目标而误报。&#x0A;- 每次停火只触发一次警报，下次开火后重新武装。&#x0A;- 跳跃至其他星系、出站、舰队跃迁、集结或退出登录会解除监控，避免赶路时误报。EVE 不会记录单人跃迁或进站，因此在没有跳跃或舰队跃迁的情况下结束战斗，在下次开火前最多只会触发一次警报。</sys:String> <!-- draft -->
 </ResourceDictionary>

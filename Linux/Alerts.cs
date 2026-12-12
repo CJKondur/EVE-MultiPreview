@@ -237,7 +237,7 @@ public sealed class Alerts : IDisposable
         };
         _monitor.DamageDealt += d => { Stats.RecordDamage(d.CharacterName, d.Amount, false, d.IsNpc); _idleWatch.Active(d.CharacterName, DateTime.UtcNow); _shootingWatch.Shot(d.CharacterName, DateTime.UtcNow); };
         _monitor.OutgoingMiss += character => _shootingWatch.Shot(character, DateTime.UtcNow);
-        _monitor.FleetMoved += character => _shootingWatch.Disarm(character);
+        _monitor.TravelStarted += character => _shootingWatch.Disarm(character);
         _monitor.MiningYield += m => { Stats.RecordMining(m.CharacterName, m.Amount, m.MineType); _idleWatch.Active(m.CharacterName, DateTime.UtcNow); };
         _monitor.RepairReceived += r => { Stats.RecordRepair(r.CharacterName, r.Amount, r.IsIncoming, r.RepairType); _idleWatch.Active(r.CharacterName, DateTime.UtcNow); };
         _monitor.BountyReceived += b => { Stats.RecordBounty(b.CharacterName, b.Amount); _idleWatch.Active(b.CharacterName, DateTime.UtcNow); };
@@ -263,7 +263,7 @@ public sealed class Alerts : IDisposable
     }
 
     /// <summary>Whether an event is on for everyone or (IDEAS #31) for some group: App's ClientEventOn / MemoryOn / IdleOn / ShootingOn.</summary>
-    public bool EventOn(string key) => ClientWatch.IsOn(S, key) || _profiles.OnForSomeone(key);
+    public bool EventOn(string key) => SettingsUi.AlertFields.IsOn(S, key) || _profiles.OnForSomeone(key);
 
     /// <summary>App's LookForStragglers, FollowIdle and FollowShooting, twice a second on the UI thread: a member a jump
     /// wave left behind, a character that was working and stopped, or one that stopped shooting. A failure costs that
@@ -290,7 +290,7 @@ public sealed class Alerts : IDisposable
         {
             if (!EventOn(ShootingWatch.EventKey))
             {
-                if (_shootingWatch.Enabled) { _shootingWatch.Enabled = false; _shootingWatch.Forget(); }
+                _shootingWatch.Enabled = false;
             }
             else
             {

@@ -40,7 +40,7 @@ public class ShootingEventTests
         var app = SourceText.Code("App.xaml.cs");
         Assert.Contains("_shootingWatch.Shot(dmg.CharacterName, DateTime.UtcNow);", app);
         Assert.Contains("_logMonitor.OutgoingMiss += (charName) => _shootingWatch.Shot(charName, DateTime.UtcNow);", app);
-        Assert.Contains("_logMonitor.FleetMoved += (charName) => _shootingWatch.Disarm(charName);", app);
+        Assert.Contains("_logMonitor.TravelStarted += (charName) => _shootingWatch.Disarm(charName);", app);
         Assert.Contains("_shootingWatch.Disarm(charName);", app);
 
         int timer = app.IndexOf("hotkeyToggleTimer.Tick += (_, _) =>", StringComparison.Ordinal);
@@ -52,6 +52,26 @@ public class ShootingEventTests
         int check = body.IndexOf("_shootingWatch.Check(", StringComparison.Ordinal);
         Assert.True(on > 0 && check > on, "the switch is asked before anything is read");
         Assert.Contains("_stragglerAlerts.Raise(now, alert.Character, ShootingWatch.EventKey, ShootingWatch.Severity, alert.Text)", body);
+    }
+
+    [Fact]
+    public void Linux_WiresShootingWatch_AndIncludesItsSource()
+    {
+        Assert.Contains(@"Include=""..\Services\ShootingWatch.cs""", SourceText.Code("Linux", "SharedSources.props"));
+
+        var alerts = SourceText.Code("Linux", "Alerts.cs");
+        Assert.Contains("_shootingWatch.Shot(d.CharacterName, DateTime.UtcNow);", alerts);
+        Assert.Contains("_monitor.OutgoingMiss += character => _shootingWatch.Shot(character, DateTime.UtcNow);", alerts);
+        Assert.Contains("_monitor.TravelStarted += character => _shootingWatch.Disarm(character);", alerts);
+        Assert.Contains("_shootingWatch.Disarm(character);", alerts);
+
+        int look = alerts.IndexOf("public void LookDerived(", StringComparison.Ordinal);
+        var body = alerts[look..alerts.IndexOf("\n    }", look, StringComparison.Ordinal)];
+        int idle = body.IndexOf("EventOn(IdleWatch.EventKey)", StringComparison.Ordinal);
+        int shooting = body.IndexOf("EventOn(ShootingWatch.EventKey)", StringComparison.Ordinal);
+        Assert.True(idle > 0 && shooting > idle);
+        Assert.DoesNotContain("return;", body[idle..shooting]);
+        Assert.Contains("_shootingWatch.Check(utcNow, loggedIn, ShootingWatch.Seconds(S))", body[shooting..]);
     }
 
     [Fact]

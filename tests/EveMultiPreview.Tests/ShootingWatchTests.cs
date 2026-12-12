@@ -117,14 +117,17 @@ public class ShootingWatchTests
     }
 
     [Fact]
-    public void WhileOff_NothingIsNoted_AndForgetClearsState()
+    public void WhileOff_NothingIsNoted_AndDisablingClearsState()
     {
         var w = new ShootingWatch();
         w.Shot(A, S(0));
         w.Enabled = true;
         Assert.Empty(Told(w, 60));
+
+        // Disabling clears armed characters atomically
         w.Shot(A, S(61));
-        w.Forget();
+        w.Enabled = false;
+        w.Enabled = true;
         Assert.Empty(Told(w, 120));
     }
 
@@ -135,20 +138,21 @@ public class ShootingWatchTests
         var missed = new List<string>();
         golden.Monitor.OutgoingMiss += c => missed.Add(c);
 
-        // Outgoing drone miss, turret group miss, and a target starting with "your"
-        golden.Game("[ 2026.01.01 00:00:00 ] (combat) Your Hammerhead II misses Dire Pithum Mortifier completely - Hammerhead II");
-        golden.Game("[ 2026.01.01 00:00:00 ] (combat) Your group of 425mm AutoCannon II misses Guristas Despoiler completely - 425mm AutoCannon II");
-        golden.Game("[ 2026.01.01 00:00:00 ] (combat) Your Heavy Pulse Laser II misses your target completely - Heavy Pulse Laser II");
+        // Outgoing drone miss, turret group miss, and a target starting with "your" must fire OutgoingMiss
+        // without triggering a false incoming "attack" alert
+        Assert.Empty(golden.Game("[ 2026.01.01 00:00:00 ] (combat) Your Hammerhead II misses Dire Pithum Mortifier completely - Hammerhead II"));
+        Assert.Empty(golden.Game("[ 2026.01.01 00:00:00 ] (combat) Your group of 425mm AutoCannon II misses Guristas Despoiler completely - 425mm AutoCannon II"));
+        Assert.Empty(golden.Game("[ 2026.01.01 00:00:00 ] (combat) Your Heavy Pulse Laser II misses your target completely - Heavy Pulse Laser II"));
         Assert.Equal(new[] { GoldenLog.Listener, GoldenLog.Listener, GoldenLog.Listener }, missed);
 
         missed.Clear();
-        // Incoming misses (including an attacker whose name starts with "Your ") must not fire OutgoingMiss
-        golden.Game("[ 2026.01.01 00:00:00 ] (combat) Guristas Despoiler misses you completely");
-        golden.Game("[ 2026.01.01 00:00:00 ] (combat) Your Drone misses you completely - Heavy Pulse Laser II");
+        // Incoming misses (including an attacker whose name starts with "Your ") must fire attack, not OutgoingMiss
+        Assert.Equal(new[] { "alert:attack:critical" }, golden.Game("[ 2026.01.01 00:00:00 ] (combat) Guristas Despoiler misses you completely"));
+        Assert.Equal(new[] { "alert:attack:critical" }, golden.Game("[ 2026.01.01 00:00:00 ] (combat) Your Drone misses you completely - Heavy Pulse Laser II"));
         // Outgoing damage hit goes through DamageDealt, not OutgoingMiss
-        golden.Game("[ 2026.01.01 00:00:00 ] (combat) <color=0xff00ffff><b>123</b> <color=0x77ffffff><font size=10>to</font> <b><color=0xffffffff>Guristas Despoiler</b><font size=10><color=0x77ffffff> - 125mm Gatling AutoCannon II - Hits");
+        Assert.Equal(new[] { "damage_out" }, golden.Game("[ 2026.01.01 00:00:00 ] (combat) <color=0xff00ffff><b>123</b> <color=0x77ffffff><font size=10>to</font> <b><color=0xffffffff>Guristas Despoiler</b><font size=10><color=0x77ffffff> - 125mm Gatling AutoCannon II - Hits"));
         // Spoofed markup line carrying "Your ... misses ... completely" must be rejected
-        golden.Game("[ 2026.01.01 00:00:00 ] (combat) <color=0xffffffff>Your Gun misses Target completely");
+        Assert.Empty(golden.Game("[ 2026.01.01 00:00:00 ] (combat) <color=0xffffffff>Your Gun misses Target completely"));
         Assert.Empty(missed);
     }
 
@@ -168,21 +172,56 @@ public class ShootingWatchTests
     }
 
     [Fact]
-    public void FleetMoved_FiresOnFollowWarpAndRegroup_EvenWhenThoseAlertsAreDisabled()
+    public void TravelStarted_FiresOnFollowWarpAndRegroup_EvenWhenThoseAlertsAreDisabled()
     {
         using var golden = new GoldenLog();
         golden.Monitor.SetEnabledAlertTypes(new Dictionary<string, bool> { ["follow_warp"] = false, ["regroup"] = false });
         var moved = new List<string>();
-        golden.Monitor.FleetMoved += c => moved.Add(c);
+        golden.Monitor.TravelStarted += c => moved.Add(c);
 
         Assert.Empty(golden.Game("[ 2026.01.01 00:00:00 ] (notify) Following Fixture Alpha in warp"));
         Assert.Empty(golden.Game("[ 2026.01.01 00:00:00 ] (notify) Regrouping to Fixture Alpha"));
         Assert.Equal(new[] { GoldenLog.Listener, GoldenLog.Listener }, moved);
 
         moved.Clear();
-        // Bare "Regrouping" and unrelated notify lines do not fire FleetMoved
+        // Bare "Regrouping" and unrelated notify lines do not fire TravelStarted
         golden.Game("[ 2026.01.01 00:00:00 ] (notify) Regrouping");
         golden.Game("[ 2026.01.01 00:00:00 ] (notify) All drones returning to drone bay");
         Assert.Empty(moved);
+    }
+
+    [Fact]
+    public void TravelStarted_FiresImmediatelyOnJumpAndUndock_EvenWhenSystemChangedIsDeferredOrDeduplicated()
+    {
+        using var golden = new GoldenLog();
+        var moved = new List<string>();
+        golden.Monitor.TravelStarted += c => moved.Add(c);
+
+        // Establish chat-capable system tracking so game-log jumps defer SystemChanged until Local arrives
+        Assert.Contains("system:Jita", golden.Chat("[ 2026.01.01 00:00:00 ] EVE System > Channel changed to Local : Jita"));
+        Assert.Empty(moved);
+
+        // Jump initiation: SystemChanged is deferred, but TravelStarted fires immediately so ShootingWatch disarms mid-jump
+        Assert.Empty(golden.Game("[ 2026.01.01 00:00:05 ] (None) Jumping from Jita to Perimeter"));
+        Assert.Equal(new[] { GoldenLog.Listener }, moved);
+
+        moved.Clear();
+        // Same-system undock: SystemChanged is deduplicated, but TravelStarted still fires
+        Assert.Empty(golden.Game("[ 2026.01.01 00:00:10 ] (None) Undocking from Jita IV - Moon 4 to Jita solar system."));
+        Assert.Equal(new[] { GoldenLog.Listener }, moved);
+    }
+
+    [Fact]
+    public void AThrowingTravelStartedListener_NeverSuppressesFleetOrSystemAlerts()
+    {
+        using var golden = new GoldenLog();
+        golden.Monitor.TravelStarted += _ => throw new InvalidOperationException("listener boom");
+
+        Assert.Equal(new[] { "alert:follow_warp:warning" },
+            golden.Game("[ 2026.01.01 00:00:00 ] (notify) Following Fixture Alpha in warp"));
+        Assert.Equal(new[] { "alert:regroup:warning" },
+            golden.Game("[ 2026.01.01 00:00:01 ] (notify) Regrouping to Fixture Alpha"));
+        Assert.Equal(new[] { "system:Perimeter", "alert:system_change:info" },
+            golden.Game("[ 2026.01.01 00:00:02 ] (None) Jumping from Jita to Perimeter"));
     }
 }
