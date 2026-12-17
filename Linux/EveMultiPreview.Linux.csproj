@@ -14,6 +14,13 @@
     <SelfContained>true</SelfContained>
   </PropertyGroup>
 
+  <!-- As on Windows, keep the build user's home directory out of the bundled assembly's PDB reference.
+       Shared sources live one directory above this project. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/..'))=/_</PathMap>
+    <DeterministicSourcePaths>true</DeterministicSourcePaths>
+  </PropertyGroup>
+
   <!-- A Linux-only app: tells the platform analyzer (CA1416) so the Unix-only calls (UnixFileMode) are not reported as
        "unsupported on windows", which the release build's -warnaserror turns into errors. -->
   <ItemGroup>
