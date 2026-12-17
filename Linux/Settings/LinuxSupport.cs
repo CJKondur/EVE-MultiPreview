@@ -135,6 +135,7 @@ internal static class LinuxSupport
         ["alerts.events.ignoreSmartbomb"] = S, // Linux/Alerts.cs ApplyMonitorOptions + DamageReceived
         ["alerts.events.underFire"] = S, ["alerts.events.underFireTime"] = S,   // S6: Alerts.UnderFire, Previews.UnderFireLook
         ["alerts.events.repeatWait"] = S, ["alerts.events.repeatBySeverity"] = S,
+        ["alerts.events.muteActive"] = S,
         ["alerts.events.table"] = S, ["alerts.events.ewarNote"] = S, ["alerts.events.stragglerWait"] = S,
         ["alerts.events.dpsThreshold"] = S, ["alerts.events.dpsSeconds"] = S, ["alerts.events.repsSeconds"] = S, ["alerts.events.combatNote"] = S,
         ["alerts.events.stoppedShootingSeconds"] = S,

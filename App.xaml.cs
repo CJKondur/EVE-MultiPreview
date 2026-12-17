@@ -511,7 +511,7 @@ public partial class App : Application
             // 7. Start log monitor and wire events
             _logMonitor = new LogMonitorService();
             _logMonitor.IsOnFor = _alertProfiles.IsOn;   // IDEAS P88: an event off for the character's group uses up none of the quiet time
-            _logMonitor.CanReach = (who, type) => alertTargets == null || AlertDispatcher.CanReach(alertTargets, who, type);   // P67: a muted, snoozed or window-less listener does not claim a line
+            _logMonitor.CanReach = (who, type) => alertTargets == null || AlertDispatcher.CanReach(_settings.Settings, alertTargets, who, type);
             _logMonitor.PveMode = _settings.Settings.PveMode;
             _logMonitor.IgnoreSmartbombDamage = _settings.Settings.IgnoreSmartbombDamage;
             _logMonitor.SetCooldown(_settings.Settings.AlertCooldown);

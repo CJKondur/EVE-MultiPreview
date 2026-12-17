@@ -85,9 +85,16 @@ public static class AlertDispatcher
     /// chat line. The same three targets Dispatch asks, so what Dispatch would turn away with NoWindow, Muted or Snoozed is
     /// what this says no to (a test holds the two together). The group's choice (<see cref="AlertTargets.IsOn"/>) is the
     /// reader's own gate and is not asked here. Writes nothing to the diagnostics log.</summary>
-    public static bool CanReach(AlertTargets to, string charName, string alertType) =>
+    public static bool CanReach(AppSettings settings, AlertTargets to, string charName, string alertType) =>
         to.ActiveCharacters().Any(n => string.Equals(n, charName, StringComparison.OrdinalIgnoreCase))
-        && !to.IsMuted(charName) && !to.IsSnoozed(charName, alertType);
+        && !to.IsMuted(charName) && !to.IsSnoozed(charName, alertType)
+        && !(settings.MuteActiveClientAlerts && IsInFront(to, charName));
+
+    private static bool IsInFront(AlertTargets to, string character)
+    {
+        var window = to.WindowOf(character);
+        return window != IntPtr.Zero && window == to.ForegroundWindow();
+    }
 
     /// <param name="raisedUtc">When the alert was raised, where the caller knows it (the time the history entry
     /// keeps). It is handed on to the further ways and used for nothing else.</param>
@@ -120,7 +127,11 @@ public static class AlertDispatcher
                 $"[App] DROPPED — '{charName}' not in active-windows list. Alert will not flash/badge/toast.");
             return AlertOutcome.NoWindow;
         }
-        if (to.IsMuted(charName))
+        // One focus decision per alert. Never treat an unknown/closed client as being in front.
+        bool untilFocused = settings.AlertDurations.TryGetValue(alertType, out var seconds) && seconds == 0;
+        bool inFront = (settings.MuteActiveClientAlerts || settings.SuppressAlertHubToastForActiveClient || untilFocused)
+            && IsInFront(to, charName);
+        if (to.IsMuted(charName) || (settings.MuteActiveClientAlerts && inFront))
         {
             Debug.WriteLine($"[App:Alert] 🔇 Skipped — alerts muted/snoozed for '{charName}'");
             DiagnosticsService.LogAlerts(
@@ -136,7 +147,8 @@ public static class AlertDispatcher
         }
         DiagnosticsService.LogAlerts(
             $"[App] '{charName}' found in active windows, dispatching to flash/badge/toast/sound");
-        to.Flash(charName, severity, alertType);
+        // A zero-duration border waits for focus. If already focused, there may never be a switch (#131).
+        if (!(untilFocused && inFront)) to.Flash(charName, severity, alertType);
         // Unseen before Badge (IDEAS P75): the badge asks the unseen list whether the player has looked at this client,
         // so the list has to have taken the alert first.
         to.Unseen(charName, alertType, severity);
@@ -150,13 +162,7 @@ public static class AlertDispatcher
         // The suppression is per-character: only the alerting char's
         // own toast is dropped, never a background client's, so the
         // old simultaneous-alert bug can't recur.
-        bool suppressForActive = false;
-        if (settings.SuppressAlertHubToastForActiveClient)
-        {
-            var alertHwnd = to.WindowOf(charName);
-            suppressForActive = alertHwnd != IntPtr.Zero
-                && alertHwnd == to.ForegroundWindow();
-        }
+        bool suppressForActive = settings.SuppressAlertHubToastForActiveClient && inFront;
         DiagnosticsService.LogAlerts(
             $"[App] toast decision for '{charName}': hubEnabled={settings.AlertHubEnabled} trayNotify[{severity}]={trayEnabled} suppressForActive={suppressForActive}");
         bool toast = settings.AlertHubEnabled && trayEnabled && !suppressForActive;

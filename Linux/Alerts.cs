@@ -103,6 +103,9 @@ public sealed class Alerts : IDisposable
             Failed = (way, ex) => ErrorLog.Shared.Record(new InvalidOperationException($"An alert's {way} failed: " + ex.GetType().Name), "AlertDispatcher", DateTime.Now),
         };
 
+        // A focused listener must not claim a shared chat alert. Avoid a UI round trip on every
+        // incoming hit (idle-logi checks) when the option is off.
+        _monitor.CanReach = (who, _) => !S.MuteActiveClientAlerts || !ClientInFront(who, windowOf, inFront);
         _ways.Add(Enlarge);
         _derived = new StragglerAlerts(_stragglers, () => S, () => Ui(running), _monitor.GetCharacterSystem, _targets, _history,
             ex => ErrorLog.Shared.Record(ex, "App", DateTime.Now), s => StragglerWatch.IsOn(s) || _profiles.OnForSomeone(StragglerWatch.EventKey));

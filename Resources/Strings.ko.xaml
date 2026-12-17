@@ -1572,6 +1572,8 @@
     <sys:String x:Key="L.S.alerts.events.repeatWait">알림이 다시 울리기 전 대기 시간</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.repeatWait.Desc">캐릭터에게 알림이 울린 뒤, 같은 알림은 이 초 동안 조용해져요. 0 = 대기 없음. ‘캐패시터 중화’와 ‘재밍’은 여기 값과 상관없이 적어도 30초 동안 조용해요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.alerts.events.list">이벤트</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.muteActive">활성 클라이언트 알림 끄기</sys:String>
+    <sys:String x:Key="L.S.alerts.events.muteActive.Desc">활성 클라이언트의 새 알림은 기록 기능이 켜져 있을 때 알림 기록에만 표시됩니다. 다른 클라이언트의 알림은 계속 받습니다.</sys:String>
     <sys:String x:Key="L.S.alerts.events.table">알림 이벤트</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.table.Desc">각 이벤트를 켜거나 끄고, 썸네일에서 알림이 어떻게 보일지 선택해요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Events.ColEvent">이벤트</sys:String> <!-- draft -->

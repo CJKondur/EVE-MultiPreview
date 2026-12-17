@@ -18,6 +18,42 @@ public class CycleFilterTests
 
     private static readonly CycleFilterOptions None = default;
 
+    [Fact]
+    public void SharedCharacterKey_CanReachExcludedAlts_WithoutChangingGroupCycling()
+    {
+        var members = new[] { "Main", "Alt" };
+        var online = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "main" };
+        var excluded = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "MAIN", "alt" };
+        IEnumerable<string> Targets(bool shared) =>
+            CycleFilter.ForKey(members.Where(online.Contains), excluded.Contains, shared);
+
+        Assert.Equal(new[] { "Main" }, Targets(true));  // #131: one account, only one of its alts running
+        Assert.Empty(Targets(false));
+        online.Add("Alt");
+        Assert.Equal(members, Targets(true));
+        excluded.Remove("Alt");
+        Assert.Equal(new[] { "Alt" }, Targets(false));
+        Assert.Equal(members, Targets(true));
+        online.Clear();
+        Assert.Empty(Targets(true));
+    }
+
+    [Fact]
+    public void BothApps_OnlySharedCharacterKeysBypassCycleExclusion()
+    {
+        var hotkeys = SourceText.Code("Services", "HotkeyService.cs");
+        var manager = SourceText.Code("Services", "ThumbnailManager.cs");
+        var linux = SourceText.Code("Linux", "Program.cs");
+        Assert.Contains("capturedMembers, forward: true, sharedCharacterKey: true)", hotkeys);
+        Assert.Contains("Cycle(members, true, sharedCharacterKey: true)", linux);
+        Assert.Equal(1, hotkeys.Split("sharedCharacterKey: true").Length - 1);
+        Assert.Equal(1, linux.Split("sharedCharacterKey: true").Length - 1);
+        Assert.Contains("bool sharedCharacterKey = false", manager);
+        Assert.Contains("bool sharedCharacterKey = false", linux);
+        Assert.Contains("_excludedFromCycle.ContainsKey, sharedCharacterKey)", manager);
+        Assert.Contains("_excludedFromCycle.Contains(t.Client.Character), sharedCharacterKey)", linux);
+    }
+
     /// <summary>The filter as ThumbnailManager.FilterCycle applies it. Returns the names left and the result.</summary>
     private static (string[] Names, CycleFilter.Result Result) Run(CycleFilterOptions options, Client active, params Client[] others)
     {

@@ -172,7 +172,7 @@ public class ReaderQuietTimeTests
         var app = SourceText.Code("App.xaml.cs");
         int made = app.IndexOf("_logMonitor = new LogMonitorService();", StringComparison.Ordinal);
         Assert.True(made > 0);
-        Assert.Contains("_logMonitor.CanReach = (who, type) => alertTargets == null || AlertDispatcher.CanReach(alertTargets, who, type);", app[made..(made + 500)]);
+        Assert.Contains("_logMonitor.CanReach = (who, type) => alertTargets == null || AlertDispatcher.CanReach(_settings.Settings, alertTargets, who, type);", app[made..(made + 500)]);
     }
 
     /// <summary>The reader's own clock, when no test hands one in, is UTC (only its kind is looked at here: no test

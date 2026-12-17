@@ -1,7 +1,10 @@
 ﻿using System.Linq;
+using System.Collections.Concurrent;
+using System.Reflection;
 using EveMultiPreview.Models;
 using EveMultiPreview.Services;
 using EveMultiPreview.SettingsUi;
+using EveMultiPreview.Views;
 
 namespace EveMultiPreview.Tests;
 
@@ -11,6 +14,42 @@ public class StatPickerTests : IDisposable
     public void Dispose() => _t.Dispose();
     private AppSettings S => _t.Service.Settings;
     private Profile P => CharacterDirectory.Current(S);
+
+    [Fact]
+    public void TurningOffTheLastNumberClosesTheLiveOverlayAndRestoresItsPlaceWhenReenabled() => Sta.Run(() =>
+    {
+        const string name = "Scout";
+        S.StatOverlayEnabled = true;
+        S.GlobalStatMetrics = StatMetrics.DpsOut | StatMetrics.IncludeNpc;
+        S.StatWindowPositions[name] = new ThumbnailRect { X = -10000, Y = -10000, Width = 300, Height = 150 };
+        using var manager = new ThumbnailManager(new WindowDiscoveryService(), _t.Service);
+        manager.SetStatTracker(new StatTrackerService());
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        var windows = (ConcurrentDictionary<string, StatOverlayWindow>)typeof(ThumbnailManager)
+            .GetField("_statWindows", flags)!.GetValue(manager)!;
+        void Apply() => typeof(ThumbnailManager).GetMethod("CreateStatWindowsForCharacter", flags)!
+            .Invoke(manager, new object[] { name, IntPtr.Zero });
+
+        try
+        {
+            Apply(); // A selected number still gets a window before any log data arrives.
+            var first = windows[name];
+            first.Left = -9000;
+            StatsFields.SetOverride(S, name, StatMetrics.DpsOut, false);
+            Apply();
+            Assert.Empty(windows);
+            Assert.False(first.IsVisible);
+            Assert.Equal(-9000, S.StatWindowPositions[name].X);
+            Apply();
+            Assert.Empty(windows);
+
+            StatsFields.ClearOverrides(S, name);
+            Apply();
+            Assert.NotSame(first, windows[name]);
+            Assert.Equal(-9000, windows[name].Left);
+        }
+        finally { foreach (var window in windows.Values) window.Close(); }
+    });
 
     /// <summary>Review Focus 4.</summary>
     [Fact]

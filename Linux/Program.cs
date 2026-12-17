@@ -977,7 +977,7 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
         {
             var members = shared.Select(h => h.Key).ToList();
             if (members.Count == 1) keys.Add((shared.Key, () => SwitchTo(members[0])));
-            else Repeatable(shared.Key, () => Cycle(members, true));
+            else Repeatable(shared.Key, () => Cycle(members, true, sharedCharacterKey: true));
         }
         foreach (var group in S.HotkeyGroups.Values)
         {
@@ -1110,16 +1110,17 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
 
     /// <summary>The next or previous running client: of <paramref name="order"/> (a group's switching order) when
     /// given, else of every client in thumbnail order. Counted from the client in front (CycleStep, as on Windows).
-    /// Characters left out of cycling are skipped, the cycle filters are applied (CycleFilter.Press, as ThumbnailManager
+    /// Only shared character keys ignore cycle exclusions. The cycle filters are applied (CycleFilter.Press, as ThumbnailManager
     /// does), and a wrap from the last client to the first plays the wrap-around sound.</summary>
-    private void Cycle(IReadOnlyList<string>? order, bool forward)
+    private void Cycle(IReadOnlyList<string>? order, bool forward, bool sharedCharacterKey = false)
     {
         using var op = StallWatch.Op("cycle");
-        var windows = (order == null
+        var online = order == null
             ? _thumbs.Values.ToList()
             : order.Select(n => _thumbs.Values.FirstOrDefault(t => string.Equals(t.Client.Character, n, StringComparison.OrdinalIgnoreCase)))
-                   .OfType<ThumbnailWindow>().ToList())
-            .Where(t => !_excludedFromCycle.Contains(t.Client.Character) && (t.Client.Character.Length > 0 || S.IncludeLoginScreensInCycle))
+                   .OfType<ThumbnailWindow>().ToList();
+        var windows = CycleFilter.ForKey(online, t => _excludedFromCycle.Contains(t.Client.Character), sharedCharacterKey)
+            .Where(t => t.Client.Character.Length > 0 || S.IncludeLoginScreensInCycle)
             .Select(t => t.Client.Window).ToList();
         // S6: "Include clients at the login screen" (IncludeLoginScreensInCycle, ThumbnailManager.CycleAll): the next / previous
         // keys also go to the login-screen thumbnails, and every client is then walked in window order, as on Windows.
@@ -1342,6 +1343,10 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
     /// <summary>The character of a client window with a thumbnail; null for one at the login screen (or unknown).</summary>
     private string? CharacterOf(uint window) => _thumbs.TryGetValue(window, out var thumb) && thumb.Client.Character.Length > 0 ? thumb.Client.Character : null;
 
+    // Returning from another program may leave _lastActive unchanged. Check the actual foreground every tick.
+    internal static bool AlertEnded(DateTime? until, DateTime now, string character, string? inFront) =>
+        until.HasValue ? until.Value <= now : string.Equals(character, inFront, StringComparison.OrdinalIgnoreCase);
+
     private void Flash(string character, string severity, string alertType)
     {
         var def = SettingsUi.AlertEvents.Listed.FirstOrDefault(e => e.Key == alertType) ?? new SettingsUi.AlertEventDef(alertType, severity, "");
@@ -1418,11 +1423,10 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
             _keysInScope = inScope;
             if (!_capturing) BindHotkeys();
         }
-        // An alert ends when its time is up, or (above) when the player switches to that client. One that arrives on the
-        // client already in front shows its time out, as on Windows: being in front is not a switch.
+        // Also catch a switch between dispatch and the posted Flash callback.
         var now = DateTime.UtcNow;
         foreach (var (who, border) in _alertBorders.ToList())
-            if (border.Until < now) _alertBorders.Remove(who);
+            if (AlertEnded(border.Until, now, who, inFront?.Client.Character)) _alertBorders.Remove(who);
         TellEnlarged(active);
         FollowAudioSolo(active);
         // The unseen-alert badge (ThumbnailManager.IncrementAlertBadge): per character, the unseen alerts of events whose badge is on.

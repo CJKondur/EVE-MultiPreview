@@ -985,7 +985,7 @@ public sealed class HotkeyService : IDisposable
                 StoreRepeatableAhkHotkey(hotkeyStr, () =>
                 {
                     if (_suspended) return;
-                    thumbnailManager.CycleGroup(hotkeyStr + "_shared", capturedMembers, forward: true);
+                    thumbnailManager.CycleGroup(hotkeyStr + "_shared", capturedMembers, forward: true, sharedCharacterKey: true);
                 }, priority: SPECIFIC_PRIORITY);
             }
         }

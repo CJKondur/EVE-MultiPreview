@@ -1,5 +1,6 @@
 using Avalonia;
 using EveMultiPreview.Linux;
+using EveMultiPreview.Models;
 using EveMultiPreview.Services;
 using EveMultiPreview.SettingsUi;
 
@@ -8,6 +9,17 @@ namespace EveMultiPreview.LinuxChecks;
 /// <summary>S7: the review fixes of S6 and the stats overlay port.</summary>
 public sealed class S7Tests
 {
+    [Fact]
+    public void UntilFocusedEndsEvenWhenReturningFromANonEveWindow()
+    {
+        var now = DateTime.UtcNow;
+        Assert.False(Previews.AlertEnded(null, now, "Miner", null));
+        Assert.False(Previews.AlertEnded(null, now, "Miner", "Scout"));
+        Assert.True(Previews.AlertEnded(null, now, "Miner", "MINER"));
+        Assert.False(Previews.AlertEnded(now.AddSeconds(1), now, "Miner", "Miner"));
+        Assert.True(Previews.AlertEnded(now, now, "Miner", "Scout"));
+    }
+
     [Fact]
     public void UnderFireBrushIsMadeOncePerAlpha()
     {
@@ -23,6 +35,23 @@ public sealed class S7Tests
     {
         // Every changed look is a repaint over the clients; a fight put every client under fire and cost them frame rate.
         Assert.Equal(250, Previews.UnderFirePulseMs);   // = Windows ThumbnailWindow.UnderFirePulseMs
+    }
+
+    [Fact]
+    public void OnlyCharactersWithSelectedNumbersGetAStatsWindow()
+    {
+        var settings = new AppSettings { StatOverlayEnabled = true, GlobalStatMetrics = StatMetrics.Tiph | StatMetrics.IncludeNpc };
+        StatsFields.SetOverride(settings, "Scout", StatMetrics.Tiph, false);
+        Assert.Equal(StatMetrics.None, settings.OverlayMetricsFor("Scout"));
+        Assert.Equal(StatMetrics.Tiph, settings.OverlayMetricsFor("Miner"));
+        Assert.Equal(StatMetrics.None, settings.OverlayMetricsFor(""));
+
+        StatsFields.SetGlobal(settings, StatMetrics.Tiph, false);
+        StatsFields.SetOverride(settings, "Scout", StatMetrics.DpsInByType, true);
+        Assert.Equal(StatMetrics.DpsInByType, settings.OverlayMetricsFor("Scout"));
+        Assert.Equal(StatMetrics.None, settings.OverlayMetricsFor("Miner"));
+        settings.StatOverlayEnabled = false;
+        Assert.Equal(StatMetrics.None, settings.OverlayMetricsFor("Scout"));
     }
 
     [Fact]

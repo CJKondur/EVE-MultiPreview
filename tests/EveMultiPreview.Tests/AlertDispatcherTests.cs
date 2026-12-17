@@ -53,6 +53,40 @@ public class AlertDispatcherTests
     /// <summary>The hub on and critical alerts shown as toasts: what a player who turned the hub on has.</summary>
     private static AppSettings HubOn() => new() { AlertHubEnabled = true };
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void UntilSwitchedTo_DoesNotStartAStickyFlashForTheClientAlreadyInFront(bool active)
+    {
+        var s = HubOn();
+        s.AlertDurations["mine_asteroid_depleted"] = 0;
+        var r = new Recorder { Front = active ? Window : new IntPtr(22) };
+        AlertDispatcher.Dispatch(s, r.Targets(), "Fixture Alpha", "mine_asteroid_depleted", "info");
+        Assert.Equal(!active, r.Calls.Contains("flash Fixture Alpha info mine_asteroid_depleted"));
+        Assert.Contains("sound Fixture Alpha mine_asteroid_depleted info", r.Calls);
+    }
+
+    [Fact]
+    public void ActiveMute_FollowsFocusWithoutSilencingOtherClientsOrLosingTheSetting()
+    {
+        var s = HubOn();
+        Assert.False(s.MuteActiveClientAlerts);
+        s.MuteActiveClientAlerts = true;
+        s = AhkConfigRoot.FromAppSettings(s).ToAppSettings();
+        Assert.True(s.MuteActiveClientAlerts);
+        var r = new Recorder { Front = Window };
+        var targets = r.Targets();
+        Assert.False(AlertDispatcher.CanReach(s, targets, "Fixture Alpha", "attack"));
+        Assert.Equal(AlertOutcome.Muted, AlertDispatcher.Dispatch(s, targets, "Fixture Alpha", "attack", "critical"));
+        Assert.Empty(r.WaysCalls);
+        Assert.All(r.Calls, call => Assert.Contains('?', call));
+        r.Front = new IntPtr(22);
+        Assert.True(AlertDispatcher.CanReach(s, targets, "Fixture Alpha", "attack"));
+        Assert.Equal(AlertOutcome.Shown, AlertDispatcher.Dispatch(s, targets, "Fixture Alpha", "attack", "critical"));
+        Assert.Contains("flash Fixture Alpha critical attack", r.Calls);
+        Assert.Single(r.WaysCalls);
+    }
+
     [Fact]
     public void AnAlert_IsFlashed_Badged_Toasted_ThenPlayed_InThatOrder()
     {
@@ -127,9 +161,9 @@ public class AlertDispatcherTests
             IsSnoozed = (who, type) => snoozed && who == "Fixture Alpha" && type == "attack",
         };
         var shown = AlertDispatcher.Dispatch(HubOn(), targets, "Fixture Alpha", "attack", "critical") is AlertOutcome.Shown or AlertOutcome.NoToast;
-        Assert.Equal(shown, AlertDispatcher.CanReach(targets, "Fixture Alpha", "attack"));
+        Assert.Equal(shown, AlertDispatcher.CanReach(HubOn(), targets, "Fixture Alpha", "attack"));
         Assert.Equal(!windowless && !muted && !snoozed, shown);
-        Assert.True(AlertDispatcher.CanReach(targets, "Fixture Alpha", "other") == (!windowless && !muted));   // a snooze is for one event
+        Assert.True(AlertDispatcher.CanReach(HubOn(), targets, "Fixture Alpha", "other") == (!windowless && !muted));   // a snooze is for one event
     }
 
     [Fact]
@@ -199,6 +233,7 @@ public class AlertDispatcherTests
         var r = new Recorder();
         var s = HubOn();
         s.SuppressAlertHubToastForActiveClient = true;
+        s.MuteActiveClientAlerts = true;
         var targets = new AlertTargets
         {
             ActiveCharacters = r.Targets().ActiveCharacters,

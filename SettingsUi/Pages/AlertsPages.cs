@@ -28,7 +28,7 @@ public static class AlertsPages
             "alerts.events.chatLog", "alerts.events.chatFolder", "alerts.events.gameLog", "alerts.events.gameFolder",
         }),
         new HelpTopic(EventsId, "combat", new[] { "alerts.events.pve", "alerts.events.ignoreSmartbomb", "alerts.events.underFire", "alerts.events.underFireTime" }),
-        new HelpTopic(EventsId, "table", new[] { EventTableId, "alerts.events.repeatWait", "alerts.events.repeatBySeverity" }),
+        new HelpTopic(EventsId, "table", new[] { EventTableId, "alerts.events.muteActive", "alerts.events.repeatWait", "alerts.events.repeatBySeverity" }),
         new HelpTopic(EventsId, "ewar", new[] { "alerts.events.ewarNote" }),
         new HelpTopic(EventsId, "straggler", new[] { "alerts.events.stragglerWait" }),
         new HelpTopic(EventsId, "combatWatch", new[]
@@ -124,6 +124,7 @@ public static class AlertsPages
         }),
         new SectionDef("alerts.events.list", new PageItem[]
         {
+            new SettingItem(Setting.Toggle("alerts.events.muteActive", s => s.MuteActiveClientAlerts)),
             new EditorItem(EventTableId)
             {
                 Binds = new[]

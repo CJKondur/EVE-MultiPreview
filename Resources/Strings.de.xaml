@@ -1571,6 +1571,8 @@
     <sys:String x:Key="L.S.alerts.events.repeatWait">Ruhezeit, bevor sich ein Alarm wiederholt</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.repeatWait.Desc">Nachdem ein Alarm für einen Charakter ausgelöst wurde, bleibt derselbe Alarm so viele Sekunden still. 0 = nie still. „Kondensator neutralisiert“ und „ECM-Störung“ bleiben mindestens 30 Sekunden still, egal was hier steht.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.alerts.events.list">Ereignisse</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.muteActive">Warnungen für den aktiven Client stummschalten</sys:String>
+    <sys:String x:Key="L.S.alerts.events.muteActive.Desc">Neue Warnungen für den aktiven Client erscheinen nur im Warnungsverlauf, sofern er aktiviert ist. Andere Clients warnen dich weiterhin.</sys:String>
     <sys:String x:Key="L.S.alerts.events.table">Alarm-Ereignisse</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.table.Desc">Schalte jedes Ereignis ein oder aus und wähle, wie sein Alarm auf dem Vorschaubild erscheint.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Events.ColEvent">Ereignis</sys:String> <!-- draft -->

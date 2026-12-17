@@ -505,6 +505,9 @@ public class AppSettings
     /// @CatsLiKeDogs in issue #47. Default off.</summary>
     public bool SuppressAlertHubToastForActiveClient { get; set; } = false;
 
+    /// <summary>Mute incoming alerts for the foreground EVE client only (#131), even with the hub off.</summary>
+    public bool MuteActiveClientAlerts { get; set; }
+
     /// <summary>The alert history (IDEAS #1): every alert is written to the settings folder's History folder, one file
     /// per day, and kept AlertHistoryDays days (1 to 365). Off records nothing; what is already kept stays until its
     /// days run out or the player clears it. New keys: a file without them loads on, 30 days.</summary>
@@ -535,6 +538,15 @@ public class AppSettings
     /// <summary>Global default metric set — bits that are visible for every character
     /// unless overridden. Effective per-character = (Global | ForcedOn) &amp; ~ForcedOff.</summary>
     public StatMetrics GlobalStatMetrics { get; set; } = StatMetrics.None;
+
+    /// <summary>Numbers to draw for this character. An empty selection means no window on either platform.
+    /// A legacy option such as IncludeNpc alone is not a number.</summary>
+    internal StatMetrics OverlayMetricsFor(string character)
+    {
+        if (!StatOverlayEnabled || string.IsNullOrEmpty(character)) return StatMetrics.None;
+        PerCharacterStats.TryGetValue(character, out var own);
+        return CharacterStatSettings.Resolve(GlobalStatMetrics, own) & StatMetrics.AllMetrics;
+    }
 
     /// <summary>Leave hits from and on NPCs out of the stats overlay's damage numbers (IDEAS P32). A new key, off: every
     /// hit counts, as it always did. The old StatMetrics.IncludeNpc bit can't carry this: every file stores it off while

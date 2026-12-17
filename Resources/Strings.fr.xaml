@@ -1574,6 +1574,8 @@
     <sys:String x:Key="L.S.alerts.events.repeatWait">Délai avant qu'une alerte se répète</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.repeatWait.Desc">Après le déclenchement d'une alerte pour un personnage, la même alerte reste silencieuse pendant ce nombre de secondes. 0 = jamais silencieuse. « Capaciteur neutralisé » et « Brouillé » restent silencieux au moins 30 secondes, quelle que soit la valeur indiquée ici.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.alerts.events.list">Événements</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.muteActive">Désactiver les alertes du client actif</sys:String>
+    <sys:String x:Key="L.S.alerts.events.muteActive.Desc">Les nouvelles alertes du client actif apparaissent uniquement dans l'historique s'il est activé. Les autres clients continuent à vous alerter.</sys:String>
     <sys:String x:Key="L.S.alerts.events.table">Événements d'alerte</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.table.Desc">Activez ou désactivez chaque événement et choisissez comment son alerte s'affiche sur la miniature.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Events.ColEvent">Événement</sys:String> <!-- draft -->

@@ -1589,6 +1589,8 @@
     <sys:String x:Key="L.S.alerts.events.repeatWait">Tempo di quiete prima che un avviso si ripeta</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.repeatWait.Desc">Dopo che un avviso scatta per un personaggio, lo stesso avviso resta in silenzio per questi secondi. 0 = mai in silenzio. «Condensatore neutralizzato» e «Disturbo ECM» restano in silenzio per almeno 30 secondi, qualunque valore ci sia qui.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.alerts.events.list">Eventi</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.muteActive">Silenzia gli avvisi del client attivo</sys:String>
+    <sys:String x:Key="L.S.alerts.events.muteActive.Desc">I nuovi avvisi del client attivo appaiono solo nella cronologia se è abilitata. Gli altri client continuano a inviare avvisi.</sys:String>
     <sys:String x:Key="L.S.alerts.events.table">Eventi di avviso</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.table.Desc">Attiva o disattiva ogni evento e scegli come il suo avviso appare sulla miniatura.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Events.ColEvent">Evento</sys:String> <!-- draft -->

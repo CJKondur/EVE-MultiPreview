@@ -1591,6 +1591,8 @@
     <sys:String x:Key="L.S.alerts.events.repeatWait">Пауза до повтора оповещения</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.repeatWait.Desc">После срабатывания оповещения для персонажа то же оповещение молчит столько секунд. 0 = без паузы. «Накопитель нейтрализован» и «Помехи РЭБ» молчат не меньше 30 секунд, что бы здесь ни стояло.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.alerts.events.list">События</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.muteActive">Отключать оповещения для активного клиента</sys:String>
+    <sys:String x:Key="L.S.alerts.events.muteActive.Desc">Новые оповещения активного клиента видны только в истории, если она включена. Остальные клиенты по-прежнему отправляют оповещения.</sys:String>
     <sys:String x:Key="L.S.alerts.events.table">События оповещений</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.table.Desc">Включайте и отключайте каждое событие и выбирайте, как его оповещение выглядит на миниатюре.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Events.ColEvent">Событие</sys:String> <!-- draft -->

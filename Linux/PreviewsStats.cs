@@ -21,13 +21,6 @@ public sealed partial class Previews
         tracker.CountNpcDamage = !S.StatsExcludeNpcDamage;   // IDEAS P32
     }
 
-    /// <summary>The numbers a character's window shows (CharacterStatSettings.Resolve over the numbers for every character).</summary>
-    private StatMetrics StatsOf(string character)
-    {
-        S.PerCharacterStats.TryGetValue(character, out var own);
-        return CharacterStatSettings.Resolve(S.GlobalStatMetrics, own);
-    }
-
     /// <summary>Once a second: a window for each running character with numbers to show (none while the overlay is off),
     /// closed for one that left or has no numbers any more (its place kept), and the look and lines of every window.</summary>
     private void SyncStats()
@@ -46,7 +39,7 @@ public sealed partial class Previews
         var wanted = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         if (S.StatOverlayEnabled)
             foreach (var thumb in _thumbs.Values)
-                if (thumb.Client.Character.Length > 0 && (StatsOf(thumb.Client.Character) & StatMetrics.AllMetrics) != 0) wanted.Add(thumb.Client.Character);
+                if (S.OverlayMetricsFor(thumb.Client.Character) != StatMetrics.None) wanted.Add(thumb.Client.Character);
         foreach (var gone in _statWindows.Keys.Where(k => !wanted.Contains(k)).ToList()) CloseStatWindow(gone);
         foreach (var character in wanted.Where(c => !_statWindows.ContainsKey(c))) OpenStatWindow(character);
         string waiting = LocalizationService.Str("L.Stats.Waiting", "Waiting for data...");
@@ -55,7 +48,7 @@ public sealed partial class Previews
             window.SetLook(S.StatOverlayFontSize, S.StatOverlayOpacity, S.StatOverlayBgColor, S.StatOverlayTextColor);
             window.ShowName();
             string text;
-            try { text = tracker.GetOverlayText(character, StatsOf(character)); }
+            try { text = tracker.GetOverlayText(character, S.OverlayMetricsFor(character)); }
             catch (Exception ex) when (ex is not OutOfMemoryException) { text = ""; }   // Windows' catch: this window keeps its old lines
             window.SetText(string.IsNullOrEmpty(text) ? waiting : text);
         }

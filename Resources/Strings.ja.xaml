@@ -1572,6 +1572,8 @@
     <sys:String x:Key="L.S.alerts.events.repeatWait">アラートが再び鳴るまでの静止時間</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.repeatWait.Desc">キャラクターにアラートが出たあと、同じアラートはこの秒数のあいだ静かになります。0 = 静止なし。「キャパシタ中和」と「ジャミング」は、ここの値にかかわらず少なくとも 30 秒は静かになります。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.alerts.events.list">イベント</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.muteActive">アクティブなクライアントのアラートをミュート</sys:String>
+    <sys:String x:Key="L.S.alerts.events.muteActive.Desc">アクティブなクライアントの新しいアラートは、履歴が有効な場合にのみ履歴に表示されます。他のクライアントの通知は通常どおり届きます。</sys:String>
     <sys:String x:Key="L.S.alerts.events.table">アラートイベント</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.table.Desc">各イベントのオン/オフと、サムネイルでのアラートの見せ方を選びます。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Events.ColEvent">イベント</sys:String> <!-- draft -->

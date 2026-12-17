@@ -1628,8 +1628,7 @@ public sealed class ThumbnailManager : IDisposable
             }
             else
             {
-                // Master on: create any missing overlays for currently-tracked characters.
-                // CreateStatWindowsForCharacter is idempotent (it skips if the window already exists).
+                // Reconcile each overlay, including characters whose last number was just switched off.
                 foreach (var (eveHwnd, thumb) in _thumbnails)
                 {
                     if (!string.IsNullOrEmpty(thumb.CharacterName))
@@ -5016,7 +5015,7 @@ public sealed class ThumbnailManager : IDisposable
     public event Action? CycleWrapped;
 
     /// <summary>Cycle through characters in a hotkey group.</summary>
-    public void CycleGroup(string groupName, List<string> members, bool forward)
+    public void CycleGroup(string groupName, List<string> members, bool forward, bool sharedCharacterKey = false)
     {
         if (members == null || members.Count == 0) return;
 
@@ -5031,13 +5030,11 @@ public sealed class ThumbnailManager : IDisposable
         }
 
         // Filter to only online characters using HashSet for O(M+N) instead of O(M×N).
-        // Also drop anyone the user has shift-click-excluded this session (issue #16).
         var onlineSet = new HashSet<string>(
             _thumbnails.Values.Select(t => t.CharacterName),
             StringComparer.OrdinalIgnoreCase);
-        var onlineMembers = members
-            .Where(m => onlineSet.Contains(m) && !_excludedFromCycle.ContainsKey(m))
-            .ToList();
+        var onlineMembers = CycleFilter.ForKey(members.Where(onlineSet.Contains),
+            _excludedFromCycle.ContainsKey, sharedCharacterKey).ToList();
         
         LogCycle($"[CycleGroup] 🔄 Group '{groupName}' cycle {(forward ? "FWD" : "BWD")} requested. Target group has {members.Count} members. Currently Online: {onlineMembers.Count}");
 
@@ -5627,15 +5624,12 @@ public sealed class ThumbnailManager : IDisposable
     {
         if (string.IsNullOrEmpty(charName) || _statTracker == null) return;
 
-        // Master ON/OFF gate — when the user disables the Stats Overlay,
-        // no windows are ever created, regardless of per-metric / per-character settings.
-        var s = _settings.Settings;
-        if (!s.StatOverlayEnabled) return;
-
-        // Resolve per-character effective metric set — skip window if no metric is enabled.
-        s.PerCharacterStats.TryGetValue(charName, out var statConfig);
-        var effective = CharacterStatSettings.Resolve(s.GlobalStatMetrics, statConfig);
-        if ((effective & StatMetrics.AllMetrics) == 0) return;
+        // ReapplySettings calls this for already-open windows too. Keep the saved place for re-enabling.
+        if (_settings.Settings.OverlayMetricsFor(charName) == StatMetrics.None)
+        {
+            DestroyStatWindowsForCharacter(charName);
+            return;
+        }
 
         // AHK: ONE stat window per character (not per stat type)
         string key = charName;
@@ -5805,10 +5799,13 @@ public sealed class ThumbnailManager : IDisposable
             {
                 string charName = statWin.CharacterName;
 
-                // Resolve per-character effective metric set then render only those bits.
-                var s = _settings.Settings;
-                s.PerCharacterStats.TryGetValue(charName, out var statConfig);
-                var effective = CharacterStatSettings.Resolve(s.GlobalStatMetrics, statConfig);
+                // Settings can change before the delayed re-apply. No selected numbers is not pending data.
+                var effective = _settings.Settings.OverlayMetricsFor(charName);
+                if (effective == StatMetrics.None)
+                {
+                    DestroyStatWindowsForCharacter(charName);
+                    continue;
+                }
                 string overlayText = _statTracker.GetOverlayText(charName, effective);
                 if (!string.IsNullOrEmpty(overlayText))
                     statWin.UpdateOverlayText(overlayText);

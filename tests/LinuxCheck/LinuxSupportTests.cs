@@ -37,6 +37,24 @@ public sealed class LinuxSupportTests : IDisposable
         LinuxSupport.Pages.Append(LinuxSupport.Dynamic(CharacterPage.IdFor("Fixture Pilot"))!)
             .SelectMany(p => p.Sections).SelectMany(s => s.Items).ToList();
 
+    [Fact]
+    public void FocusMuteIsAvailableWithoutTheHubAndLeavesBackgroundAlertsAlone()
+    {
+        Assert.Contains(ShownItems(), item => item.Id == "alerts.events.muteActive");
+        var settings = new AppSettings { AlertHubEnabled = false, MuteActiveClientAlerts = true };
+        var flashed = new List<string>();
+        var targets = new AlertTargets
+        {
+            ActiveCharacters = () => new[] { "Miner", "Scout" },
+            WindowOf = name => name == "Miner" ? 1 : 2,
+            ForegroundWindow = () => 1,
+            Flash = (who, _, _) => flashed.Add(who),
+        };
+        Assert.Equal(AlertOutcome.Muted, AlertDispatcher.Dispatch(settings, targets, "Miner", "mine_asteroid_depleted", "info"));
+        Assert.Equal(AlertOutcome.NoToast, AlertDispatcher.Dispatch(settings, targets, "Scout", "attack", "critical"));
+        Assert.Equal(new[] { "Scout" }, flashed);
+    }
+
     [Trait("Category", "KnownFailing")] // fails on main since #124/#125 (mute/volume alerts, per-profile PvE): the code changed, this test did not (clients.hotkeys.muteAll/unmuteAll need a Linux decision)
     [Fact]
     public void EveryRegistryCardIsClassified_AndNoClassificationIsStale()

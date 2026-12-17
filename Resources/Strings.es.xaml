@@ -1593,6 +1593,8 @@
     <sys:String x:Key="L.S.alerts.events.repeatWait">Tiempo de silencio antes de que una alerta se repita</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.repeatWait.Desc">Tras saltar una alerta para un personaje, la misma alerta permanece en silencio durante estos segundos. 0 = nunca en silencio. «Condensador neutralizado» e «Interferencia ECM» permanecen en silencio al menos 30 segundos, sea cual sea este valor.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.alerts.events.list">Eventos</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.muteActive">Silenciar las alertas del cliente activo</sys:String>
+    <sys:String x:Key="L.S.alerts.events.muteActive.Desc">Las nuevas alertas del cliente activo solo aparecerán en el historial si está habilitado. Seguirás recibiendo alertas de los demás clientes.</sys:String>
     <sys:String x:Key="L.S.alerts.events.table">Eventos de alerta</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.table.Desc">Activa o desactiva cada evento y elige cómo se muestra su alerta en la miniatura.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Events.ColEvent">Evento</sys:String> <!-- draft -->

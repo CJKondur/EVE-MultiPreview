@@ -302,6 +302,7 @@
     "AlertHubAutoHide": 0,
     "AlertHubAutoHideSeconds": 5,
     "SuppressAlertHubToastForActiveClient": 0,
+    "MuteActiveClientAlerts": 0,
     "AlertHistoryEnabled": 1,
     "AlertHistoryDays": 30,
     "KeepAlertSnoozes": 0,

@@ -1571,6 +1571,8 @@
     <sys:String x:Key="L.S.alerts.events.repeatWait">Quiet time before an alert repeats</sys:String>
     <sys:String x:Key="L.S.alerts.events.repeatWait.Desc">After an alert fires for a character, the same alert stays quiet for this many seconds. 0 = never quiet. Capacitor neutralized and Jammed stay quiet for at least 30 seconds, whatever stands here.</sys:String>
     <sys:String x:Key="L.S.Sec.alerts.events.list">Events</sys:String>
+    <sys:String x:Key="L.S.alerts.events.muteActive">Mute alerts for the active client</sys:String>
+    <sys:String x:Key="L.S.alerts.events.muteActive.Desc">While you're playing a client, its new alerts appear only in alert history if history is enabled. Other clients still alert you.</sys:String>
     <sys:String x:Key="L.S.alerts.events.table">Alert events</sys:String>
     <sys:String x:Key="L.S.alerts.events.table.Desc">Turn each event on or off and choose how its alert shows on the thumbnail.</sys:String>
     <sys:String x:Key="L.S.Events.ColEvent">Event</sys:String>

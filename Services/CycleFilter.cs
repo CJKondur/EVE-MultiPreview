@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using EveMultiPreview.Models;
 
 namespace EveMultiPreview.Services;
@@ -19,6 +20,11 @@ public readonly record struct CycleFilterOptions(bool SameSystem, bool OnlyAlert
 /// "previous" count from where the player is and mirror each other. No window in it.</summary>
 public static class CycleFilter
 {
+    /// <summary>Session exclusions apply to next/previous keys. A character hotkey still targets its running
+    /// characters when shared by several alts (#131). The optional cycle filters run afterwards in either case.</summary>
+    public static IEnumerable<T> ForKey<T>(IEnumerable<T> online, Func<T, bool> excluded, bool sharedCharacterKey) =>
+        sharedCharacterKey ? online : online.Where(client => !excluded(client));
+
     public enum Result
     {
         /// <summary>No filter is switched on; nothing was looked at.</summary>

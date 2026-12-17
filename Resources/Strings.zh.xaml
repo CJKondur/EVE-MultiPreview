@@ -1589,6 +1589,8 @@
     <sys:String x:Key="L.S.alerts.events.repeatWait">警报重复前的静默时间</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.repeatWait.Desc">某个角色触发警报后，相同警报会在这么多秒内保持静默。0 = 不静默。“电容被中和”和“被干扰”至少静默 30 秒，不论这里填多少。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.alerts.events.list">事件</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.muteActive">静音当前客户端的提醒</sys:String>
+    <sys:String x:Key="L.S.alerts.events.muteActive.Desc">当前客户端的新提醒仅在启用提醒历史记录时显示在历史记录中。其他客户端仍会正常提醒你。</sys:String>
     <sys:String x:Key="L.S.alerts.events.table">警报事件</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.table.Desc">开启或关闭每个事件，并选择其警报在缩略图上的显示方式。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Events.ColEvent">事件</sys:String> <!-- draft -->
