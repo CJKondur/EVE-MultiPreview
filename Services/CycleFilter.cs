@@ -25,6 +25,17 @@ public static class CycleFilter
     public static IEnumerable<T> ForKey<T>(IEnumerable<T> online, Func<T, bool> excluded, bool sharedCharacterKey) =>
         sharedCharacterKey ? online : online.Where(client => !excluded(client));
 
+    /// <summary>The same, for a press counted from the client in front (#136): an excluded client in front keeps its
+    /// place in the list, so the key goes on to the client after it instead of jumping to the first. Left alone in the
+    /// list, it is dropped: the key has nowhere else to go.</summary>
+    public static List<T> ForKey<T>(IEnumerable<T> online, Func<T, bool> excluded, bool sharedCharacterKey, Func<T, bool> isActive)
+    {
+        if (sharedCharacterKey) return online.ToList();
+        var list = online.Where(client => !excluded(client) || isActive(client)).ToList();
+        if (list.Count == 1 && excluded(list[0])) list.Clear();
+        return list;
+    }
+
     public enum Result
     {
         /// <summary>No filter is switched on; nothing was looked at.</summary>

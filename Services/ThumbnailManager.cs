@@ -5033,25 +5033,27 @@ public sealed class ThumbnailManager : IDisposable
         var onlineSet = new HashSet<string>(
             _thumbnails.Values.Select(t => t.CharacterName),
             StringComparer.OrdinalIgnoreCase);
-        var onlineMembers = CycleFilter.ForKey(members.Where(onlineSet.Contains),
-            _excludedFromCycle.ContainsKey, sharedCharacterKey).ToList();
-        
-        LogCycle($"[CycleGroup] 🔄 Group '{groupName}' cycle {(forward ? "FWD" : "BWD")} requested. Target group has {members.Count} members. Currently Online: {onlineMembers.Count}");
-
-        if (onlineMembers.Count == 0) return;
-
         // Priority 1: Use our internally tracked _lastActiveEveHwnd. This prevents OS-level DirectX focus races from confusing the cycle order when hotkeys are spammed.
         // Priority 2: Fallback to the literal OS foreground window if our tracker is uninitialized.
         var fgHwnd = _lastActiveEveHwnd != IntPtr.Zero && _thumbnails.ContainsKey(_lastActiveEveHwnd)
                      ? _lastActiveEveHwnd
                      : Interop.User32.GetForegroundWindow();
-        
+
         int currentIdx = -1;
         string? activeChar = null;
 
         // O(1) lookup instead of iterating all thumbnails
         if (_thumbnails.TryGetValue(fgHwnd, out var activeThumbnail))
             activeChar = activeThumbnail.CharacterName;
+
+        // #136: an excluded client in front stays in the list, so the key goes on from it, not back to the first.
+        var onlineMembers = CycleFilter.ForKey(members.Where(onlineSet.Contains),
+            _excludedFromCycle.ContainsKey, sharedCharacterKey,
+            name => string.Equals(name, activeChar, StringComparison.OrdinalIgnoreCase));
+
+        LogCycle($"[CycleGroup] 🔄 Group '{groupName}' cycle {(forward ? "FWD" : "BWD")} requested. Target group has {members.Count} members. Currently Online: {onlineMembers.Count}");
+
+        if (onlineMembers.Count == 0) return;
 
         // IDEAS #40: the one filter step. With no filter switched on this is three reads, one comparison with what the
         // last press found, and nothing else.
@@ -5115,27 +5117,20 @@ public sealed class ThumbnailManager : IDisposable
         // Cadence governed upstream by HotkeyService (issues #59/#60) — no
         // CycleDelayMs throttle here, which would block deliberate fast taps.
         bool includeLogins = _settings.Settings.IncludeLoginScreensInCycle;
-        var hwnds = _thumbnails
-            .OrderBy(kv => kv.Key.ToInt64())
-            .Where(kv =>
-            {
-                var name = kv.Value.CharacterName;
-                if (_excludedFromCycle.ContainsKey(name ?? "")) return false;
-                bool isLogin = string.IsNullOrEmpty(name);
-                return isLogin ? includeLogins : true;
-            })
-            .Select(kv => kv.Key)
-            .ToList();
+        var fgHwnd = _lastActiveEveHwnd != IntPtr.Zero && _thumbnails.ContainsKey(_lastActiveEveHwnd)
+                     ? _lastActiveEveHwnd
+                     : Interop.User32.GetForegroundWindow();
+        string NameOf(IntPtr h) => _thumbnails.TryGetValue(h, out var t) ? t.CharacterName ?? "" : "";
+        // #136: an excluded client in front stays in the list, so the key goes on from it, not back to the first.
+        var hwnds = CycleFilter.ForKey(
+            _thumbnails.Keys.OrderBy(h => h.ToInt64()).Where(h => includeLogins || NameOf(h).Length > 0),
+            h => _excludedFromCycle.ContainsKey(NameOf(h)), sharedCharacterKey: false, h => h == fgHwnd);
         // Home › Switching › Cycle order: the profile's listed characters first, in its order, then the rest in window order.
         hwnds = CycleOrder.Apply(hwnds, h => _thumbnails.TryGetValue(h, out var t) ? t.CharacterName : null,
             _settings.CurrentProfile.CycleOrder);
 
         if (hwnds.Count == 0) return;
         _lastCycleTime = DateTime.UtcNow;
-
-        var fgHwnd = _lastActiveEveHwnd != IntPtr.Zero && _thumbnails.ContainsKey(_lastActiveEveHwnd)
-                     ? _lastActiveEveHwnd
-                     : Interop.User32.GetForegroundWindow();
 
         // IDEAS #40: the one filter step. With no filter switched on this is three reads, one comparison with what the
         // last press found, and nothing else.

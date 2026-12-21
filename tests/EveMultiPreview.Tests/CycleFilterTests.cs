@@ -50,8 +50,30 @@ public class CycleFilterTests
         Assert.Equal(1, linux.Split("sharedCharacterKey: true").Length - 1);
         Assert.Contains("bool sharedCharacterKey = false", manager);
         Assert.Contains("bool sharedCharacterKey = false", linux);
-        Assert.Contains("_excludedFromCycle.ContainsKey, sharedCharacterKey)", manager);
-        Assert.Contains("_excludedFromCycle.Contains(t.Client.Character), sharedCharacterKey)", linux);
+        Assert.Contains("_excludedFromCycle.ContainsKey, sharedCharacterKey,", manager);
+        Assert.Contains("_excludedFromCycle.Contains(t.Client.Character), sharedCharacterKey, t => t.Client.Window == _lastActive)", linux);
+        Assert.Contains("h => _excludedFromCycle.ContainsKey(NameOf(h)), sharedCharacterKey: false, h => h == fgHwnd)", manager);
+    }
+
+    /// <summary>#136: from an excluded client in front, the keys go on from its place in the order instead of jumping
+    /// to the first client; alone, it leaves the key nowhere to go.</summary>
+    [Theory]
+    [InlineData("C2", true, "C3")]
+    [InlineData("C2", false, "C1")]
+    [InlineData("C5", true, "C6")]
+    [InlineData("C8", true, "C1")]
+    [InlineData("C1", false, "C8")]
+    public void ExcludedClientInFront_CyclesOnFromItsPlace(string active, bool forward, string expected)
+    {
+        var order = Enumerable.Range(1, 8).Select(i => $"C{i}").ToList();
+        var excluded = new HashSet<string> { active, "C4" };
+        var list = CycleFilter.ForKey(order, excluded.Contains, false, n => n == active);
+        Assert.DoesNotContain("C4", list);
+        Assert.Equal(expected, list[CycleStep.Next(list.IndexOf(active), list.Count, forward)]);
+
+        Assert.Empty(CycleFilter.ForKey(new[] { active }, excluded.Contains, false, n => n == active));
+        Assert.Equal(new[] { active }, CycleFilter.ForKey(new[] { active }, excluded.Contains, true, n => n == active));
+        Assert.Equal(new[] { "C3" }, CycleFilter.ForKey(new[] { "C3" }, excluded.Contains, false, n => n == "C3"));
     }
 
     /// <summary>The filter as ThumbnailManager.FilterCycle applies it. Returns the names left and the result.</summary>

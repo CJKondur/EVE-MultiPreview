@@ -1119,8 +1119,9 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
             ? _thumbs.Values.ToList()
             : order.Select(n => _thumbs.Values.FirstOrDefault(t => string.Equals(t.Client.Character, n, StringComparison.OrdinalIgnoreCase)))
                    .OfType<ThumbnailWindow>().ToList();
-        var windows = CycleFilter.ForKey(online, t => _excludedFromCycle.Contains(t.Client.Character), sharedCharacterKey)
-            .Where(t => t.Client.Character.Length > 0 || S.IncludeLoginScreensInCycle)
+        // #136: an excluded client in front stays in the list, so the key goes on from it, not back to the first.
+        var windows = CycleFilter.ForKey(online.Where(t => t.Client.Character.Length > 0 || S.IncludeLoginScreensInCycle),
+                t => _excludedFromCycle.Contains(t.Client.Character), sharedCharacterKey, t => t.Client.Window == _lastActive)
             .Select(t => t.Client.Window).ToList();
         // S6: "Include clients at the login screen" (IncludeLoginScreensInCycle, ThumbnailManager.CycleAll): the next / previous
         // keys also go to the login-screen thumbnails, and every client is then walked in window order, as on Windows.
