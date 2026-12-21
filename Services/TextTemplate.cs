@@ -5,7 +5,8 @@ using System.Text;
 namespace EveMultiPreview.Services;
 
 /// <summary>Thumbnail text templates (IDEAS P2): the text a thumbnail shows built from a template such as
-/// "{name} · {system} · {timer}". The tokens are {name}, {system}, {timer}, {label}, {jumps} (the jump count, IDEAS P10) and {week} (the playtime of the last seven days, IDEAS P11); any other {word} stays as typed,
+/// "{name} · {system} · {timer}". The tokens are {name}, {system}, {timer}, {label}, {jumps} (the jump count, IDEAS P10), {week} (the playtime of the last seven days, IDEAS P11)
+/// and the ISK ones (#134): {isk} (this character's bounty ISK this session), {iskhr} (its ISK per hour) and {iskall} (the session ISK of every character together); any other {word} stays as typed,
 /// "{{" and "}}" are a literal brace. A token whose value is empty takes the separators next to it away, so a thumbnail
 /// with no label or system never shows a dangling " · ". A bracket pair () [] or <> that stands right around an empty
 /// token ("{name} ({system})") goes with it; brackets around anything else, and words typed in the template, stay.
@@ -21,6 +22,9 @@ public static class TextTemplate
     public const string LabelToken = "label";
     public const string JumpsToken = "jumps";
     public const string WeekToken = "week";
+    public const string IskToken = "isk";
+    public const string IskHrToken = "iskhr";
+    public const string IskAllToken = "iskall";
 
     /// <summary>The longest template kept (characters).</summary>
     public const int MaxLength = 120;
@@ -77,6 +81,28 @@ public static class TextTemplate
         return sb.ToString().Trim();
     }
 
+    private static bool IsToken(string word) =>
+        word is NameToken or SystemToken or TimerToken or LabelToken or JumpsToken or WeekToken or IskToken or IskHrToken or IskAllToken;
+
+    /// <summary>True when <paramref name="template"/> holds at least one token ({name}, {isk} ...). "{{" and "}}" are braces, not
+    /// tokens, so "{{isk}}" holds none. Null, blank and a template with only words give false.</summary>
+    public static bool HasToken(string? template)
+    {
+        template = Clean(template);
+        if (template.Length == 0) return false;
+        foreach (var part in Parse(template, NoValues))
+            if (part.IsToken) return true;
+        return false;
+    }
+
+    private static readonly Dictionary<string, string?> NoValues = new();
+
+    /// <summary>A crop window's name (#134): a name with no token is returned exactly as typed (so every name made before tokens
+    /// existed shows as it always did); one with a token is rendered with the values <paramref name="values"/> gives. The values are
+    /// asked for only when there is a token to fill.</summary>
+    public static string ForName(string? name, Func<IReadOnlyDictionary<string, string?>> values) =>
+        HasToken(name) ? Render(name, values()) : name ?? "";
+
     private readonly record struct Part(string Text, bool IsToken)
     {
         public bool Empty => IsToken && string.IsNullOrWhiteSpace(Text);
@@ -106,7 +132,7 @@ public static class TextTemplate
                 if (close > i + 1)
                 {
                     string word = template.Substring(i + 1, close - i - 1).ToLowerInvariant();
-                    if (word is NameToken or SystemToken or TimerToken or LabelToken or JumpsToken or WeekToken)
+                    if (IsToken(word))
                     {
                         Flush();
                         string text = ++tokens > MaxTokens || !values.TryGetValue(word, out var v) ? "" : v ?? "";

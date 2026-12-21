@@ -31,7 +31,8 @@ public static class StatsFields
     };
 
     /// <summary>The 19 old numbers plus the damage-by-type breakdown no old box offered (StatTrackerService reads
-    /// it). IncludeNpc is left out: nothing reads it (IDEAS P32); its stored bit is kept.</summary>
+    /// it) and the all-accounts ISK (#134, StatTrackerService.GetOverlayText). IncludeNpc is left out: nothing reads it
+    /// (IDEAS P32); its stored bit is kept.</summary>
     public static IReadOnlyList<StatMetricInfo> Metrics { get; } = new StatMetricInfo[]
     {
         new(StatMetrics.DpsOut, "damage"), new(StatMetrics.DpsIn, "damage"), new(StatMetrics.Tdi, "damage"),
@@ -41,6 +42,7 @@ public static class StatsFields
         new(StatMetrics.Ompc, "mining"), new(StatMetrics.Omph, "mining"), new(StatMetrics.Gmpc, "mining"),
         new(StatMetrics.Gmph, "mining"), new(StatMetrics.Imph, "mining"),
         new(StatMetrics.Tipt, "ratting"), new(StatMetrics.Tiph, "ratting"), new(StatMetrics.Tips, "ratting"),
+        new(StatMetrics.TipsAll, "ratting"),
     };
 
     /// <summary>Every bit the lists show.</summary>

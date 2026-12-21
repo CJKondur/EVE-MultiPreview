@@ -1188,7 +1188,10 @@ public partial class SettingsWindow
     private void OnStatGlobalChanged(object s, RoutedEventArgs e)
     {
         if (_loading) return;
-        var bits = StatMetrics.None;
+        // A number no box here owns (the all-accounts ISK, #134) is kept as it is: it has a switch in the new window only.
+        var owned = StatMetrics.None;
+        foreach (var (_, bit) in StatGlobalBindings()) owned |= bit;
+        var bits = S.GlobalStatMetrics & ~owned;
         foreach (var (cb, bit) in StatGlobalBindings())
             if (cb.IsChecked == true) bits |= bit;
         S.GlobalStatMetrics = bits;

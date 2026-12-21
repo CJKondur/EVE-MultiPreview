@@ -244,7 +244,7 @@ public class AhkConfigRoot
             if (g.ShowDpsOverlay     is int dv && dv != 0) m |= StatMetrics.DpsMask;
             if (g.ShowLogiOverlay    is int lv && lv != 0) m |= StatMetrics.LogiMask;
             if (g.ShowMiningOverlay  is int mv && mv != 0) m |= StatMetrics.MineMask;
-            if (g.ShowRattingOverlay is int rv && rv != 0) m |= StatMetrics.RatMask;
+            if (g.ShowRattingOverlay is int rv && rv != 0) m |= StatMetrics.RatMask & ~StatMetrics.TipsAll;   // the all-accounts number (#134) is new: not turned on for an old file
             if (g.IncludeNpcDamage   is int nv && nv != 0) m |= StatMetrics.IncludeNpc;
             s.GlobalStatMetrics = m;
         }
@@ -840,7 +840,7 @@ public class AhkConfigRoot
                 MigrateCategory(cs, stats, "dps",     StatMetrics.DpsMask);
                 MigrateCategory(cs, stats, "logi",    StatMetrics.LogiMask);
                 MigrateCategory(cs, stats, "mining",  StatMetrics.MineMask);
-                MigrateCategory(cs, stats, "ratting", StatMetrics.RatMask);
+                MigrateCategory(cs, stats, "ratting", StatMetrics.RatMask & ~StatMetrics.TipsAll);
                 MigrateCategory(cs, stats, "npc",     StatMetrics.IncludeNpc);
             }
 

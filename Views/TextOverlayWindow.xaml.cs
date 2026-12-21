@@ -53,6 +53,7 @@ public partial class TextOverlayWindow : Window
     private string? _timerText;                // the session timer as drawn, null while it is off
     private int? _jumps;                       // the jump count (IDEAS P10), null until the manager sends one
     private string? _week;                     // the week's playtime as drawn (IDEAS P11), null while the switch is off or nothing was sent
+    private string? _isk, _iskHr, _iskAll;     // the bounty ISK as the stats overlay writes it (#134), null until sent or while there is none
     private string? _systemTransitionText;     // "from → to" while a system change is on show, else null
 
     /// <summary>The name as drawn. The login screen's thumbnail is named "EVE" (nobody is logged in): that is no player's
@@ -112,6 +113,9 @@ public partial class TextOverlayWindow : Window
             [TextTemplate.TimerToken] = _timerText,
             [TextTemplate.JumpsToken] = _jumps?.ToString(CultureInfo.InvariantCulture),
             [TextTemplate.WeekToken] = _week,
+            [TextTemplate.IskToken] = _isk,
+            [TextTemplate.IskHrToken] = _iskHr,
+            [TextTemplate.IskAllToken] = _iskAll,
         };
         string text = TextTemplate.Render(_template, values);
         if (NameOverlay.Text != text) NameOverlay.Text = text;
@@ -123,7 +127,7 @@ public partial class TextOverlayWindow : Window
         _rawName = name ?? "";
         // Back at the login screen nobody is logged in: the last character's counts are not this thumbnail's (the manager
         // sends none to a login screen, so nothing else would clear them). The next character's come with the next tick.
-        if (!ThumbnailMenu.HasCharacter(_rawName)) { _jumps = null; _week = null; }
+        if (!ThumbnailMenu.HasCharacter(_rawName)) { _jumps = null; _week = null; _isk = _iskHr = _iskAll = null; }
         if (_template.Length > 0) { Compose(); return; }
         string shown = ShownName();
         if (!string.IsNullOrEmpty(shown))
@@ -290,6 +294,29 @@ public partial class TextOverlayWindow : Window
         if (_week == text) return;
         _week = text;
         if (_template.Length > 0) Compose();
+    }
+
+    /// <summary>#134: the bounty ISK for a template's {isk}, {iskhr} and {iskall}, as StatTrackerService.IskTokens writes them
+    /// (numbers, so streamer mode has nothing to hide in them); null or empty for none yet. Sent with every tick of the session
+    /// timer; the text is composed again only when one changed. Without a template it is only kept.</summary>
+    public void SetIsk(string? isk, string? iskHr, string? iskAll)
+    {
+        if (string.IsNullOrEmpty(isk)) isk = null;
+        if (string.IsNullOrEmpty(iskHr)) iskHr = null;
+        if (string.IsNullOrEmpty(iskAll)) iskAll = null;
+        if (_isk == isk && _iskHr == iskHr && _iskAll == iskAll) return;
+        (_isk, _iskHr, _iskAll) = (isk, iskHr, iskAll);
+        if (_template.Length > 0) Compose();
+    }
+
+    /// <summary>#134: shows a crop window's name that was already filled from its template (and masked, where streamer mode asks
+    /// for it) as it is in the name block; empty hides the block. A text that is already on show is not drawn again. Whether the name
+    /// shows at all is <see cref="SetTextOverlayVisible"/>'s.</summary>
+    public void ShowText(string text)
+    {
+        text ??= "";
+        if (NameOverlay.Text != text) NameOverlay.Text = text;
+        NameOverlay.Visibility = text.Length > 0 && _nameOn ? Visibility.Visible : Visibility.Collapsed;
     }
 
     public void UpdateSessionTimer(TimeSpan elapsed)

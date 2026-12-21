@@ -1508,7 +1508,7 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
                 crop.Through = def.ClickThrough;
             crop.Window.CanDrag = !def.ClickThrough;
             crop.Window.Area = new EveClients.Area(def.SourceX, def.SourceY, Math.Max(1, def.SourceWidth), Math.Max(1, def.SourceHeight));
-            crop.Window.Apply(CropLook(def));
+            crop.Window.Apply(CropLook(crop, def));
             crop.Window.SetMark(MarkOf(crop.Window.Client.Window));   // IDEAS P114: the crop windows say it too
             crop.Window.Update(_clients);
         }
@@ -1855,12 +1855,14 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
         (def.PopupX, def.PopupY, Math.Max(SettingsUi.CropEdits.PopupMin.W, def.PopupWidth), Math.Max(SettingsUi.CropEdits.PopupMin.H, def.PopupHeight));
 
     /// <summary>A crop window's look (CropWindow + CropManager.ApplyVisualSettings): no border, its name when "Show the
-    /// name" is on, in the thumbnails' text style, at its own opacity (10-100 %).</summary>
-    private ThumbnailLook CropLook(CropDefinition def)
+    /// name" is on, in the thumbnails' text style, at its own opacity (10-100 %). A name with a token ({system}, {isk} ...) is filled
+    /// in (#134, PreviewsText.CropLabelText); one without comes out as typed.</summary>
+    private ThumbnailLook CropLook(CropShown crop, CropDefinition def)
     {
         double size = double.TryParse(S.ThumbnailTextSize, out var fs) && fs > 0 ? fs : 11;
-        bool label = def.ShowLabel && !string.IsNullOrWhiteSpace(def.Name);
-        return new ThumbnailLook(Brushes.Transparent, 0, def.Name, label, Brush(S.ThumbnailTextColor), size,
+        string text = def.ShowLabel ? CropLabelText(crop, def) : def.Name;
+        bool label = def.ShowLabel && !string.IsNullOrWhiteSpace(def.Name) && text.Length > 0;
+        return new ThumbnailLook(Brushes.Transparent, 0, text, label, Brush(S.ThumbnailTextColor), size,
             S.ThumbnailTextFont, Math.Clamp(def.Opacity, SettingsUi.CropEdits.MinOpacity, SettingsUi.CropEdits.MaxOpacity) / 100.0,
             CropsTopmost);
     }

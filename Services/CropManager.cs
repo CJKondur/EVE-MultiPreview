@@ -157,6 +157,20 @@ public sealed class CropManager : IDisposable
         _thumbnailManager.CropsVisibilityToggleRequested += ToggleCropsVisibility;
         _thumbnailManager.FocusHeldChanged += HoldForFocus;       // IDEAS P124
         _thumbnailManager.ClientMarkChanged += SetClientMark;     // IDEAS P114
+        _thumbnailManager.LabelsTick += RefreshLabels;            // #134: names with {system}, {isk} ... follow the clients
+    }
+
+    /// <summary>#134: the thumbnails' one-second tick (no timer of our own): every crop whose name holds a token fills it in again
+    /// and draws only what changed. Crops that are hidden, or switched off, draw nothing. The window's thread.</summary>
+    private void RefreshLabels()
+    {
+        if (!_settings.Settings.CropEnabled || _cropsHidden) return;
+        foreach (var perChar in _windows.Values)
+            foreach (var win in perChar.Values)
+            {
+                try { win.RefreshLabel(); }
+                catch (Exception ex) { Debug.WriteLine($"[CropManager] RefreshLabel failed: {ex.Message}"); }
+            }
     }
 
     // Characters whose crops focus mode holds hidden (IDEAS P124), as ThumbnailManager last said.
@@ -463,6 +477,7 @@ public sealed class CropManager : IDisposable
             _thumbnailManager.CropsVisibilityToggleRequested -= ToggleCropsVisibility;
             _thumbnailManager.FocusHeldChanged -= HoldForFocus;
             _thumbnailManager.ClientMarkChanged -= SetClientMark;
+            _thumbnailManager.LabelsTick -= RefreshLabels;
         }
         if (_winEvents != null)
         {
@@ -572,6 +587,7 @@ public sealed class CropManager : IDisposable
             }
 
             var win = new CropWindow();
+            win.LabelValues = name => _thumbnailManager?.TemplateValuesOf(name) ?? new Dictionary<string, string?>();   // #134
             win.Initialize(hwnd, charName, def);
             win.BoundsChanged += OnBoundsChanged;
             win.SnapPosition = (x, y, w, h) => ResolveSnap(win, x, y, w, h);

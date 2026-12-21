@@ -3298,9 +3298,57 @@ public sealed class ThumbnailManager : IDisposable
             if (ThumbnailMenu.HasCharacter(thumb.CharacterName)) thumb.SetJumps(Jumps.CountOf(thumb.CharacterName));
     }
 
+    /// <summary>#134: the one-second tick, for the crop windows whose name holds a template token (CropManager listens). Raised on
+    /// the window's thread, after the thumbnails' own texts were handed on.</summary>
+    public event Action? LabelsTick;
+
+    /// <summary>#134: the bounty ISK on each thumbnail that has a character, for a template's {isk}, {iskhr} and {iskall}. Nothing to
+    /// do without a template or a stats tracker; a thumbnail compares it with what it shows, so this is cheap.</summary>
+    private void UpdateIskTokens()
+    {
+        if (_statTracker == null || string.IsNullOrEmpty(_settings.Settings.ThumbnailTextTemplate)) return;
+        foreach (var (_, thumb) in _thumbnails)
+        {
+            if (!ThumbnailMenu.HasCharacter(thumb.CharacterName)) continue;
+            var (isk, iskHr, iskAll) = _statTracker.IskTokens(thumb.CharacterName);
+            thumb.SetIsk(isk, iskHr, iskAll);
+        }
+    }
+
+    /// <summary>#134: what a crop window's name fills its tokens from, for this character: the same words and numbers the
+    /// thumbnail's text template shows, masked as streamer mode asks. A crop asks for what it names, so {system} and {timer} do not
+    /// follow the thumbnail's switches for them; {week} is empty while playtime is not counted. A login screen has nothing.
+    /// The window's thread.</summary>
+    public Dictionary<string, string?> TemplateValuesOf(string charName)
+    {
+        var values = new Dictionary<string, string?>();
+        if (!ThumbnailMenu.HasCharacter(charName)) return values;
+        var s = _settings.Settings;
+        values[TextTemplate.NameToken] = StreamerMask.Name(StreamerKind.Character, charName);
+        values[TextTemplate.LabelToken] = s.ThumbnailAnnotations.TryGetValue(charName, out var note) ? StreamerMask.Name(StreamerKind.Label, note) : "";
+        values[TextTemplate.SystemToken] = _charSystems.TryGetValue(charName, out var system) ? StreamerMask.Name(StreamerKind.System, system) : "";
+        foreach (var (_, thumb) in _thumbnails)
+            if (thumb.CharacterName.Equals(charName, StringComparison.OrdinalIgnoreCase))
+            {
+                values[TextTemplate.TimerToken] = $"{thumb.SessionDuration:hh\\:mm\\:ss}";
+                break;
+            }
+        values[TextTemplate.JumpsToken] = Jumps.CountOf(charName).ToString(System.Globalization.CultureInfo.InvariantCulture);
+        values[TextTemplate.WeekToken] = _playtimeLoaded && s.TrackPlaytime ? PlaytimeLedger.Format(Playtime.WeekSeconds(charName)) : null;
+        if (_statTracker != null)
+        {
+            var (isk, iskHr, iskAll) = _statTracker.IskTokens(charName);
+            values[TextTemplate.IskToken] = isk;
+            values[TextTemplate.IskHrToken] = iskHr;
+            values[TextTemplate.IskAllToken] = iskAll;
+        }
+        return values;
+    }
+
     private void UpdateSessionTimers()
     {
         UpdatePlaytime();   // IDEAS P11: the existing one-second tick, no timer of its own
+        UpdateIskTokens();  // #134
         // Off: hide the timer, or the last time stays frozen on every thumbnail until a restart.
         bool show = _settings.Settings.ShowSessionTimer;
         foreach (var (_, thumb) in _thumbnails)
@@ -3308,6 +3356,7 @@ public sealed class ThumbnailManager : IDisposable
             if (!show) thumb.HideSessionTimer();
             else if (!string.IsNullOrEmpty(thumb.CharacterName)) thumb.UpdateSessionTimer(thumb.SessionDuration);
         }
+        LabelsTick?.Invoke();   // #134
     }
 
     private void UpdateFpsOverlays()

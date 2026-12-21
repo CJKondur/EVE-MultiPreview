@@ -1426,6 +1426,9 @@ public partial class SettingsWindow : Window
             "  per cycle and per hour.\n" +
             "◎ Rat — ISK per tick, per hour, and\n" +
             "  per session (bounty tracking).\n" +
+            "  ALL adds every character's session\n" +
+            "  ISK together; its switch is in the\n" +
+            "  new settings window only.\n" +
             "• NPC — Include NPC damage in DPS.\n\n" +
             "Enable per character by checking the\n" +
             "boxes in the character list above.\n\n" +
@@ -1663,6 +1666,14 @@ public partial class SettingsWindow : Window
             "  resize the popup\n" +
             "• 'Show label' overlays the crop name\n" +
             "  in the top-left of the popup\n\n" +
+            "Pieces In The Name\n" +
+            "────────────────────────────\n" +
+            "The name can hold {name}, {system},\n" +
+            "{label}, {timer}, {jumps}, {week},\n" +
+            "{isk}, {iskhr} and {iskall}. They are\n" +
+            "filled in every second, e.g.\n" +
+            "{system} · {iskhr}. A name without\n" +
+            "any shows as typed.\n\n" +
             "Persistence\n" +
             "────────────────────────────\n" +
             "Crops are saved per character per\n" +

@@ -1395,6 +1395,8 @@ public class ThumbnailWindow : Form
     /// <summary>IDEAS P10: the jump count for a text template's {jumps}.</summary>
     public void SetJumps(int count) => _textOverlay?.SetJumps(count);
     public void SetWeek(string? text) => _textOverlay?.SetWeek(text);
+    /// <summary>#134: the bounty ISK for a text template's {isk}, {iskhr} and {iskall}.</summary>
+    public void SetIsk(string? isk, string? iskHr, string? iskAll) => _textOverlay?.SetIsk(isk, iskHr, iskAll);
     public void UpdateProcessStats(string? text) => _textOverlay?.UpdateProcessStats(text);
     public void UpdateFpsStats(double fps, bool visible) => _textOverlay?.UpdateFpsStats(fps, visible);
     public void SetProcessStatsTextSize(double fontSize) => _textOverlay?.SetProcessStatsTextSize(fontSize);

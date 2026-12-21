@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Interop;
@@ -90,6 +91,14 @@ public partial class CropWindow : Window
         _textOverlay?.SetClientMark(ClientMarks.Text(mark));
     }
 
+    /// <summary>#134: what the name's tokens ({system}, {isk} ...) are filled from, for a character; CropManager hands in the
+    /// thumbnails' own values. Without it every token is empty.</summary>
+    public Func<string, IReadOnlyDictionary<string, string?>>? LabelValues { get; set; }
+
+    private static readonly IReadOnlyDictionary<string, string?> NoLabelValues = new Dictionary<string, string?>();
+
+    private string FilledName() => TextTemplate.Render(Definition.Name, LabelValues?.Invoke(CharacterName) ?? NoLabelValues);
+
     public void ApplyLabel()
     {
         if (Definition == null) return;
@@ -100,9 +109,26 @@ public partial class CropWindow : Window
         if (_textOverlay != null)
         {
             bool show = Definition.ShowLabel && !string.IsNullOrWhiteSpace(Definition.Name);
+            if (show && TextTemplate.HasToken(Definition.Name))
+            {
+                // #134: a name with a token ("{system} · {isk}") is filled in and drawn as it comes. A name with none takes the
+                // path below, exactly as before.
+                _textOverlay.SetTextOverlayVisible(true);
+                _textOverlay.ShowText(FilledName());
+                return;
+            }
             _textOverlay.UpdateCharacterName(show ? Definition.Name : string.Empty);
             _textOverlay.SetTextOverlayVisible(show);
         }
+    }
+
+    /// <summary>#134: the once-a-second look at a name with a token: it is filled in again from the current values and drawn only
+    /// when the text changed (the overlay compares). A name without a token is left alone.</summary>
+    public void RefreshLabel()
+    {
+        if (_textOverlay == null || Definition == null || !Definition.ShowLabel) return;
+        if (!TextTemplate.HasToken(Definition.Name)) return;
+        _textOverlay.ShowText(FilledName());
     }
 
     /// <summary>Apply font family + size + color used for the name label (mirrors ThumbnailWindow.SetTextStyle).</summary>

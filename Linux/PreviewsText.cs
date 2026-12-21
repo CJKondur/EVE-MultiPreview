@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Globalization;
+using EveMultiPreview.Models;
 using EveMultiPreview.Services;
 
 namespace EveMultiPreview.Linux;
@@ -14,7 +15,8 @@ public sealed partial class Previews
 
     /// <summary>What a template was filled from, and the text it gave: the text is rendered again only when one of these
     /// changed, so a tick with nothing new allocates nothing (the timer is kept as whole seconds, not as its text).</summary>
-    private readonly record struct TemplateInputs(string Template, string Name, string Label, string System, long TimerSecond, int Jumps, string Week);
+    private readonly record struct TemplateInputs(string Template, string Name, string Label, string System, long TimerSecond, int Jumps, string Week,
+        string Isk, string IskHr, string IskAll);
 
     private readonly Dictionary<uint, (TemplateInputs Inputs, string Text)> _templateTexts = new();
 
@@ -27,6 +29,7 @@ public sealed partial class Previews
         if (string.IsNullOrEmpty(template)) return look;
         var character = thumb.Client.Character;
         bool named = character.Length > 0;
+        var isk = named && _alerts != null ? _alerts.Stats.IskTokens(character) : (Isk: "", IskPerHour: "", IskAll: "");
         var inputs = new TemplateInputs(
             template,
             // {name}: empty while "Show character name" is off; a login screen keeps the word its thumbnail shows.
@@ -36,22 +39,60 @@ public sealed partial class Previews
             S.ShowSessionTimer ? (long)(DateTime.UtcNow - thumb.SessionStartUtc).TotalSeconds : -1,
             // {jumps} and {week}: none for a login screen (TextOverlayWindow.UpdateCharacterName clears them).
             named && _alerts != null ? _alerts.Jumps.CountOf(character) : -1,
-            named ? _weeks.GetValueOrDefault(character) ?? "" : "");
+            named ? _weeks.GetValueOrDefault(character) ?? "" : "",
+            // {isk}, {iskhr} and {iskall} (#134): none for a login screen.
+            isk.Isk, isk.IskPerHour, isk.IskAll);
         if (!_templateTexts.TryGetValue(thumb.Client.Window, out var cached) || cached.Inputs != inputs)
         {
-            var values = new Dictionary<string, string?>
-            {
-                [TextTemplate.NameToken] = inputs.Name,
-                [TextTemplate.LabelToken] = inputs.Label,
-                [TextTemplate.SystemToken] = inputs.System,
-                [TextTemplate.TimerToken] = inputs.TimerSecond < 0 ? null : TimeSpan.FromSeconds(inputs.TimerSecond).ToString(@"hh\:mm\:ss", CultureInfo.InvariantCulture),
-                [TextTemplate.JumpsToken] = inputs.Jumps < 0 ? null : inputs.Jumps.ToString(CultureInfo.InvariantCulture),
-                [TextTemplate.WeekToken] = inputs.Week,
-            };
-            cached = (inputs, TextTemplate.Render(template, values));
+            cached = (inputs, TextTemplate.Render(template, ValuesOf(inputs)));
             _templateTexts[thumb.Client.Window] = cached;
         }
         return look with { Label = cached.Text, ShowLabel = cached.Text.Length > 0 };
+    }
+
+    /// <summary>The template's tokens filled from what it was filled from (TextOverlayWindow.Compose).</summary>
+    private static Dictionary<string, string?> ValuesOf(TemplateInputs inputs) => new()
+    {
+        [TextTemplate.NameToken] = inputs.Name,
+        [TextTemplate.LabelToken] = inputs.Label,
+        [TextTemplate.SystemToken] = inputs.System,
+        [TextTemplate.TimerToken] = inputs.TimerSecond < 0 ? null : TimeSpan.FromSeconds(inputs.TimerSecond).ToString(@"hh\:mm\:ss", CultureInfo.InvariantCulture),
+        [TextTemplate.JumpsToken] = inputs.Jumps < 0 ? null : inputs.Jumps.ToString(CultureInfo.InvariantCulture),
+        [TextTemplate.WeekToken] = inputs.Week,
+        [TextTemplate.IskToken] = inputs.Isk,
+        [TextTemplate.IskHrToken] = inputs.IskHr,
+        [TextTemplate.IskAllToken] = inputs.IskAll,
+    };
+
+    /// <summary>#134: what a crop window's name template was last filled from, and the text it gave (the same cache as the
+    /// thumbnails': rendered again only when an input changed).</summary>
+    private readonly Dictionary<(uint Window, string Id), (TemplateInputs Inputs, string Text)> _cropTexts = new();
+
+    /// <summary>#134 (CropWindow.ApplyLabel / RefreshLabel: keep in sync): a crop window's name, with the tokens in it filled in from
+    /// its character's thumbnail values. A name with no token comes back as typed, exactly as before. A crop asks for what it names, so
+    /// {system} and {timer} do not follow the thumbnail's switches for them; {week} is empty while playtime is not counted.</summary>
+    private string CropLabelText(CropShown crop, CropDefinition def)
+    {
+        if (!TextTemplate.HasToken(def.Name)) return def.Name;
+        var key = (crop.Window.Client.Window, def.Id);
+        var character = crop.Character;
+        bool named = character.Length > 0;
+        var isk = named && _alerts != null ? _alerts.Stats.IskTokens(character) : (Isk: "", IskPerHour: "", IskAll: "");
+        var inputs = new TemplateInputs(
+            def.Name,
+            named ? StreamerMask.Name(StreamerKind.Character, character) : "",
+            named && S.ThumbnailAnnotations.TryGetValue(character, out var note) ? StreamerMask.Name(StreamerKind.Label, note) ?? "" : "",
+            named && _alerts?.SystemOf(character) is { Length: > 0 } sys ? StreamerMask.Name(StreamerKind.System, sys) ?? "" : "",
+            named && _thumbs.TryGetValue(crop.Window.Client.Window, out var thumb) ? (long)(DateTime.UtcNow - thumb.SessionStartUtc).TotalSeconds : -1,
+            named && _alerts != null ? _alerts.Jumps.CountOf(character) : -1,
+            named ? _weeks.GetValueOrDefault(character) ?? "" : "",
+            isk.Isk, isk.IskPerHour, isk.IskAll);
+        if (!_cropTexts.TryGetValue(key, out var cached) || cached.Inputs != inputs)
+        {
+            cached = (inputs, TextTemplate.Render(def.Name, ValuesOf(inputs)));
+            _cropTexts[key] = cached;
+        }
+        return cached.Text;
     }
 
     /// <summary>A template is set: the system and timer lines are part of the name line (Extras leaves them empty).</summary>
@@ -81,6 +122,8 @@ public sealed partial class Previews
     {
         if (_templateTexts.Count > _thumbs.Count)
             foreach (var gone in _templateTexts.Keys.Where(k => !_thumbs.ContainsKey(k)).ToList()) _templateTexts.Remove(gone);
+        if (_cropTexts.Count > _crops.Count)
+            foreach (var gone in _cropTexts.Keys.Where(k => !_crops.ContainsKey(k)).ToList()) _cropTexts.Remove(gone);
         if (!S.TrackPlaytime) { StopPlaytime(); return; }
         long now = Stopwatch.GetTimestamp();
         double elapsed = _playtimeStamp == 0 ? 0 : Stopwatch.GetElapsedTime(_playtimeStamp, now).TotalSeconds;

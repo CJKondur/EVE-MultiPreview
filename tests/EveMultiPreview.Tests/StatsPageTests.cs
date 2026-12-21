@@ -21,7 +21,7 @@ public class StatsPageTests : IDisposable
     [Fact]
     public void TwentyNumbers_WithTheBreakdown_AndWithoutIncludeNpc()
     {
-        Assert.Equal(20, StatsFields.Metrics.Count);
+        Assert.Equal(21, StatsFields.Metrics.Count);   // the 20 old boxes + the all-accounts ISK number (#134)
         Assert.Contains(StatsFields.Metrics, m => m.Bit == StatMetrics.DpsInByType);
         Assert.DoesNotContain(StatsFields.Metrics, m => m.Bit == StatMetrics.IncludeNpc);   // nothing reads it (IDEAS P32)
         Assert.Equal(StatMetrics.AllMetrics, StatsFields.Listed);

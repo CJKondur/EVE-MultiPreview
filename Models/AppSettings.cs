@@ -1229,11 +1229,14 @@ public enum StatMetrics : uint
     // Breakdown of incoming damage by damage type (issue #11)
     DpsInByType = 1u << 20,
 
+    // Ratting, all accounts (#134): the session ISK of every character together, and the ISK/hr they add up to
+    TipsAll = 1u << 21, // ALL = Total ISK/Session, all characters
+
     // Category masks (not stored on their own, used by the UI for group operations)
     DpsMask  = DpsOut | DpsIn | Tdi | Tdo | DpsInByType,
     LogiMask = Arps | Srps | Ctps | Taro | Tari | Tsro | Tsri,
     MineMask = Ompc | Omph | Gmpc | Gmph | Imph,
-    RatMask  = Tipt | Tiph | Tips,
+    RatMask  = Tipt | Tiph | Tips | TipsAll,
     AllMetrics = DpsMask | LogiMask | MineMask | RatMask,
 }
 
@@ -1308,6 +1311,7 @@ public static class StatMetricCatalog
         new(StatMetrics.Tipt, "TIPT", "Rat", "Total ISK/Tick"),
         new(StatMetrics.Tiph, "TIPH", "Rat", "Total ISK/Hour"),
         new(StatMetrics.Tips, "TIPS", "Rat", "Total ISK/Session"),
+        new(StatMetrics.TipsAll, "ALL", "Rat", "Total ISK/Session, all characters"),
     };
 }
 

@@ -255,6 +255,35 @@ public sealed class StatTrackerService
         return elapsed < 60 ? 0 : session / elapsed * 3600;
     }
 
+    /// <summary>Session bounty ISK of every character, summed (#134: the all-accounts number and {iskall}). A character that logged
+    /// off no longer counts (RemoveCharacter drops its tally).</summary>
+    public double GetAllBountySession()
+    {
+        double total = 0;
+        foreach (var stats in _stats.Values) total += stats.BountySession;
+        return total;
+    }
+
+    /// <summary>ISK per hour of every character, summed: what the per-character TIPH numbers add up to (#134).</summary>
+    public double GetAllBountyRate()
+    {
+        var now = DateTime.UtcNow;
+        double total = 0;
+        foreach (var stats in _stats.Values) total += BountyRate(stats.BountySession, stats.FirstBountyAt, now);
+        return total;
+    }
+
+    /// <summary>What a text template's {isk}, {iskhr} and {iskall} show for this character (#134), as the stats overlay writes
+    /// numbers (<see cref="FormatNumber"/>). Numbers only, so streamer mode has nothing to hide in them. A value of nothing yet
+    /// is "" so the template drops its separator, as for {week}.</summary>
+    public (string Isk, string IskPerHour, string IskAll) IskTokens(string character)
+    {
+        double session = _stats.TryGetValue(character, out var stats) ? stats.BountySession : 0;
+        return (Shown(session), Shown(GetBountyRate(character)), Shown(GetAllBountySession()));
+
+        static string Shown(double value) => value > 0 ? FormatNumber(value) : "";
+    }
+
     public double GetPeakVolley(string character)
     {
         if (!_stats.TryGetValue(character, out var stats)) return 0;
@@ -388,6 +417,12 @@ public sealed class StatTrackerService
             if ((metrics & StatMetrics.Tipt) != 0) col.Add($"TIPT:{FormatNumber(snap.LastBountyTick)}");
             if ((metrics & StatMetrics.Tiph) != 0) col.Add($"TIPH:{FormatNumber(snap.BountyRate)}");
             if ((metrics & StatMetrics.Tips) != 0) col.Add($"TIPS:{FormatNumber(snap.BountySession)}");
+            // #134: every character's session ISK together, and the ISK per hour they add up to.
+            if ((metrics & StatMetrics.TipsAll) != 0)
+            {
+                col.Add($"ALL:{FormatNumber(GetAllBountySession())}");
+                col.Add($"ALL/h:{FormatNumber(GetAllBountyRate())}");
+            }
             columns.Add(col);
         }
 
