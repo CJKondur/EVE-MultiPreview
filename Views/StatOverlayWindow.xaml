@@ -19,7 +19,7 @@
             BorderThickness="1"
             CornerRadius="4"
             Padding="6,3">
-        <StackPanel>
+        <StackPanel x:Name="TextPanel">
             <!-- Character name header (AHK: Segoe UI 9pt w700 #FAC57A) -->
             <TextBlock x:Name="CharNameLabel"
                        FontSize="9"

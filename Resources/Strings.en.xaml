@@ -1270,6 +1270,10 @@
     <sys:String x:Key="L.S.home.size.Desc">Width of every thumbnail; the height follows at 16:9. Drag a thumbnail's edge to size one on its own.</sys:String>
     <sys:String x:Key="L.S.home.opacity">Opacity</sys:String>
     <sys:String x:Key="L.S.home.opacity.Desc">Lower lets the game show through the thumbnails.</sys:String>
+    <sys:String x:Key="L.S.home.spawnDirection">Direction for new thumbnails</sys:String>
+    <sys:String x:Key="L.S.home.spawnDirection.Desc">Thumbnails with no saved place go down in a column or across in a row. Reset all positions follows it too.</sys:String>
+    <sys:String x:Key="L.S.Opt.SpawnVertical">Vertical</sys:String>
+    <sys:String x:Key="L.S.Opt.SpawnHorizontal">Horizontal</sys:String>
     <sys:String x:Key="L.S.home.monitor">Monitor for new thumbnails</sys:String>
     <sys:String x:Key="L.S.home.monitor.Desc">Where thumbnails appear before you move them.</sys:String>
     <sys:String x:Key="L.S.Monitor.Item">Monitor {0}: {1}×{2}</sys:String>
@@ -1299,7 +1303,7 @@
     <sys:String x:Key="L.Help.home.switching.Title">Switching clients</sys:String>
     <sys:String x:Key="L.Help.home.switching.Body">**Group keys** switch through one group's members, in its order: set them here or under Clients › Groups.&#x0A;**Next client** and **Previous client, all running clients** go through every running client. Hold a key to keep going. **Cycle order** sets the order they go in: the characters you list first, then any other running client.</sys:String>
     <sys:String x:Key="L.Help.home.thumbnails.Title">Thumbnails</sys:String>
-    <sys:String x:Key="L.Help.home.thumbnails.Body">**Thumbnail size** sets every thumbnail at once and keeps a 16:9 shape. Drag a thumbnail to move it, or drag its edge to size just that one.&#x0A;&#x0A;**Opacity** lets the game show through. More looks are under Thumbnails in all settings.</sys:String>
+    <sys:String x:Key="L.Help.home.thumbnails.Body">**Thumbnail size** sets every thumbnail at once and keeps a 16:9 shape. Drag a thumbnail to move it, or drag its edge to size just that one.&#x0A;&#x0A;**Opacity** lets the game show through. More looks are under Thumbnails in all settings.&#x0A;&#x0A;**Direction for new thumbnails** decides whether clients with no saved place line up down the screen or across it.</sys:String>
     <sys:String x:Key="L.Help.home.alerts.Title">Combat alerts</sys:String>
     <sys:String x:Key="L.Help.home.alerts.Body">MultiPreview reads EVE's chat and combat logs and flashes the thumbnail of the client that needs you. Turn on the events you care about. Every other event, colours and sounds are under Alerts in all settings.</sys:String>
     <sys:String x:Key="L.Help.home.quick.Title">Quick actions</sys:String>
@@ -1425,7 +1429,7 @@
     <sys:String x:Key="L.S.Layout.ResetConfirm">Put every thumbnail back in a column where new thumbnails appear, at the starting size? The places saved in this profile are cleared. You can undo it.</sys:String>
     <sys:String x:Key="L.Help.thumbs.layout.Intro">Where thumbnails appear and how they line up when you drag them, saved layouts you can put back in one click, and undo.</sys:String>
     <sys:String x:Key="L.Help.thumbs.layout.screens.Title">Screens and new thumbnails</sys:String>
-    <sys:String x:Key="L.Help.thumbs.layout.screens.Body">A thumbnail with no saved place appears on the **monitor for new thumbnails**, at the distance and size under **New thumbnails**.&#x0A;&#x0A;Press **Identify** to see which screen has which number: MultiPreview's numbers can differ from Windows' display numbers.&#x0A;&#x0A;MultiPreview puts such thumbnails in a column, **Gap between thumbnails** apart, and starts a new column at the bottom of the screen. **Reset all positions** lays every thumbnail out that way.</sys:String>
+    <sys:String x:Key="L.Help.thumbs.layout.screens.Body">A thumbnail with no saved place appears on the **monitor for new thumbnails**, at the distance and size under **New thumbnails**.&#x0A;&#x0A;Press **Identify** to see which screen has which number: MultiPreview's numbers can differ from Windows' display numbers.&#x0A;&#x0A;MultiPreview puts such thumbnails in a column, **Gap between thumbnails** apart, and starts a new column at the bottom of the screen. **Reset all positions** lays every thumbnail out that way.&#x0A;&#x0A;Choose rows instead with **Direction for new thumbnails** on Home; a new row then starts at the right edge of the screen.</sys:String>
     <sys:String x:Key="L.Help.thumbs.layout.lining.Title">Moving thumbnails</sys:String>
     <sys:String x:Key="L.Help.thumbs.layout.lining.Body">Hold the right mouse button on a thumbnail and drag to move it; hold Ctrl too to move them all.&#x0A;- **Snap to edges** lines a thumbnail up with its neighbours and the screen edge when you let go.&#x0A;- **Keep drags on one monitor** stops a thumbnail crossing to another screen.&#x0A;- **Lock thumbnail positions** stops all moving and resizing.</sys:String>
     <sys:String x:Key="L.Help.thumbs.layout.history.Title">Undo and reset</sys:String>
@@ -1780,7 +1784,7 @@
     <sys:String x:Key="L.S.Page.tools.stats.Desc">Live numbers next to each thumbnail: damage, repairs, mining and ISK.</sys:String>
     <sys:String x:Key="L.S.Sec.tools.stats.overlay">Overlay</sys:String>
     <sys:String x:Key="L.S.tools.stats.enabled">Show the stats overlay</sys:String>
-    <sys:String x:Key="L.S.tools.stats.enabled.Desc">A small window per character with the numbers chosen below. Drag it with the right mouse button.</sys:String>
+    <sys:String x:Key="L.S.tools.stats.enabled.Desc">A small window per character with the numbers chosen below. Drag it with the right mouse button; hold the left button too to resize it.</sys:String>
     <sys:String x:Key="L.S.tools.stats.hideOnLostFocus">Hide when you switch to another app</sys:String>
     <sys:String x:Key="L.S.tools.stats.hideOnLostFocus.Desc">Stats windows hide while neither EVE nor MultiPreview is in front.</sys:String>
     <sys:String x:Key="L.S.Sec.tools.stats.numbers">Numbers</sys:String>
@@ -1814,8 +1818,14 @@
     <sys:String x:Key="L.S.tools.stats.opacity.Desc">Lower lets the game behind show through.</sys:String>
     <sys:String x:Key="L.S.tools.stats.background">Background colour</sys:String>
     <sys:String x:Key="L.S.tools.stats.background.Desc">Behind the numbers.</sys:String>
+    <sys:String x:Key="L.S.tools.stats.bgOpacity">Background opacity</sys:String>
+    <sys:String x:Key="L.S.tools.stats.bgOpacity.Desc">How solid the background and its frame are. 0% leaves only the text, to lay the numbers over a thumbnail.</sys:String>
     <sys:String x:Key="L.S.tools.stats.textColor">Text colour</sys:String>
     <sys:String x:Key="L.S.tools.stats.textColor.Desc">The colour of the numbers. Colour-blind mode replaces it.</sys:String>
+    <sys:String x:Key="L.S.tools.stats.anchor">Text position</sys:String>
+    <sys:String x:Key="L.S.tools.stats.anchor.Desc">Where the text sits in the window.</sys:String>
+    <sys:String x:Key="L.S.tools.stats.showName">Show the character name</sys:String>
+    <sys:String x:Key="L.S.tools.stats.showName.Desc">The name above the numbers.</sys:String>
     <sys:String x:Key="L.S.Sec.tools.stats.logging">Logging</sys:String>
     <sys:String x:Key="L.S.tools.stats.csv">Save stats to CSV files</sys:String>
     <sys:String x:Key="L.S.tools.stats.csv.Desc">One file per character per day, for a spreadsheet.</sys:String>
@@ -1832,7 +1842,7 @@
     <sys:String x:Key="L.Help.tools.stats.numbers.Title">Choosing numbers</sys:String>
     <sys:String x:Key="L.Help.tools.stats.numbers.Body">The numbers here are for every character. A character can turn single numbers or whole groups on or off on its own page (Clients › Characters › the character). The short code in brackets is what the overlay writes.&#x0A;&#x0A;**Count NPC damage** decides whether hits from and on NPCs count in the damage numbers. It stays on unless you turn it off. On a game client that is not in English, a hit you deal to a target whose name cannot be read no longer counts toward ISK per hour (TIPH), which can read low there, and the damage of an attacker whose name cannot be read counts as player damage even with **Count NPC damage** off.&#x0A;&#x0A;**ISK this session, all characters (ALL)** adds up the session ISK of every character and the ISK per hour they make together, so you can see the total of all your accounts in one place. It writes two lines, ALL and ALL/h, in the Ratting column of every overlay that shows it. A character that logs off drops out of the total.</sys:String>
     <sys:String x:Key="L.Help.tools.stats.look.Title">Look</sys:String>
-    <sys:String x:Key="L.Help.tools.stats.look.Body">Text size, opacity and the two colours apply to every stats window. Colours can be typed as #RRGGBB or picked with the swatch.</sys:String>
+    <sys:String x:Key="L.Help.tools.stats.look.Body">Text size, opacity and the two colours apply to every stats window. Colours can be typed as #RRGGBB or picked with the swatch.&#x0A;&#x0A;To put the numbers on top of a thumbnail, set **Background opacity** to 0%, turn off **Show the character name**, pick a **Text position** and drag the window over the thumbnail. A stats window still catches the mouse with a clear background, so click a part of the thumbnail it doesn't cover to switch client.</sys:String>
     <sys:String x:Key="L.Help.tools.stats.logging.Title">Saving stats</sys:String>
     <sys:String x:Key="L.Help.tools.stats.logging.Body">With **Save stats to CSV files** on, MultiPreview writes one file per character per day into the log folder, for a spreadsheet. Files older than the keep time are deleted when MultiPreview starts; 0 days keeps every file. Turning logging on or off applies at once; a new keep time applies from the next start. **Session reports** in the tray menu reads these files back: a table of days for each character and a bar chart of one number. Active time is an estimate, and mined is in units, not m³.</sys:String>
     <!-- Character page › Choose numbers, Tools › Stats overlay › Per character (Plan 3c) -->

@@ -104,4 +104,61 @@ public class StatsPageTests : IDisposable
         Assert.Equal(ApplyScope.Save, Find("tools.stats.hideOnLostFocus").Apply);   // the focus sweep reads it
         Assert.Equal(ApplyScope.Thumbnails, Find("tools.stats.enabled").Apply);      // ReapplySettings opens and closes the windows
     }
+
+    /// <summary>#137: background opacity, text position and the name: older files keep the old look, and each is applied live.</summary>
+    [Fact]
+    public void LookOverAThumbnail_CardsStoreAndOlderFilesKeepTheOldLook()
+    {
+        var s = new AppSettings();
+        Assert.Equal(82, Find("tools.stats.bgOpacity").Get(s));
+        Find("tools.stats.bgOpacity").Set(s, 0.0);
+        Find("tools.stats.anchor").Set(s, "BottomRight");
+        Find("tools.stats.showName").Set(s, false);
+        Assert.Equal((0, "BottomRight", false), (s.StatOverlayBgOpacity, s.StatOverlayAnchor, s.StatOverlayShowName));
+        Assert.Equal("TopLeft", Find("tools.stats.anchor").Get(new AppSettings { StatOverlayAnchor = "nonsense" }));
+        foreach (var id in new[] { "tools.stats.bgOpacity", "tools.stats.anchor", "tools.stats.showName" })
+            Assert.Equal(ApplyScope.Thumbnails, Find(id).Apply);
+        NewKeys.OlderFileLoads("StatOverlayBgOpacity", x => x.StatOverlayBgOpacity, 208, x => x.StatOverlayBgOpacity = 0, 0);
+        NewKeys.OlderFileLoads("StatOverlayAnchor", x => x.StatOverlayAnchor, "TopLeft", x => x.StatOverlayAnchor = "Bottom", "Bottom");
+        NewKeys.OlderFileLoads("StatOverlayShowName", x => x.StatOverlayShowName, true, x => x.StatOverlayShowName = false, false);
+    }
+
+    /// <summary>#137: the old look is exact, and a clear background still leaves a pixel Windows gives the mouse to, however faint
+    /// the whole window is.</summary>
+    [Fact]
+    public void Background_KeepsTheOldLook_AndStaysGrabbableWhenClear()
+    {
+        Assert.Equal((0xD0, 0xFF), (StatsFields.BackgroundAlpha(208, 200), StatsFields.FrameAlpha(208)));
+        Assert.Equal((255, 255), (StatsFields.BackgroundAlpha(999, 255), StatsFields.FrameAlpha(999)));
+        Assert.Equal(0, StatsFields.FrameAlpha(0));
+        for (int opacity = 1; opacity <= 255; opacity++)
+            Assert.InRange(StatsFields.BackgroundAlpha(0, opacity) * opacity / 255.0, 1.0, 2.0);
+    }
+
+    [Fact]
+    public void Window_PlacesTheText_AndHidesTheName() => Sta.Run(() =>
+    {
+        var win = new EveMultiPreview.Views.StatOverlayWindow();
+        try
+        {
+            win.Initialize("Fixture One", "Stats", 0, 0);
+            var panel = (System.Windows.FrameworkElement)win.FindName("TextPanel");
+            var name = (System.Windows.FrameworkElement)win.FindName("CharNameLabel");
+            (System.Windows.HorizontalAlignment, System.Windows.VerticalAlignment, System.Windows.Visibility) Now(string anchor, bool show)
+            {
+                win.SetLayout(anchor, show);
+                return (panel.HorizontalAlignment, panel.VerticalAlignment, name.Visibility);
+            }
+            Assert.Equal((System.Windows.HorizontalAlignment.Left, System.Windows.VerticalAlignment.Top, System.Windows.Visibility.Visible), Now("TopLeft", true));
+            Assert.Equal((System.Windows.HorizontalAlignment.Center, System.Windows.VerticalAlignment.Top, System.Windows.Visibility.Visible), Now("Top", true));
+            Assert.Equal((System.Windows.HorizontalAlignment.Right, System.Windows.VerticalAlignment.Center, System.Windows.Visibility.Collapsed), Now("Right", false));
+            Assert.Equal((System.Windows.HorizontalAlignment.Center, System.Windows.VerticalAlignment.Center, System.Windows.Visibility.Collapsed), Now("Center", false));
+            Assert.Equal((System.Windows.HorizontalAlignment.Right, System.Windows.VerticalAlignment.Bottom, System.Windows.Visibility.Visible), Now("BottomRight", true));
+            var root = (System.Windows.Controls.Border)win.FindName("RootBorder");
+            win.SetBackground("#112233", 208, 200);
+            win.SetBackground("nonsense", 100, 200);   // unreadable: the colour stays, its strength still changes
+            Assert.Equal(System.Windows.Media.Color.FromArgb(100, 0x11, 0x22, 0x33), ((System.Windows.Media.SolidColorBrush)root.Background).Color);
+        }
+        finally { win.Close(); }
+    });
 }

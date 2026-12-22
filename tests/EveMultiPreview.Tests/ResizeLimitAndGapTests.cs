@@ -86,6 +86,39 @@ public class ResizeLimitAndGapTests
         Assert.Equal((20, 20 + 180), ThumbnailManager.FlowSlot(1, 20, 20, 280, 180, -5, 1040));         // a negative gap is 0
     }
 
+    /// <summary>Home › Direction for new thumbnails: columns by default, else rows that wrap at the work area's right edge.</summary>
+    [Fact]
+    public void DefaultSlot_GoesDown_OrAcrossWhenHorizontal()
+    {
+        var wa = new System.Drawing.Rectangle(1920, 100, 1000, 700);   // a second monitor
+        var s = new AppSettings();
+        Assert.Equal((1940, 120 + 188), ThumbnailManager.DefaultSlot(s, 1, wa, 280, 180));
+        Assert.Equal((1940 + 288, 120), ThumbnailManager.DefaultSlot(s, 3, wa, 280, 180));      // 3 fit in a column
+        s.ThumbnailStartHorizontal = true;
+        Assert.Equal((1940, 120), ThumbnailManager.DefaultSlot(s, 0, wa, 280, 180));
+        Assert.Equal((1940 + 288, 120), ThumbnailManager.DefaultSlot(s, 1, wa, 280, 180));
+        Assert.Equal((1940, 120 + 188), ThumbnailManager.DefaultSlot(s, 3, wa, 280, 180));      // 3 fit in a row
+    }
+
+    [Fact]
+    public void DirectionCard_IsOnHomeInSimpleMode_AndVerticalByDefault()
+    {
+        var d = Find("home.spawnDirection");
+        var s = new AppSettings();
+        Assert.True(d.Simple);
+        Assert.Equal("vertical", d.Get(s));
+        d.Set(s, "horizontal");
+        Assert.True(s.ThumbnailStartHorizontal);
+        Assert.Equal("horizontal", d.Get(s));
+        NewKeys.OlderFileLoads("ThumbnailStartHorizontal", x => x.ThumbnailStartHorizontal, false, x => x.ThumbnailStartHorizontal = true, true);
+    }
+
+    /// <summary>Applying settings again puts each thumbnail with no saved place back in its own slot, not all on the start place.</summary>
+    [Fact]
+    public void ReapplyingSettings_KeepsUnsavedThumbnailsApart() =>
+        Assert.Contains("DefaultSlot(s, thumb.DefaultSlotIndex, GetTargetMonitorWorkArea(s.PreferredMonitor), startW, startH)",
+            System.IO.File.ReadAllText(RepoPaths.File("Services", "ThumbnailManager.cs")));
+
     [Fact]
     public void FlowSlot_HoldsAHugeGapToTheCardsRange()
     {

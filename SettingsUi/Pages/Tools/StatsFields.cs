@@ -21,6 +21,15 @@ public static class StatsFields
     /// <summary>The old opacity slider's floor, 10 of 255, in percent (OpacityPercent).</summary>
     public const int OpacityMin = 4;
 
+    /// <summary>#137: the alpha a stats window's background is painted with (both apps). Never so low that the whole window's
+    /// opacity rounds it to nothing: Windows sends clicks on a fully clear pixel to the window behind, and a stats window
+    /// with a clear background could then only be dragged by the letters.</summary>
+    public static byte BackgroundAlpha(int background, int opacity) =>
+        (byte)Math.Clamp(Math.Max(background, (int)Math.Ceiling(255.0 / Math.Clamp(opacity, 1, 255))), 0, 255);
+
+    /// <summary>#137: the frame's alpha: solid at the old background (208) and above, fading out with it below.</summary>
+    public static byte FrameAlpha(int background) => (byte)Math.Clamp(background * 255 / 208, 0, 255);
+
     /// <summary>The four groups, with the character page's group switch labels and masks.</summary>
     public static IReadOnlyList<(string Id, string LabelKey, StatMetrics Mask)> Groups { get; } = new[]
     {

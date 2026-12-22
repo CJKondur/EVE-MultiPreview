@@ -75,6 +75,7 @@ public sealed class S7Tests
     {
         foreach (var id in new[] { "tools.stats.enabled", "tools.stats.hideOnLostFocus", "tools.stats.metrics", "tools.stats.countNpc",
                      "tools.stats.characterTable", "tools.stats.fontSize", "tools.stats.opacity", "tools.stats.background", "tools.stats.textColor",
+                     "tools.stats.bgOpacity", "tools.stats.anchor", "tools.stats.showName",
                      "tools.stats.csv", "tools.stats.logFolder", "tools.stats.noFolder", "tools.stats.keepDays", "tools.stats.keepZero",
                      "character.statsOff", "character.statsNote", "character.statsDamage", "character.statsLogi", "character.statsMining",
                      "character.statsRatting", "character.statsPicker" })

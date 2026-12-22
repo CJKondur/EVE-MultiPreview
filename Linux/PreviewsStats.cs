@@ -45,7 +45,8 @@ public sealed partial class Previews
         string waiting = LocalizationService.Str("L.Stats.Waiting", "Waiting for data...");
         foreach (var (character, window) in _statWindows)
         {
-            window.SetLook(S.StatOverlayFontSize, S.StatOverlayOpacity, S.StatOverlayBgColor, S.StatOverlayTextColor);
+            window.SetLook(S.StatOverlayFontSize, S.StatOverlayOpacity, S.StatOverlayBgColor, S.StatOverlayTextColor,
+                S.StatOverlayBgOpacity, S.StatOverlayAnchor, S.StatOverlayShowName);
             window.ShowName();
             string text;
             try { text = tracker.GetOverlayText(character, S.OverlayMetricsFor(character)); }
@@ -85,7 +86,8 @@ public sealed partial class Previews
             CanDrag = !S.LockPositions,
             PointerSource = _clients.Pointer,
         };
-        window.SetLook(S.StatOverlayFontSize, S.StatOverlayOpacity, S.StatOverlayBgColor, S.StatOverlayTextColor);
+        window.SetLook(S.StatOverlayFontSize, S.StatOverlayOpacity, S.StatOverlayBgColor, S.StatOverlayTextColor,
+                S.StatOverlayBgOpacity, S.StatOverlayAnchor, S.StatOverlayShowName);
         window.PositionAndSizeChanged += w =>
         {
             KeepStatPlace(w);

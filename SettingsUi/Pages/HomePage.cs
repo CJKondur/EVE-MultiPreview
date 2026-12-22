@@ -19,7 +19,7 @@ public static class HomePage
     {
         new HelpTopic(Id, "clients", new[] { "home.tiles" }),
         new HelpTopic(Id, "switching", new[] { "home.groupKeys", "home.next", "home.previous", "home.cycleOrder" }),
-        new HelpTopic(Id, "thumbnails", new[] { "home.size", "home.opacity", "home.monitor" }),
+        new HelpTopic(Id, "thumbnails", new[] { "home.size", "home.opacity", "home.monitor", "home.spawnDirection" }),
         new HelpTopic(Id, "alerts", new[] { "home.alertAttack", "home.alertScram", "home.alertDecloak", "home.alertFleet", "home.alertSound" }),
         new HelpTopic(Id, "quick", new[] { "home.quickActions", "home.startWithWindows", "home.showAllRow" }),
     };
@@ -90,6 +90,14 @@ public static class HomePage
                 Binds = new[] { "AppSettings.PreferredMonitor" },
                 Replaces = new[] { "CmbPreferredMonitor" },
             },
+            // ThumbnailManager.DefaultSlot: clients with no saved place, and Reset all positions.
+            Simple(Setting.Custom("home.spawnDirection", SettingKind.Choice,
+                s => s.ThumbnailStartHorizontal ? "horizontal" : "vertical",
+                (s, v) => s.ThumbnailStartHorizontal = v as string == "horizontal",
+                binds: new[] { "AppSettings.ThumbnailStartHorizontal" }, apply: ApplyScope.Thumbnails) with
+            {
+                Options = new[] { new ChoiceOption("vertical", "L.S.Opt.SpawnVertical"), new ChoiceOption("horizontal", "L.S.Opt.SpawnHorizontal") },
+            }),
         }),
         new SectionDef("home.alerts", new PageItem[]
         {

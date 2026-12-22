@@ -2316,7 +2316,7 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
 
     /// <summary>The character's saved place, else the next free spot of the column MultiPreview lays out for new clients
     /// (ThumbnailManager.CreateThumbnailForWindow): from the start location in the preferred monitor's work area (Home ›
-    /// Monitor; the primary's without one), a new column at the bottom of that area, ThumbnailGutter apart (FlowSlot). A
+    /// Monitor; the primary's without one), in columns or rows, ThumbnailGutter apart (DefaultSlot). A
     /// place on no screen at all is brought onto the primary one (EnsureOnScreen, issue #74). Before any MultiPreview window
     /// exists the screens come from a window that is never shown (AnyScreens); with no screen at all the start location is
     /// taken as it is.</summary>
@@ -2330,7 +2330,7 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
             var start = S.ThumbnailStartLocation;
             (w, h) = (Math.Max(1, (int)start.Width), Math.Max(1, (int)start.Height));
             var wa = AnyScreens != null ? TargetWorkArea(S.PreferredMonitor) : new System.Drawing.Rectangle(0, 0, int.MaxValue / 4, int.MaxValue / 4);
-            (x, y) = FlowSlot(_thumbs.Count, wa.Left + (int)start.X, wa.Top + (int)start.Y, w, h, S.ThumbnailGutter, wa.Bottom);
+            (x, y) = DefaultSlot(S, _thumbs.Count, wa, w, h);
         }
         (x, y) = EnsureOnScreen(x, y, w, h);
         return new PixelRect(x, y, w, h);

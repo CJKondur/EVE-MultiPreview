@@ -128,6 +128,10 @@ public class ConfigCompatibilityTests
         ("GamepadEnabled", "0"), ("GamepadBindings", "\"\""),
         // 3.1.3: Open range on Dotlan › at Jump Drive Calibration 5 in a file without it.
         ("DotlanJumpCalibration", "5"),
+        // Home › Direction for new thumbnails: columns, as always, in a file without it.
+        ("ThumbnailStartHorizontal", "0"),
+        // #137: the stats windows look as they always did in a file without these.
+        ("StatOverlayBgOpacity", "208"), ("StatOverlayAnchor", "\"TopLeft\""), ("StatOverlayShowName", "1"),
     };
 
     /// <summary>The keys added per profile, each one line of its "Thumbnail Settings", with the value a file without it loads.</summary>

@@ -125,11 +125,36 @@ public partial class StatOverlayWindow : Window
         Dispatcher.Invoke(() => Opacity = opacity / 255.0);
     }
 
-    public void SetBackgroundColor(string hex)
+    private System.Windows.Media.Color _background = System.Windows.Media.Color.FromRgb(0x1A, 0x1A, 0x2E);
+
+    /// <summary>The background's colour and how solid it is (#137), the frame fading with it; <paramref name="opacity"/> is the
+    /// whole window's (<see cref="SetOpacity"/>).</summary>
+    public void SetBackground(string hex, int background, int opacity)
     {
-        if (ParseOverlayColor(hex) is not { } color) return;   // unreadable: keep the current colour, as before
+        if (ParseOverlayColor(hex) is { } color) _background = color;   // unreadable: keep the current colour, as before
         Dispatcher.Invoke(() =>
-            RootBorder.Background = new SolidColorBrush(System.Windows.Media.Color.FromArgb(0xD0, color.R, color.G, color.B)));
+        {
+            RootBorder.Background = new SolidColorBrush(System.Windows.Media.Color.FromArgb(
+                SettingsUi.StatsFields.BackgroundAlpha(background, opacity), _background.R, _background.G, _background.B));
+            RootBorder.BorderBrush = new SolidColorBrush(System.Windows.Media.Color.FromArgb(
+                SettingsUi.StatsFields.FrameAlpha(background), 0x40, 0x80, 0xAA));
+        });
+    }
+
+    /// <summary>#137: where the text sits in the window (one of the nine anchors; an unknown one is top left), and whether the
+    /// character's name stands over the numbers. The numbers move as one block, so their columns stay lined up.</summary>
+    public void SetLayout(string anchor, bool showName)
+    {
+        anchor = SettingsUi.ThumbnailFields.Anchor(anchor);
+        Dispatcher.Invoke(() =>
+        {
+            var across = anchor.EndsWith("Left") ? System.Windows.HorizontalAlignment.Left
+                : anchor.EndsWith("Right") ? System.Windows.HorizontalAlignment.Right : System.Windows.HorizontalAlignment.Center;
+            TextPanel.HorizontalAlignment = CharNameLabel.HorizontalAlignment = StatLabel.HorizontalAlignment = across;
+            TextPanel.VerticalAlignment = anchor.StartsWith("Top") ? System.Windows.VerticalAlignment.Top
+                : anchor.StartsWith("Bottom") ? System.Windows.VerticalAlignment.Bottom : System.Windows.VerticalAlignment.Center;
+            CharNameLabel.Visibility = showName ? Visibility.Visible : Visibility.Collapsed;
+        });
     }
 
     public void SetTextColor(string hex)

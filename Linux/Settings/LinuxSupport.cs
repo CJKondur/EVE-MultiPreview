@@ -35,7 +35,7 @@ internal static class LinuxSupport
     {
         // ── Home ──
         ["home.simpleBanner"] = S, ["home.showAllRow"] = S, ["home.tiles"] = S, ["home.groupKeys"] = S,
-        ["home.next"] = S, ["home.previous"] = S, ["home.cycleOrder"] = S, /* Previews.Cycle */ ["home.size"] = S, ["home.opacity"] = S,
+        ["home.next"] = S, ["home.previous"] = S, ["home.cycleOrder"] = S, /* Previews.Cycle */ ["home.size"] = S, ["home.spawnDirection"] = S, /* Previews.DefaultSlot */ ["home.opacity"] = S,
         ["home.monitor"] = S,                 // PreferredMonitor: Previews.Place / TargetWorkArea (S6)
         ["home.alertAttack"] = S, ["home.alertScram"] = S, ["home.alertDecloak"] = S, ["home.alertFleet"] = S, ["home.alertSound"] = S,
         ["home.quickActions"] = S,            // Linux/Settings/MoreEditors.cs (S3b)
@@ -192,6 +192,7 @@ internal static class LinuxSupport
         // Linux/Settings/StatsEditors.cs) ──
         ["tools.stats.enabled"] = S, ["tools.stats.hideOnLostFocus"] = S, ["tools.stats.metrics"] = S, ["tools.stats.countNpc"] = S,
         ["tools.stats.characterTable"] = S, ["tools.stats.fontSize"] = S, ["tools.stats.opacity"] = S, ["tools.stats.background"] = S,
+        ["tools.stats.bgOpacity"] = S, ["tools.stats.anchor"] = S, ["tools.stats.showName"] = S,   // #137
         ["tools.stats.textColor"] = S, ["tools.stats.csv"] = S, ["tools.stats.logFolder"] = S, ["tools.stats.noFolder"] = S,
         ["tools.stats.keepDays"] = S, ["tools.stats.keepZero"] = S,
         // ── Tools › EVE settings ──

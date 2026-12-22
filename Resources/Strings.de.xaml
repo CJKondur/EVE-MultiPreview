@@ -1270,6 +1270,10 @@
     <sys:String x:Key="L.S.home.size.Desc">Breite jeder Vorschau; die Höhe folgt im Format 16:9. Zieh am Rand einer Vorschau, um nur sie anzupassen.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.home.opacity">Deckkraft</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.home.opacity.Desc">Niedriger lässt das Spiel durch die Vorschaubilder scheinen.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.home.spawnDirection">Richtung für neue Vorschaubilder</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.home.spawnDirection.Desc">Vorschaubilder ohne gespeicherten Platz stehen untereinander in einer Spalte oder nebeneinander in einer Reihe. Das Zurücksetzen aller Positionen richtet sich ebenfalls danach.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Opt.SpawnVertical">Vertikal</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Opt.SpawnHorizontal">Horizontal</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.home.monitor">Monitor für neue Vorschaubilder</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.home.monitor.Desc">Wo Vorschaubilder erscheinen, bevor du sie verschiebst.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Monitor.Item">Monitor {0}: {1}×{2}</sys:String> <!-- draft -->
@@ -1299,7 +1303,7 @@
     <sys:String x:Key="L.Help.home.switching.Title">Clients wechseln</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.home.switching.Body">**Gruppentasten** schalten durch die Mitglieder einer Gruppe, in deren Reihenfolge: Stelle sie hier oder unter Clients › Gruppen ein.&#x0A;**Nächster Client** und **Vorheriger Client, alle laufenden Clients** gehen durch alle laufenden Clients. Halte eine Taste, um weiterzuschalten. **Wechselreihenfolge** legt fest, in welcher Reihenfolge sie wechseln: zuerst die aufgeführten Charaktere, dann alle anderen laufenden Clients.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.home.thumbnails.Title">Vorschaubilder</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.home.thumbnails.Body">**Größe der Vorschau** stellt alle Vorschaubilder auf einmal ein und behält das Format 16:9. Zieh eine Vorschau, um sie zu verschieben, oder zieh an ihrem Rand, um nur sie anzupassen.&#x0A;&#x0A;**Deckkraft** lässt das Spiel durchscheinen. Mehr Optionen findest du unter Vorschaubilder in allen Einstellungen.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.home.thumbnails.Body">**Größe der Vorschau** stellt alle Vorschaubilder auf einmal ein und behält das Format 16:9. Zieh eine Vorschau, um sie zu verschieben, oder zieh an ihrem Rand, um nur sie anzupassen.&#x0A;&#x0A;**Deckkraft** lässt das Spiel durchscheinen. Mehr Optionen findest du unter Vorschaubilder in allen Einstellungen.&#x0A;&#x0A;**Richtung für neue Vorschaubilder** legt fest, ob Clients ohne gespeicherten Platz untereinander oder nebeneinander angeordnet werden.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.home.alerts.Title">Kampfwarnungen</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.home.alerts.Body">MultiPreview liest die Chat- und Kampfprotokolle von EVE und lässt die Vorschau des Clients blinken, der dich braucht. Schalte die Ereignisse ein, die dir wichtig sind. Alle anderen Ereignisse, Farben und Töne findest du unter Warnungen in allen Einstellungen.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.home.quick.Title">Schnellaktionen</sys:String> <!-- draft -->
@@ -1425,7 +1429,7 @@
     <sys:String x:Key="L.S.Layout.ResetConfirm">Alle Vorschaubilder in einer Spalte dorthin zurücksetzen, wo neue Vorschaubilder erscheinen, in der Startgröße? Die in diesem Profil gespeicherten Plätze werden gelöscht. Du kannst es rückgängig machen.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.layout.Intro">Wo Vorschaubilder erscheinen und wie sie sich beim Ziehen ausrichten, gespeicherte Layouts, die du mit einem Klick wiederherstellst, und Rückgängig.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.layout.screens.Title">Bildschirme und neue Vorschaubilder</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.thumbs.layout.screens.Body">Ein Vorschaubild ohne gespeicherten Platz erscheint auf dem **Monitor für neue Vorschaubilder**, im Abstand und in der Größe unter **Neue Vorschaubilder**.&#x0A;&#x0A;Mit **Identifizieren** siehst du, welcher Bildschirm welche Nummer hat: Die Nummern von MultiPreview können von den Windows-Anzeigenummern abweichen.&#x0A;&#x0A;MultiPreview stellt solche Vorschaubilder in eine Spalte, im Abstand von **Abstand zwischen Vorschaubildern**, und beginnt am unteren Bildschirmrand eine neue Spalte. **Alle Positionen zurücksetzen** ordnet alle Vorschaubilder so an.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.thumbs.layout.screens.Body">Ein Vorschaubild ohne gespeicherten Platz erscheint auf dem **Monitor für neue Vorschaubilder**, im Abstand und in der Größe unter **Neue Vorschaubilder**.&#x0A;&#x0A;Mit **Identifizieren** siehst du, welcher Bildschirm welche Nummer hat: Die Nummern von MultiPreview können von den Windows-Anzeigenummern abweichen.&#x0A;&#x0A;MultiPreview stellt solche Vorschaubilder in eine Spalte, im Abstand von **Abstand zwischen Vorschaubildern**, und beginnt am unteren Bildschirmrand eine neue Spalte. **Alle Positionen zurücksetzen** ordnet alle Vorschaubilder so an.&#x0A;&#x0A;Reihen statt Spalten wählst du auf der Startseite mit **Richtung für neue Vorschaubilder**; eine neue Reihe beginnt dann am rechten Bildschirmrand.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.layout.lining.Title">Vorschaubilder verschieben</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.layout.lining.Body">Halte die rechte Maustaste auf einem Vorschaubild und ziehe, um es zu verschieben; halte zusätzlich Strg, um alle zu verschieben.&#x0A;- **An Kanten einrasten** richtet ein Vorschaubild beim Loslassen an seinen Nachbarn und am Bildschirmrand aus.&#x0A;- **Ziehen auf einem Monitor halten** verhindert, dass ein Vorschaubild auf einen anderen Bildschirm wechselt.&#x0A;- **Positionen der Vorschaubilder sperren** verhindert jedes Verschieben und Skalieren.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.layout.history.Title">Rückgängig und Zurücksetzen</sys:String> <!-- draft -->
@@ -1780,7 +1784,7 @@
     <sys:String x:Key="L.S.Page.tools.stats.Desc">Live-Werte neben jeder Vorschau: Schaden, Reparaturen, Bergbau und ISK.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.tools.stats.overlay">Overlay</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.enabled">Statistik-Overlay anzeigen</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.tools.stats.enabled.Desc">Ein kleines Fenster pro Charakter mit den unten gewählten Werten. Mit der rechten Maustaste verschieben.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.enabled.Desc">Ein kleines Fenster pro Charakter mit den unten gewählten Werten. Mit der rechten Maustaste verschieben; zusätzlich die linke Taste halten, um die Größe zu ändern.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.hideOnLostFocus">Beim Wechsel zu einer anderen App ausblenden</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.hideOnLostFocus.Desc">Die Statistikfenster werden ausgeblendet, solange weder EVE noch MultiPreview im Vordergrund ist.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.tools.stats.numbers">Werte</sys:String> <!-- draft -->
@@ -1814,8 +1818,14 @@
     <sys:String x:Key="L.S.tools.stats.opacity.Desc">Niedriger lässt das Spiel dahinter durchscheinen.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.background">Hintergrundfarbe</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.background.Desc">Hinter den Werten.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.bgOpacity">Deckkraft des Hintergrunds</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.bgOpacity.Desc">Wie deckend der Hintergrund und sein Rahmen sind. Bei 0 % bleibt nur der Text, um die Werte über eine Vorschau zu legen.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.textColor">Textfarbe</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.textColor.Desc">Die Farbe der Werte. Der Farbenblind-Modus ersetzt sie.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.anchor">Textposition</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.anchor.Desc">Wo der Text im Fenster steht.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.showName">Charakternamen anzeigen</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.showName.Desc">Der Name über den Werten.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.tools.stats.logging">Protokollierung</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.csv">Statistik in CSV-Dateien speichern</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.csv.Desc">Eine Datei pro Charakter und Tag, für eine Tabellenkalkulation.</sys:String> <!-- draft -->
@@ -1832,7 +1842,7 @@
     <sys:String x:Key="L.Help.tools.stats.numbers.Title">Werte auswählen</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.tools.stats.numbers.Body">Die Werte hier gelten für jeden Charakter. Ein Charakter kann einzelne Werte oder ganze Gruppen auf seiner eigenen Seite (Clients › Charaktere › der Charakter) ein- oder ausschalten. Das Kürzel in Klammern ist das, was das Overlay schreibt.&#x0A;&#x0A;**NPC-Schaden zählen** legt fest, ob Treffer von und auf NPCs in den Schadenswerten zählen. Bleibt an, solange du es nicht ausschaltest. Ist das Spiel nicht auf Englisch, zählt ein Treffer von dir auf ein Ziel, dessen Name nicht lesbar ist, nicht mehr zu ISK pro Stunde (TIPH), das dort niedrig ausfallen kann; und der Schaden eines Angreifers, dessen Name nicht lesbar ist, zählt als Spielerschaden, auch wenn **NPC-Schaden zählen** aus ist.&#x0A;&#x0A;**ISK in dieser Sitzung, alle Charaktere (ALL)** addiert die ISK dieser Sitzung aller Charaktere und die ISK pro Stunde, die sie zusammen machen, sodass du die Summe aller deiner Accounts an einer Stelle siehst. Es schreibt zwei Zeilen, ALL und ALL/h, in die Ratting-Spalte jedes Overlays, das es zeigt. Ein Charakter, der sich abmeldet, fällt aus der Summe.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.tools.stats.look.Title">Aussehen</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.tools.stats.look.Body">Textgröße, Deckkraft und die beiden Farben gelten für alle Statistikfenster. Farben können als #RRGGBB eingegeben oder per Farbfeld gewählt werden.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.tools.stats.look.Body">Textgröße, Deckkraft und die beiden Farben gelten für alle Statistikfenster. Farben können als #RRGGBB eingegeben oder per Farbfeld gewählt werden.&#x0A;&#x0A;Um die Werte auf eine Vorschau zu legen, stelle **Deckkraft des Hintergrunds** auf 0 %, schalte **Charakternamen anzeigen** aus, wähle eine **Textposition** und ziehe das Fenster über die Vorschau. Auch mit durchsichtigem Hintergrund fängt ein Statistikfenster die Maus ab: Klicke zum Wechseln des Clients auf eine Stelle der Vorschau, die es nicht verdeckt.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.tools.stats.logging.Title">Statistik speichern</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.tools.stats.logging.Body">Mit **Statistik in CSV-Dateien speichern** schreibt MultiPreview pro Charakter und Tag eine Datei in den Protokollordner, für eine Tabellenkalkulation. Dateien, die älter als die Aufbewahrungszeit sind, werden beim Start von MultiPreview gelöscht; 0 Tage behält alle Dateien. Das Ein- und Ausschalten der Protokollierung gilt sofort, eine neue Aufbewahrungszeit ab dem nächsten Start. **Sitzungsberichte** im Tray-Menü liest diese Dateien wieder ein: eine Tabelle der Tage für jeden Charakter und ein Balkendiagramm einer Zahl. Die aktive Zeit ist eine Schätzung, und Abgebautes zählt in Einheiten, nicht in m³.</sys:String> <!-- draft -->
     <!-- Character page › Choose numbers, Tools › Stats overlay › Per character (Plan 3c) -->

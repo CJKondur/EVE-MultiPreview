@@ -23,6 +23,8 @@ public sealed class StatsWindow : Window
 
     private readonly Border _root;
     private readonly TextBlock _header, _numbers;
+    private readonly StackPanel _panel;
+    private Color _background = Color.FromRgb(0x1A, 0x1A, 0x2E);
     private string _style = "";
     private Gesture _mode = Gesture.None;
 
@@ -64,9 +66,9 @@ public sealed class StatsWindow : Window
         // The Windows window: the header in 9 pt bold #FAC57A, the numbers in a monospace font at the chosen size.
         _header = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(0xFA, 0xC5, 0x7A)), FontWeight = FontWeight.Bold };
         _numbers = new TextBlock { Text = "0", FontFamily = new FontFamily("Consolas, DejaVu Sans Mono, Liberation Mono, monospace"), FontWeight = FontWeight.SemiBold };
-        var panel = new StackPanel();
-        panel.Children.Add(_header);
-        panel.Children.Add(_numbers);
+        _panel = new StackPanel();
+        _panel.Children.Add(_header);
+        _panel.Children.Add(_numbers);
         _root = new Border
         {
             BorderBrush = new SolidColorBrush(Color.FromRgb(0x40, 0x80, 0xAA)),
@@ -74,7 +76,7 @@ public sealed class StatsWindow : Window
             CornerRadius = new CornerRadius(4),
             Padding = new Thickness(6, 3),
             ClipToBounds = true,
-            Child = panel,
+            Child = _panel,
         };
         Content = _root;
         ShowName();
@@ -100,18 +102,27 @@ public sealed class StatsWindow : Window
     public string Numbers => _numbers.Text ?? "";
 
     /// <summary>The look of every stats window (Tools › Stats overlay › Look). The same values again do nothing.</summary>
-    public void SetLook(int fontSize, int opacity, string background, string text)
+    public void SetLook(int fontSize, int opacity, string background, string text, int backgroundOpacity, string anchor, bool showName)
     {
-        var style = $"{fontSize}|{opacity}|{background}|{text}";
+        var style = $"{fontSize}|{opacity}|{background}|{text}|{backgroundOpacity}|{anchor}|{showName}";
         if (style == _style) return;
         _style = style;
         double dip = fontSize * (96.0 / 72.0);
         _numbers.FontSize = dip;
         _header.FontSize = dip + 96.0 / 72.0;   // the header one point larger (Windows: Segoe UI 9 pt over Consolas 8 pt)
         Opacity = Math.Clamp(opacity, 0, 255) / 255.0;
-        // An unreadable colour keeps the one before, as on Windows; the background is always 0xD0 opaque.
-        if (Views.StatOverlayWindow.ParseOverlayColor(background) is { } bg) _root.Background = new SolidColorBrush(Color.FromArgb(0xD0, bg.R, bg.G, bg.B));
-        else _root.Background ??= new SolidColorBrush(Color.FromArgb(0xD0, 0x1A, 0x1A, 0x2E));
+        // An unreadable colour keeps the one before, as on Windows.
+        if (Views.StatOverlayWindow.ParseOverlayColor(background) is { } bg) _background = Color.FromRgb(bg.R, bg.G, bg.B);
+        // #137 (StatOverlayWindow.SetBackground / SetLayout: keep in sync): how solid the background and its frame are, where the
+        // text sits, and the name over the numbers.
+        _root.Background = new SolidColorBrush(Color.FromArgb(SettingsUi.StatsFields.BackgroundAlpha(backgroundOpacity, opacity), _background.R, _background.G, _background.B));
+        _root.BorderBrush = new SolidColorBrush(Color.FromArgb(SettingsUi.StatsFields.FrameAlpha(backgroundOpacity), 0x40, 0x80, 0xAA));
+        anchor = SettingsUi.ThumbnailFields.Anchor(anchor);
+        _panel.HorizontalAlignment = _header.HorizontalAlignment = _numbers.HorizontalAlignment =
+            anchor.EndsWith("Left") ? HorizontalAlignment.Left : anchor.EndsWith("Right") ? HorizontalAlignment.Right : HorizontalAlignment.Center;
+        _panel.VerticalAlignment =
+            anchor.StartsWith("Top") ? VerticalAlignment.Top : anchor.StartsWith("Bottom") ? VerticalAlignment.Bottom : VerticalAlignment.Center;
+        _header.IsVisible = showName;
         if (Views.StatOverlayWindow.ParseOverlayColor(text) is { } fg) _numbers.Foreground = new SolidColorBrush(Color.FromArgb(fg.A, fg.R, fg.G, fg.B));
         else _numbers.Foreground ??= new SolidColorBrush(Color.FromRgb(0x00, 0xFF, 0x88));
     }

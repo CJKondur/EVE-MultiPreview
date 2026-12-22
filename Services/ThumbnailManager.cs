@@ -605,16 +605,14 @@ public sealed class ThumbnailManager : IDisposable
             int width = (int)s.ThumbnailStartLocation.Width;
             int height = (int)s.ThumbnailStartLocation.Height;
             var workArea = GetTargetMonitorWorkArea(s.PreferredMonitor);
-            int startX = workArea.Left + (int)s.ThumbnailStartLocation.X;
-            int startY = workArea.Top + (int)s.ThumbnailStartLocation.Y;
 
-            // Same flow-layout as CreateThumbnailForWindow: stack vertically, wrap
-            // to a new column at the screen edge, ThumbnailGutter apart (IDEAS P27).
+            // Same flow-layout as CreateThumbnailForWindow (DefaultSlot), ThumbnailGutter apart (IDEAS P27).
             int index = 0;
             foreach (var (_, thumb) in _thumbnails)
             {
-                var (x, y) = FlowSlot(index, startX, startY, width, height, s.ThumbnailGutter, workArea.Bottom);
+                var (x, y) = DefaultSlot(s, index, workArea, width, height);
                 (x, y) = EnsureOnScreen(x, y, width, height);
+                thumb.DefaultSlotIndex = index;
                 thumb.Resize(width, height);
                 thumb.MoveTo(x, y);
                 index++;
@@ -898,11 +896,8 @@ public sealed class ThumbnailManager : IDisposable
             // primary. (For the primary monitor work-area Left/Top are 0, so this is
             // a no-op there — no regression for single-monitor users.)
             var workArea = GetTargetMonitorWorkArea(s.PreferredMonitor);
-            x = workArea.Left + (int)s.ThumbnailStartLocation.X;
-            y = workArea.Top + (int)s.ThumbnailStartLocation.Y;
-
-            // Flow-layout: stack vertically, wrap to new column at screen edge, ThumbnailGutter apart (IDEAS P27)
-            (x, y) = FlowSlot(_thumbnails.Count, x, y, width, height, s.ThumbnailGutter, workArea.Bottom);
+            // Flow-layout: down in columns or across in rows, wrapped at the screen edge, ThumbnailGutter apart (IDEAS P27)
+            (x, y) = DefaultSlot(s, _thumbnails.Count, workArea, width, height);
         }
 
         // Never create a thumbnail fully off-screen (issue #74) — whether from the
@@ -911,7 +906,7 @@ public sealed class ThumbnailManager : IDisposable
 
         PerfLog($"Settings lookup: {sw.ElapsedMilliseconds}ms");
 
-        var thumbWindow = new ThumbnailWindow();
+        var thumbWindow = new ThumbnailWindow { DefaultSlotIndex = _thumbnails.Count };
         PerfLog($"ThumbnailWindow ctor: {sw.ElapsedMilliseconds}ms");
 
         thumbWindow.Initialize(window.Hwnd, window.CharacterName, width, height, x, y);
@@ -1246,6 +1241,16 @@ public sealed class ThumbnailManager : IDisposable
         return (startX + index / maxPerCol * (width + gap), startY + index % maxPerCol * (height + gap));
     }
 
+    /// <summary>The index-th default place on a work area, from the start place: down in columns (<see cref="FlowSlot"/>), or
+    /// across in rows with a new row at the right edge when the player picked Horizontal on Home.</summary>
+    public static (int X, int Y) DefaultSlot(AppSettings s, int index, System.Drawing.Rectangle workArea, int width, int height)
+    {
+        int startX = workArea.Left + (int)s.ThumbnailStartLocation.X, startY = workArea.Top + (int)s.ThumbnailStartLocation.Y;
+        if (!s.ThumbnailStartHorizontal) return FlowSlot(index, startX, startY, width, height, s.ThumbnailGutter, workArea.Bottom);
+        var (y, x) = FlowSlot(index, startY, startX, height, width, s.ThumbnailGutter, workArea.Right);   // the same walk with the axes swapped
+        return (x, y);
+    }
+
     /// <summary>Shows the character's "Replace thumbnail" crop in its thumbnail, or the whole client when it has none (PR #117).</summary>
     private void ApplyThumbnailCrop(ThumbnailWindow thumb) =>
         thumb.SetSourceCrop(SettingsUi.CropEdits.ThumbnailCrop(_settings.Settings, thumb.CharacterName));
@@ -1555,11 +1560,13 @@ public sealed class ThumbnailManager : IDisposable
                     else
                     {
                         // Apply layout defaults instantly to thumbnails that have never
-                        // been manually moved — on the preferred monitor (issue #70).
-                        var wa = GetTargetMonitorWorkArea(s.PreferredMonitor);
-                        thumb.MoveTo(wa.Left + (int)s.ThumbnailStartLocation.X,
-                                     wa.Top + (int)s.ThumbnailStartLocation.Y);
-                        thumb.Resize((int)s.ThumbnailStartLocation.Width, (int)s.ThumbnailStartLocation.Height);
+                        // been manually moved — on the preferred monitor (issue #70), each in its
+                        // own slot (they used to land on top of each other at the start place).
+                        int startW = (int)s.ThumbnailStartLocation.Width, startH = (int)s.ThumbnailStartLocation.Height;
+                        var (slotX, slotY) = DefaultSlot(s, thumb.DefaultSlotIndex, GetTargetMonitorWorkArea(s.PreferredMonitor), startW, startH);
+                        (slotX, slotY) = EnsureOnScreen(slotX, slotY, startW, startH);
+                        thumb.MoveTo(slotX, slotY);
+                        thumb.Resize(startW, startH);
                     }
                 }
 
@@ -1641,7 +1648,8 @@ public sealed class ThumbnailManager : IDisposable
             {
                 statWin.SetFontSize(s.StatOverlayFontSize);
                 statWin.SetOpacity((byte)s.StatOverlayOpacity);
-                statWin.SetBackgroundColor(s.StatOverlayBgColor);
+                statWin.SetBackground(s.StatOverlayBgColor, s.StatOverlayBgOpacity, s.StatOverlayOpacity);
+                statWin.SetLayout(s.StatOverlayAnchor, s.StatOverlayShowName);
                 statWin.SetTextColor(s.StatOverlayTextColor);
                 statWin.Topmost = s.ShowThumbnailsAlwaysOnTop;
                 statWin.LockPositions = s.LockPositions;
@@ -5696,7 +5704,8 @@ public sealed class ThumbnailManager : IDisposable
             statWin.Initialize(charName, "Stats", sx, sy);
             statWin.SetFontSize(_settings.Settings.StatOverlayFontSize);
             statWin.SetOpacity((byte)_settings.Settings.StatOverlayOpacity);
-            statWin.SetBackgroundColor(_settings.Settings.StatOverlayBgColor);
+            statWin.SetBackground(_settings.Settings.StatOverlayBgColor, _settings.Settings.StatOverlayBgOpacity, _settings.Settings.StatOverlayOpacity);
+            statWin.SetLayout(_settings.Settings.StatOverlayAnchor, _settings.Settings.StatOverlayShowName);
             statWin.SetTextColor(_settings.Settings.StatOverlayTextColor);
 
             // Load saved size if available

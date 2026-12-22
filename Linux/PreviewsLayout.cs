@@ -64,7 +64,7 @@ public sealed partial class Previews
         int index = 0;
         foreach (var thumb in _thumbs.Values)
         {
-            var (x, y) = FlowSlot(index, wa.Left + (int)S.ThumbnailStartLocation.X, wa.Top + (int)S.ThumbnailStartLocation.Y, width, height, S.ThumbnailGutter, wa.Bottom);
+            var (x, y) = DefaultSlot(S, index, wa, width, height);
             (x, y) = EnsureOnScreen(x, y, width, height);
             thumb.PlaceAt(x, y, Math.Max(1, width), Math.Max(1, height));
             index++;
@@ -78,6 +78,15 @@ public sealed partial class Previews
         int gap = Math.Clamp(gutter, 0, 200);
         int perColumn = Math.Max(1, (bottom - startY) / Math.Max(1, height + gap));
         return (startX + index / perColumn * (width + gap), startY + index % perColumn * (height + gap));
+    }
+
+    /// <summary>Copy of ThumbnailManager.DefaultSlot (a WPF file) — keep in sync: down in columns, or across in rows.</summary>
+    public static (int X, int Y) DefaultSlot(AppSettings s, int index, Rectangle workArea, int width, int height)
+    {
+        int startX = workArea.Left + (int)s.ThumbnailStartLocation.X, startY = workArea.Top + (int)s.ThumbnailStartLocation.Y;
+        if (!s.ThumbnailStartHorizontal) return FlowSlot(index, startX, startY, width, height, s.ThumbnailGutter, workArea.Bottom);
+        var (y, x) = FlowSlot(index, startY, startX, height, width, s.ThumbnailGutter, workArea.Right);   // the same walk with the axes swapped
+        return (x, y);
     }
 
     // ── Layout undo / redo ──

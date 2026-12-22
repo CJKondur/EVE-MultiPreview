@@ -23,6 +23,8 @@ public class AppSettings
     // The gap between thumbnails MultiPreview places itself: new clients with no saved place and Reset positions
     // (ThumbnailManager.FlowSlot, IDEAS P27). Drag snapping is flush.
     public int ThumbnailGutter { get; set; } = 8;
+    /// <summary>Those thumbnails go across in rows instead of down in columns (Home; ThumbnailManager.DefaultSlot).</summary>
+    public bool ThumbnailStartHorizontal { get; set; } = false;
     // When on, dragging a thumbnail keeps it on the monitor it started on (Ctrl is
     // already taken by drag-all, so this is a setting rather than a modifier).
     public bool ConfineDragsToMonitor { get; set; } = false;
@@ -529,6 +531,12 @@ public class AppSettings
     public int StatOverlayOpacity { get; set; } = 200;
     public string StatOverlayBgColor { get; set; } = "#1a1a2e";
     public string StatOverlayTextColor { get; set; } = "#00FF88";
+    /// <summary>#137: how solid the background behind the numbers is, 0-255 (0 = only the text shows); 208 is what it always was.</summary>
+    public int StatOverlayBgOpacity { get; set; } = 208;
+    /// <summary>#137: where the text sits in a stats window, one of the 9 anchors, like CycleExclusionBadgePosition.</summary>
+    public string StatOverlayAnchor { get; set; } = "TopLeft";
+    /// <summary>#137: the character's name over the numbers.</summary>
+    public bool StatOverlayShowName { get; set; } = true;
     public bool StatLoggingEnabled { get; set; } = false;
     public string StatLogDirectory { get; set; } = "";
     public int StatLogRetentionDays { get; set; } = 30;

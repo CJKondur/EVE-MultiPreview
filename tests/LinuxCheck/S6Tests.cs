@@ -63,6 +63,18 @@ public sealed class S6Tests
     [InlineData(4, 10 + 210, 20)]   // the column is full at 4 (bottom 460): the next column, 200 wide + 10 gap
     public void FlowSlotWrapsAtTheBottomOfTheWorkArea(int index, int x, int y) =>
         Assert.Equal((x, y), Previews.FlowSlot(index, 10, 20, 200, 100, 10, 460));
+
+    [Fact]
+    public void DefaultSlotGoesAcrossWhenHorizontal()
+    {
+        var s = new EveMultiPreview.Models.AppSettings { ThumbnailStartHorizontal = true };
+        var wa = new System.Drawing.Rectangle(1920, 100, 1000, 700);
+        Assert.Equal((1940 + 288, 120), Previews.DefaultSlot(s, 1, wa, 280, 180));
+        Assert.Equal((1940, 120 + 188), Previews.DefaultSlot(s, 3, wa, 280, 180));
+        s.ThumbnailStartHorizontal = false;
+        Assert.Equal((1940, 120 + 188), Previews.DefaultSlot(s, 1, wa, 280, 180));
+    }
+
     [Fact]
     public void LoginScreenCardsAreSupported()
     {

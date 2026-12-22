@@ -1288,6 +1288,10 @@
     <sys:String x:Key="L.S.home.size.Desc">每个缩略图的宽度；高度按 16:9 自动调整。拖动某个缩略图的边缘可单独调整它的大小。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.home.opacity">不透明度</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.home.opacity.Desc">数值越低，游戏画面越能透过缩略图显示出来。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.home.spawnDirection">新缩略图的排列方向</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.home.spawnDirection.Desc">没有保存位置的缩略图向下排成一列或向右排成一行。重置所有位置时也按此方向排列。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Opt.SpawnVertical">垂直</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Opt.SpawnHorizontal">水平</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.home.monitor">新缩略图所在的显示器</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.home.monitor.Desc">缩略图在你移动它们之前出现的位置。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Monitor.Item">显示器 {0}：{1}×{2}</sys:String> <!-- draft -->
@@ -1317,7 +1321,7 @@
     <sys:String x:Key="L.Help.home.switching.Title">切换客户端</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.home.switching.Body">**分组按键** 会按分组自己的顺序在该组成员之间切换：可在此处设置，也可在 客户端 › 分组 中设置。&#x0A;**下一个客户端** 和 **上一个客户端，所有正在运行的客户端** 会遍历所有正在运行的客户端。按住按键可持续切换。**切换顺序** 决定切换的先后：先是列表中的角色，然后是其他正在运行的客户端。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.home.thumbnails.Title">缩略图</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.home.thumbnails.Body">**缩略图大小** 一次设置所有缩略图并保持 16:9 比例。拖动缩略图可移动它，拖动其边缘可单独调整它的大小。&#x0A;&#x0A;**不透明度** 让游戏画面透出来。更多外观选项在所有设置的“缩略图”下。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.home.thumbnails.Body">**缩略图大小** 一次设置所有缩略图并保持 16:9 比例。拖动缩略图可移动它，拖动其边缘可单独调整它的大小。&#x0A;&#x0A;**不透明度** 让游戏画面透出来。更多外观选项在所有设置的“缩略图”下。&#x0A;&#x0A;**新缩略图的排列方向** 决定没有保存位置的客户端是从上到下还是从左到右排列。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.home.alerts.Title">战斗警报</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.home.alerts.Body">MultiPreview 会读取 EVE 的聊天和战斗日志，并让需要你的客户端的缩略图闪烁。开启你关心的事件即可。其他事件、颜色和声音在所有设置的“警报”下。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.home.quick.Title">快捷操作</sys:String> <!-- draft -->
@@ -1443,7 +1447,7 @@
     <sys:String x:Key="L.S.Layout.ResetConfirm">把所有缩略图按起始大小放回新缩略图出现位置的一列中吗？此配置文件中保存的位置将被清除。你可以撤销。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.layout.Intro">缩略图出现的位置以及拖动时如何对齐、可一键恢复的已保存布局，以及撤销。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.layout.screens.Title">屏幕与新缩略图</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.thumbs.layout.screens.Body">没有保存位置的缩略图会出现在**新缩略图所在的显示器**上，距离和大小见**新缩略图**。&#x0A;&#x0A;按**识别**可查看每块屏幕的编号：MultiPreview 的编号可能与 Windows 的显示器编号不同。&#x0A;&#x0A;MultiPreview 会把这类缩略图排成一列，间隔为**缩略图之间的间距**，到屏幕底部再另起一列。**重置所有位置**会把所有缩略图都这样排列。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.thumbs.layout.screens.Body">没有保存位置的缩略图会出现在**新缩略图所在的显示器**上，距离和大小见**新缩略图**。&#x0A;&#x0A;按**识别**可查看每块屏幕的编号：MultiPreview 的编号可能与 Windows 的显示器编号不同。&#x0A;&#x0A;MultiPreview 会把这类缩略图排成一列，间隔为**缩略图之间的间距**，到屏幕底部再另起一列。**重置所有位置**会把所有缩略图都这样排列。&#x0A;&#x0A;也可以在主页用 **新缩略图的排列方向** 改为按行排列；这时到屏幕右边缘会另起一行。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.layout.lining.Title">移动缩略图</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.layout.lining.Body">在缩略图上按住鼠标右键并拖动即可移动；同时按住 Ctrl 可移动全部。&#x0A;- **吸附到边缘**会在你松开时让缩略图与相邻缩略图和屏幕边缘对齐。&#x0A;- **拖动限制在一台显示器内**可防止缩略图跨到另一块屏幕。&#x0A;- **锁定缩略图位置**会禁止所有移动和调整大小。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.layout.history.Title">撤销与重置</sys:String> <!-- draft -->
@@ -1798,7 +1802,7 @@
     <sys:String x:Key="L.S.Page.tools.stats.Desc">每个缩略图旁的实时数据：伤害、维修、采矿和 ISK。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.tools.stats.overlay">叠加层</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.enabled">显示统计叠加层</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.tools.stats.enabled.Desc">为每个角色显示一个小窗口，包含下面选定的数据。用鼠标右键拖动。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.enabled.Desc">为每个角色显示一个小窗口，包含下面选定的数据。用鼠标右键拖动；同时按住左键可调整大小。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.hideOnLostFocus">切换到其他应用时隐藏</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.hideOnLostFocus.Desc">当 EVE 和 MultiPreview 都不在前台时，统计窗口会隐藏。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.tools.stats.numbers">数据</sys:String> <!-- draft -->
@@ -1832,8 +1836,14 @@
     <sys:String x:Key="L.S.tools.stats.opacity.Desc">越低，后面的游戏越清晰。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.background">背景颜色</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.background.Desc">数据的背景。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.bgOpacity">背景不透明度</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.bgOpacity.Desc">背景及其边框的不透明程度。设为 0% 时只留下文字，可把数据叠放在缩略图上。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.textColor">文字颜色</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.textColor.Desc">数据的颜色。色盲模式会替换它。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.anchor">文字位置</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.anchor.Desc">文字在窗口中的位置。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.showName">显示角色名称</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.showName.Desc">数据上方的名称。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.tools.stats.logging">日志</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.csv">将统计保存为 CSV 文件</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.csv.Desc">每个角色每天一个文件，可用于电子表格。</sys:String> <!-- draft -->
@@ -1850,7 +1860,7 @@
     <sys:String x:Key="L.Help.tools.stats.numbers.Title">选择数据</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.tools.stats.numbers.Body">这里的数据适用于所有角色。角色可以在自己的页面（客户端 › 角色 › 该角色）中单独开关某项数据或整组数据。括号中的短代码是叠加层显示的内容。&#x0A;&#x0A;**统计 NPC 伤害**决定 NPC 造成和受到的伤害是否计入伤害数据。除非你关闭，否则保持开启。游戏不是英文时，你对名字无法读取的目标造成的伤害不再计入每小时 ISK (TIPH)，那里的数值可能偏低；名字无法读取的攻击者的伤害会算作玩家伤害，即使**统计 NPC 伤害**已关闭。&#x0A;&#x0A;**本次会话 ISK，所有角色 (ALL)**会把所有角色本次会话的 ISK 和他们合计的每小时 ISK 加起来，让你在一处看到所有账号的总和。它会在显示它的叠加层的“刷怪”列写入 ALL 和 ALL/h 两行。已下线的角色会从总数中去掉。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.tools.stats.look.Title">外观</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.tools.stats.look.Body">文字大小、不透明度和两种颜色适用于所有统计窗口。颜色可输入 #RRGGBB 或用色块选取。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.tools.stats.look.Body">文字大小、不透明度和两种颜色适用于所有统计窗口。颜色可输入 #RRGGBB 或用色块选取。&#x0A;&#x0A;要把数据放在缩略图上，请将 **背景不透明度** 设为 0%，关闭 **显示角色名称**，选择 **文字位置**，然后把窗口拖到缩略图上。即使背景透明，统计窗口仍会接收鼠标操作，因此切换客户端时请点击缩略图上未被遮住的部分。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.tools.stats.logging.Title">保存统计</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.tools.stats.logging.Body">开启 **将统计保存为 CSV 文件** 后，MultiPreview 会在日志文件夹中为每个角色每天写入一个文件，可用于电子表格。超过保留时间的文件会在 MultiPreview 启动时删除；0 天表示保留所有文件。开启或关闭日志会立即生效，新的保留时间从下次启动起生效。 托盘菜单中的 **会话报告** 会重新读取这些文件：按角色列出每天的数据表，以及某一项数据的柱状图。活跃时间是估算值，采矿量以单位计，而不是 m³。</sys:String> <!-- draft -->
     <!-- Character page › Choose numbers, Tools › Stats overlay › Per character (Plan 3c) -->

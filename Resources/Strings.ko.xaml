@@ -1271,6 +1271,10 @@
     <sys:String x:Key="L.S.home.size.Desc">모든 미리보기의 너비예요. 높이는 16:9로 따라가요. 미리보기의 가장자리를 드래그하면 그 미리보기만 크기를 바꿀 수 있어요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.home.opacity">불투명도</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.home.opacity.Desc">낮출수록 미리보기 너머로 게임 화면이 비쳐 보여요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.home.spawnDirection">새 미리보기 배치 방향</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.home.spawnDirection.Desc">저장된 위치가 없는 미리보기를 세로로 쌓을지 가로로 늘어놓을지 정해요. 모든 위치를 초기화할 때도 이 방향을 따라요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Opt.SpawnVertical">세로</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Opt.SpawnHorizontal">가로</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.home.monitor">새 미리보기를 표시할 모니터</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.home.monitor.Desc">옮기기 전에 미리보기가 나타나는 위치예요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Monitor.Item">모니터 {0}: {1}×{2}</sys:String> <!-- draft -->
@@ -1300,7 +1304,7 @@
     <sys:String x:Key="L.Help.home.switching.Title">클라이언트 전환</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.home.switching.Body">**그룹 키** 는 한 그룹의 구성원을 그 순서대로 전환해요. 여기서 또는 클라이언트 › 그룹에서 설정하세요.&#x0A;**다음 클라이언트** 와 **이전 클라이언트, 실행 중인 모든 클라이언트** 는 실행 중인 모든 클라이언트를 차례로 전환해요. 키를 누르고 있으면 계속 전환돼요. **전환 순서** 로 가는 순서를 정해요. 목록의 캐릭터가 먼저, 그다음 다른 실행 중인 클라이언트가 와요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.home.thumbnails.Title">미리보기</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.home.thumbnails.Body">**미리보기 크기** 는 모든 미리보기를 한 번에 설정하고 16:9 비율을 유지해요. 미리보기를 드래그하면 이동하고, 가장자리를 드래그하면 그 미리보기만 크기를 바꿔요.&#x0A;&#x0A;**불투명도** 는 게임 화면이 비쳐 보이게 해요. 더 많은 옵션은 모든 설정의 미리보기에 있어요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.home.thumbnails.Body">**미리보기 크기** 는 모든 미리보기를 한 번에 설정하고 16:9 비율을 유지해요. 미리보기를 드래그하면 이동하고, 가장자리를 드래그하면 그 미리보기만 크기를 바꿔요.&#x0A;&#x0A;**불투명도** 는 게임 화면이 비쳐 보이게 해요. 더 많은 옵션은 모든 설정의 미리보기에 있어요.&#x0A;&#x0A;**새 미리보기 배치 방향** 은 저장된 위치가 없는 클라이언트를 세로로 놓을지 가로로 놓을지 정해요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.home.alerts.Title">전투 알림</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.home.alerts.Body">MultiPreview는 EVE의 채팅 및 전투 로그를 읽어 사용자가 필요한 클라이언트의 미리보기를 깜박여요. 관심 있는 이벤트를 켜세요. 그 밖의 이벤트, 색상, 소리는 모든 설정의 알림에 있어요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.home.quick.Title">빠른 실행</sys:String> <!-- draft -->
@@ -1426,7 +1430,7 @@
     <sys:String x:Key="L.S.Layout.ResetConfirm">모든 썸네일을 시작 크기로 새 썸네일이 나타나는 곳의 한 열에 되돌릴까요? 이 프로필에 저장된 위치가 지워져요. 되돌릴 수 있어요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.layout.Intro">썸네일이 나타나는 위치와 드래그할 때의 정렬 방식, 한 번에 복원할 수 있는 저장된 레이아웃, 그리고 되돌리기.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.layout.screens.Title">화면과 새 썸네일</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.thumbs.layout.screens.Body">저장된 위치가 없는 썸네일은 **새 썸네일용 모니터**에 **새 썸네일**에서 정한 거리와 크기로 나타나요.&#x0A;&#x0A;**식별**을 누르면 어느 화면이 몇 번인지 볼 수 있어요. MultiPreview의 번호는 Windows의 디스플레이 번호와 다를 수 있어요.&#x0A;&#x0A;MultiPreview는 이런 썸네일을 **썸네일 사이 간격**만큼 띄워 한 열로 놓고, 화면 아래쪽에서 새 열을 시작해요. **모든 위치 초기화**는 모든 썸네일을 이렇게 배치해요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.thumbs.layout.screens.Body">저장된 위치가 없는 썸네일은 **새 썸네일용 모니터**에 **새 썸네일**에서 정한 거리와 크기로 나타나요.&#x0A;&#x0A;**식별**을 누르면 어느 화면이 몇 번인지 볼 수 있어요. MultiPreview의 번호는 Windows의 디스플레이 번호와 다를 수 있어요.&#x0A;&#x0A;MultiPreview는 이런 썸네일을 **썸네일 사이 간격**만큼 띄워 한 열로 놓고, 화면 아래쪽에서 새 열을 시작해요. **모든 위치 초기화**는 모든 썸네일을 이렇게 배치해요.&#x0A;&#x0A;홈의 **새 미리보기 배치 방향** 에서 가로를 고를 수도 있어요. 그러면 화면 오른쪽 끝에서 다음 줄로 넘어가요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.layout.lining.Title">썸네일 옮기기</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.layout.lining.Body">썸네일 위에서 마우스 오른쪽 버튼을 누른 채 드래그하면 옮길 수 있고, Ctrl도 누르면 모두 옮겨요.&#x0A;- **가장자리에 맞추기**는 놓을 때 썸네일을 이웃 썸네일과 화면 가장자리에 맞춰요.&#x0A;- **드래그를 한 모니터에 유지**는 썸네일이 다른 화면으로 넘어가는 것을 막아요.&#x0A;- **썸네일 위치 잠금**은 모든 이동과 크기 조정을 막아요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.layout.history.Title">되돌리기 및 초기화</sys:String> <!-- draft -->
@@ -1781,7 +1785,7 @@
     <sys:String x:Key="L.S.Page.tools.stats.Desc">각 썸네일 옆에 실시간 수치를 표시해요: 피해, 수리, 채굴, ISK.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.tools.stats.overlay">오버레이</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.enabled">통계 오버레이 표시</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.tools.stats.enabled.Desc">아래에서 고른 수치를 보여 주는 작은 창을 캐릭터마다 띄워요. 마우스 오른쪽 버튼으로 드래그하세요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.enabled.Desc">아래에서 고른 수치를 보여 주는 작은 창을 캐릭터마다 띄워요. 마우스 오른쪽 버튼으로 드래그하고, 왼쪽 버튼도 함께 누르면 크기를 조절해요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.hideOnLostFocus">다른 앱으로 전환하면 숨기기</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.hideOnLostFocus.Desc">EVE와 MultiPreview 모두 앞에 없을 때 통계 창을 숨겨요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.tools.stats.numbers">수치</sys:String> <!-- draft -->
@@ -1815,8 +1819,14 @@
     <sys:String x:Key="L.S.tools.stats.opacity.Desc">낮출수록 뒤의 게임이 비쳐 보여요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.background">배경색</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.background.Desc">수치 뒤의 배경.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.bgOpacity">배경 불투명도</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.bgOpacity.Desc">배경과 테두리가 얼마나 진한지 정해요. 0%면 글자만 남아서 수치를 썸네일 위에 겹칠 수 있어요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.textColor">글자색</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.textColor.Desc">수치의 색. 색맹 모드를 켜면 이 색이 대체돼요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.anchor">글자 위치</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.anchor.Desc">창 안에서 글자가 놓이는 곳이에요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.showName">캐릭터 이름 표시</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.showName.Desc">수치 위에 나오는 이름이에요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.tools.stats.logging">로그 기록</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.csv">통계를 CSV 파일로 저장</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.csv.Desc">캐릭터별로 하루에 파일 하나, 스프레드시트용이에요.</sys:String> <!-- draft -->
@@ -1833,7 +1843,7 @@
     <sys:String x:Key="L.Help.tools.stats.numbers.Title">수치 선택</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.tools.stats.numbers.Body">여기의 수치는 모든 캐릭터에 적용돼요. 캐릭터는 자기 페이지(클라이언트 › 캐릭터 › 해당 캐릭터)에서 개별 수치나 그룹 전체를 켜고 끌 수 있어요. 괄호 안의 짧은 코드는 오버레이가 기록하는 표기예요.&#x0A;&#x0A;**NPC 피해 집계**는 NPC가 입히거나 받은 피해를 피해 수치에 포함할지 정해요. 끄지 않는 한 켜져 있어요. 게임이 영어가 아닌 클라이언트에서는 이름을 읽을 수 없는 대상에게 입힌 피해가 시간당 ISK (TIPH)에 더 이상 들어가지 않아 그 값이 낮게 나올 수 있고, 이름을 읽을 수 없는 공격자의 피해는 **NPC 피해 집계**를 꺼도 플레이어 피해로 집계돼요.&#x0A;&#x0A;**이번 세션 ISK, 모든 캐릭터 (ALL)**는 모든 캐릭터의 이번 세션 ISK와 함께 버는 시간당 ISK를 더해, 모든 계정의 합계를 한곳에서 볼 수 있게 해요. 이 수치를 켠 오버레이의 래팅 열에 ALL과 ALL/h 두 줄을 기록해요. 로그오프한 캐릭터는 합계에서 빠져요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.tools.stats.look.Title">모양</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.tools.stats.look.Body">글자 크기, 불투명도, 두 가지 색은 모든 통계 창에 적용돼요. 색은 #RRGGBB로 입력하거나 색상 견본으로 고를 수 있어요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.tools.stats.look.Body">글자 크기, 불투명도, 두 가지 색은 모든 통계 창에 적용돼요. 색은 #RRGGBB로 입력하거나 색상 견본으로 고를 수 있어요.&#x0A;&#x0A;수치를 썸네일 위에 올리려면 **배경 불투명도**를 0%로 하고, **캐릭터 이름 표시**를 끄고, **글자 위치**를 고른 다음 창을 썸네일 위로 드래그하세요. 배경이 투명해도 통계 창이 마우스를 받으니, 클라이언트를 전환할 때는 썸네일에서 가려지지 않은 부분을 클릭하세요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.tools.stats.logging.Title">통계 저장</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.tools.stats.logging.Body">**통계를 CSV 파일로 저장**를 켜면 MultiPreview가 로그 폴더에 캐릭터별로 하루에 파일 하나를 기록해요(스프레드시트용). 보관 기간보다 오래된 파일은 MultiPreview를 시작할 때 삭제되며, 0일이면 모든 파일을 보관해요. 로그 기록을 켜고 끄는 것은 바로 적용되고, 새 보관 기간은 다음 시작부터 적용돼요. 트레이 메뉴의 **세션 보고서**는 이 파일을 다시 읽어서 캐릭터별 일별 표와 한 가지 숫자의 막대 차트를 보여 줘요. 활동 시간은 추정값이고, 채굴량은 m³가 아니라 단위 수예요.</sys:String> <!-- draft -->
     <!-- Character page › Choose numbers, Tools › Stats overlay › Per character (Plan 3c) -->

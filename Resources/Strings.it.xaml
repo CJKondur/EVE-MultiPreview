@@ -1288,6 +1288,10 @@
     <sys:String x:Key="L.S.home.size.Desc">Larghezza di ogni miniatura; l'altezza segue in 16:9. Trascina il bordo di una miniatura per ridimensionare solo quella.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.home.opacity">Opacità</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.home.opacity.Desc">Più basso lascia trasparire il gioco attraverso le miniature.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.home.spawnDirection">Direzione delle nuove miniature</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.home.spawnDirection.Desc">Le miniature senza posizione salvata vanno in colonna verso il basso o in riga di lato. Anche il ripristino di tutte le posizioni la segue.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Opt.SpawnVertical">Verticale</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Opt.SpawnHorizontal">Orizzontale</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.home.monitor">Monitor per le nuove miniature</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.home.monitor.Desc">Dove compaiono le miniature prima che le sposti.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Monitor.Item">Monitor {0}: {1}×{2}</sys:String> <!-- draft -->
@@ -1317,7 +1321,7 @@
     <sys:String x:Key="L.Help.home.switching.Title">Cambiare client</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.home.switching.Body">I **tasti di gruppo** scorrono i membri di un gruppo, nel suo ordine: impostali qui o in Client › Gruppi.&#x0A;**Client successivo** e **Client precedente, tutti i client in esecuzione** scorrono tutti i client in esecuzione. Tieni premuto un tasto per continuare. L'**ordine di scorrimento** decide l'ordine: prima i personaggi in elenco, poi gli altri client in esecuzione.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.home.thumbnails.Title">Miniature</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.home.thumbnails.Body">**Dimensione miniature** imposta tutte le miniature insieme mantenendo il formato 16:9. Trascina una miniatura per spostarla, o il suo bordo per ridimensionare solo quella.&#x0A;&#x0A;**Opacità** lascia trasparire il gioco. Altre opzioni sono sotto Miniature in tutte le impostazioni.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.home.thumbnails.Body">**Dimensione miniature** imposta tutte le miniature insieme mantenendo il formato 16:9. Trascina una miniatura per spostarla, o il suo bordo per ridimensionare solo quella.&#x0A;&#x0A;**Opacità** lascia trasparire il gioco. Altre opzioni sono sotto Miniature in tutte le impostazioni.&#x0A;&#x0A;**Direzione delle nuove miniature** decide se i client senza posizione salvata si dispongono dall'alto in basso o da sinistra a destra.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.home.alerts.Title">Avvisi di combattimento</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.home.alerts.Body">MultiPreview legge i log di chat e di combattimento di EVE e fa lampeggiare la miniatura del client che ha bisogno di te. Attiva gli eventi che ti interessano. Tutti gli altri eventi, i colori e i suoni sono sotto Avvisi in tutte le impostazioni.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.home.quick.Title">Azioni rapide</sys:String> <!-- draft -->
@@ -1443,7 +1447,7 @@
     <sys:String x:Key="L.S.Layout.ResetConfirm">Rimettere tutte le miniature in colonna dove appaiono le nuove, alla dimensione iniziale? Le posizioni salvate in questo profilo vengono cancellate. Puoi annullare.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.layout.Intro">Dove appaiono le miniature e come si allineano quando le trascini, layout salvati da ripristinare con un clic, e annulla.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.layout.screens.Title">Schermi e nuove miniature</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.thumbs.layout.screens.Body">Una miniatura senza posizione salvata appare sul **monitor per le nuove miniature**, alla distanza e con la dimensione indicate in **Nuove miniature**.&#x0A;&#x0A;Premi **Identifica** per vedere quale schermo ha quale numero: i numeri di MultiPreview possono differire da quelli di Windows.&#x0A;&#x0A;MultiPreview dispone queste miniature in una colonna, con la **Distanza tra le miniature** tra l'una e l'altra, e inizia una nuova colonna in fondo allo schermo. **Reimposta tutte le posizioni** dispone così tutte le miniature.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.thumbs.layout.screens.Body">Una miniatura senza posizione salvata appare sul **monitor per le nuove miniature**, alla distanza e con la dimensione indicate in **Nuove miniature**.&#x0A;&#x0A;Premi **Identifica** per vedere quale schermo ha quale numero: i numeri di MultiPreview possono differire da quelli di Windows.&#x0A;&#x0A;MultiPreview dispone queste miniature in una colonna, con la **Distanza tra le miniature** tra l'una e l'altra, e inizia una nuova colonna in fondo allo schermo. **Reimposta tutte le posizioni** dispone così tutte le miniature.&#x0A;&#x0A;Scegli invece le righe con **Direzione delle nuove miniature** nella Home; una nuova riga inizia allora al bordo destro dello schermo.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.layout.lining.Title">Spostare le miniature</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.layout.lining.Body">Tieni premuto il tasto destro su una miniatura e trascina per spostarla; tieni premuto anche Ctrl per spostarle tutte.&#x0A;- **Aggancia ai bordi** allinea una miniatura alle vicine e al bordo dello schermo quando la rilasci.&#x0A;- **Mantieni i trascinamenti su un monitor** impedisce a una miniatura di passare a un altro schermo.&#x0A;- **Blocca la posizione delle miniature** impedisce ogni spostamento e ridimensionamento.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.layout.history.Title">Annulla e reimposta</sys:String> <!-- draft -->
@@ -1798,7 +1802,7 @@
     <sys:String x:Key="L.S.Page.tools.stats.Desc">Numeri in tempo reale accanto a ogni miniatura: danni, riparazioni, mining e ISK.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.tools.stats.overlay">Overlay</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.enabled">Mostra l'overlay statistiche</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.tools.stats.enabled.Desc">Una piccola finestra per personaggio con i numeri scelti qui sotto. Trascinala con il tasto destro del mouse.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.enabled.Desc">Una piccola finestra per personaggio con i numeri scelti qui sotto. Trascinala con il tasto destro del mouse; tieni premuto anche il sinistro per ridimensionarla.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.hideOnLostFocus">Nascondi quando passi a un'altra app</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.hideOnLostFocus.Desc">Le finestre delle statistiche si nascondono finché né EVE né MultiPreview è in primo piano.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.tools.stats.numbers">Numeri</sys:String> <!-- draft -->
@@ -1832,8 +1836,14 @@
     <sys:String x:Key="L.S.tools.stats.opacity.Desc">Più bassa lascia intravedere il gioco dietro.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.background">Colore di sfondo</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.background.Desc">Dietro i numeri.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.bgOpacity">Opacità dello sfondo</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.bgOpacity.Desc">Quanto sono pieni lo sfondo e la sua cornice. Con 0% resta solo il testo, per mettere i numeri sopra una miniatura.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.textColor">Colore del testo</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.textColor.Desc">Il colore dei numeri. La Modalità daltonici lo sostituisce.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.anchor">Posizione del testo</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.anchor.Desc">Dove si trova il testo nella finestra.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.showName">Mostra il nome del personaggio</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.tools.stats.showName.Desc">Il nome sopra i numeri.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.tools.stats.logging">Registrazione</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.csv">Salva le statistiche in file CSV</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.csv.Desc">Un file per personaggio al giorno, per un foglio di calcolo.</sys:String> <!-- draft -->
@@ -1850,7 +1860,7 @@
     <sys:String x:Key="L.Help.tools.stats.numbers.Title">Scegliere i numeri</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.tools.stats.numbers.Body">I numeri qui valgono per ogni personaggio. Un personaggio può attivare o disattivare singoli numeri o interi gruppi dalla sua pagina (Client › Personaggi › il personaggio). Il codice breve tra parentesi è ciò che scrive l'overlay.&#x0A;&#x0A;**Conteggia il danno degli NPC** decide se i colpi degli NPC e contro gli NPC contano nei numeri del danno. Resta attivo a meno che tu non lo disattivi. Se il gioco non è in inglese, un colpo che infliggi a un bersaglio il cui nome non si legge non conta più in ISK all'ora (TIPH), che lì può risultare basso, e il danno di un attaccante il cui nome non si legge conta come danno di un giocatore anche con **Conteggia il danno degli NPC** disattivato.&#x0A;&#x0A;**ISK di questa sessione, tutti i personaggi (ALL)** somma gli ISK di questa sessione di tutti i personaggi e gli ISK all'ora che fanno insieme, così vedi il totale di tutti i tuoi account in un unico posto. Scrive due righe, ALL e ALL/h, nella colonna Ratting di ogni overlay che lo mostra. Un personaggio che si disconnette esce dal totale.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.tools.stats.look.Title">Aspetto</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.tools.stats.look.Body">Dimensione del testo, opacità e i due colori valgono per tutte le finestre delle statistiche. I colori si possono digitare come #RRGGBB o scegliere con il campione.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.tools.stats.look.Body">Dimensione del testo, opacità e i due colori valgono per tutte le finestre delle statistiche. I colori si possono digitare come #RRGGBB o scegliere con il campione.&#x0A;&#x0A;Per mettere i numeri sopra una miniatura, imposta **Opacità dello sfondo** su 0%, disattiva **Mostra il nome del personaggio**, scegli una **Posizione del testo** e trascina la finestra sulla miniatura. Anche con lo sfondo trasparente una finestra delle statistiche cattura il mouse: per cambiare client fai clic su una parte della miniatura che non copre.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.tools.stats.logging.Title">Salvare le statistiche</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.tools.stats.logging.Body">Con **Salva le statistiche in file CSV** attivo, MultiPreview scrive un file per personaggio al giorno nella cartella dei log, per un foglio di calcolo. I file più vecchi del tempo di conservazione vengono eliminati all'avvio di MultiPreview; 0 giorni conserva tutti i file. Attivare o disattivare la registrazione ha effetto subito; un nuovo tempo di conservazione, dal prossimo avvio. **Report di sessione**, nel menu della barra di sistema, rilegge questi file: una tabella dei giorni per ogni personaggio e un grafico a barre di un valore. Il tempo attivo è una stima e l'estratto è contato in unità, non in m³.</sys:String> <!-- draft -->
     <!-- Character page › Choose numbers, Tools › Stats overlay › Per character (Plan 3c) -->

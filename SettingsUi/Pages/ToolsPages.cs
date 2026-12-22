@@ -20,7 +20,8 @@ public static class ToolsPages
         new HelpTopic(StatsId, "overlay", new[] { "tools.stats.enabled", "tools.stats.hideOnLostFocus" }),
         new HelpTopic(StatsId, "numbers", new[] { "tools.stats.metrics", "tools.stats.countNpc" }),
         new HelpTopic(StatsId, "characters", new[] { "tools.stats.characterTable" }),
-        new HelpTopic(StatsId, "look", new[] { "tools.stats.fontSize", "tools.stats.opacity", "tools.stats.background", "tools.stats.textColor" }),
+        new HelpTopic(StatsId, "look", new[] { "tools.stats.fontSize", "tools.stats.opacity", "tools.stats.background", "tools.stats.bgOpacity", "tools.stats.textColor",
+            "tools.stats.anchor", "tools.stats.showName" }),
         new HelpTopic(StatsId, "logging", new[]
         {
             "tools.stats.csv", "tools.stats.logFolder", "tools.stats.noFolder", "tools.stats.keepDays", "tools.stats.keepZero",
@@ -99,7 +100,23 @@ public static class ToolsPages
                 Replaces = new[] { "SliderStatOpacity" },
             }),
             new SettingItem(StatsColour("tools.stats.background", s => s.StatOverlayBgColor) with { Replaces = new[] { "TxtStatBgColor" } }),
+            // #137: 0 leaves only the text, for a stats window laid over a thumbnail.
+            new SettingItem(Setting.Custom("tools.stats.bgOpacity", SettingKind.Slider,
+                s => Math.Clamp(OpacityPercent.FromByte(s.StatOverlayBgOpacity), 0, 100),
+                (s, v) => s.StatOverlayBgOpacity = OpacityPercent.ToByte(Convert.ToDouble(v, CultureInfo.InvariantCulture)),
+                binds: new[] { "AppSettings.StatOverlayBgOpacity" }, apply: ApplyScope.Thumbnails) with
+            {
+                Min = 0, Max = 100, Step = 1, UnitKey = "L.S.Unit.Percent",
+            }),
             new SettingItem(StatsColour("tools.stats.textColor", s => s.StatOverlayTextColor) with { Replaces = new[] { "TxtStatTextColor" } }),
+            new SettingItem(Setting.Custom("tools.stats.anchor", SettingKind.Choice,   // #137
+                s => ThumbnailFields.Anchor(s.StatOverlayAnchor),
+                (s, v) => s.StatOverlayAnchor = v as string ?? "TopLeft",
+                binds: new[] { "AppSettings.StatOverlayAnchor" }, apply: ApplyScope.Thumbnails) with
+            {
+                Options = ThumbnailFields.AnchorOptions,
+            }),
+            new SettingItem(Setting.Toggle("tools.stats.showName", s => s.StatOverlayShowName, ApplyScope.Thumbnails)),   // #137
         }),
         new SectionDef("tools.stats.logging", new PageItem[]
         {

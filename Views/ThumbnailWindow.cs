@@ -32,6 +32,10 @@ namespace EveMultiPreview.Views;
 /// </summary>
 public class ThumbnailWindow : Form
 {
+    /// <summary>Which default place it was given (ThumbnailManager.DefaultSlot): a thumbnail with no saved place goes back to
+    /// the same one when the settings are applied again.</summary>
+    internal int DefaultSlotIndex;
+
     private IntPtr _thumbId;
     private IntPtr _eveHwnd;
     private IntPtr _ownHwnd;

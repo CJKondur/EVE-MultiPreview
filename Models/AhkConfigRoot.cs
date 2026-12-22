@@ -36,6 +36,7 @@ public class AhkConfigRoot
         s.ThumbnailSnap = g.ThumbnailSnap != 0;
         s.ThumbnailSnapDistance = g.ThumbnailSnapDistance;
         s.ThumbnailGutter = g.ThumbnailGutter;
+        s.ThumbnailStartHorizontal = g.ThumbnailStartHorizontal != 0;
         s.ConfineDragsToMonitor = g.ConfineDragsToMonitor != 0;
         s.ThumbnailBackgroundColor = g.ThumbnailBackgroundColor ?? "0x57504e";
         s.ColorBlindMode = g.ColorBlindMode != 0;
@@ -226,6 +227,9 @@ public class AhkConfigRoot
         s.StatOverlayOpacity = g.StatOverlayOpacity;
         s.StatOverlayBgColor = g.StatOverlayBgColor ?? "#1a1a2e";
         s.StatOverlayTextColor = g.StatOverlayTextColor ?? "#00FF88";
+        s.StatOverlayBgOpacity = g.StatOverlayBgOpacity;
+        s.StatOverlayAnchor = string.IsNullOrWhiteSpace(g.StatOverlayAnchor) ? "TopLeft" : g.StatOverlayAnchor;
+        s.StatOverlayShowName = g.StatOverlayShowName != 0;
         s.StatLoggingEnabled = g.StatLogEnabled != 0;
         s.StatLogDirectory = g.StatLogPath ?? "";
         s.StatLogRetentionDays = g.StatLogRetentionDays;
@@ -425,6 +429,7 @@ public class AhkConfigRoot
         g.ThumbnailSnap = s.ThumbnailSnap ? 1 : 0;
         g.ThumbnailSnapDistance = s.ThumbnailSnapDistance;
         g.ThumbnailGutter = s.ThumbnailGutter;
+        g.ThumbnailStartHorizontal = s.ThumbnailStartHorizontal ? 1 : 0;
         g.ConfineDragsToMonitor = s.ConfineDragsToMonitor ? 1 : 0;
         g.ThumbnailBackgroundColor = s.ThumbnailBackgroundColor;
         g.ColorBlindMode = s.ColorBlindMode ? 1 : 0;
@@ -610,6 +615,9 @@ public class AhkConfigRoot
         g.StatOverlayOpacity = s.StatOverlayOpacity;
         g.StatOverlayBgColor = s.StatOverlayBgColor;
         g.StatOverlayTextColor = s.StatOverlayTextColor;
+        g.StatOverlayBgOpacity = s.StatOverlayBgOpacity;
+        g.StatOverlayAnchor = s.StatOverlayAnchor;
+        g.StatOverlayShowName = s.StatOverlayShowName ? 1 : 0;
         g.StatLogEnabled = s.StatLoggingEnabled ? 1 : 0;
         g.StatLogPath = s.StatLogDirectory;
         g.StatLogRetentionDays = s.StatLogRetentionDays;
@@ -1171,6 +1179,9 @@ public class AhkGlobalSettings
 
     [JsonPropertyName("ThumbnailGutter")]
     public int ThumbnailGutter { get; set; } = 8;
+
+    [JsonPropertyName("ThumbnailStartHorizontal")]
+    public int ThumbnailStartHorizontal { get; set; }
 
     [JsonPropertyName("ConfineDragsToMonitor")]
     public int ConfineDragsToMonitor { get; set; }
@@ -1773,6 +1784,16 @@ public class AhkGlobalSettings
 
     [JsonPropertyName("StatOverlayTextColor")]
     public string? StatOverlayTextColor { get; set; } = "#00FF88";
+
+    // #137: a file without these three loads the look the stats windows always had.
+    [JsonPropertyName("StatOverlayBgOpacity")]
+    public int StatOverlayBgOpacity { get; set; } = 208;
+
+    [JsonPropertyName("StatOverlayAnchor")]
+    public string? StatOverlayAnchor { get; set; } = "TopLeft";
+
+    [JsonPropertyName("StatOverlayShowName")]
+    public int StatOverlayShowName { get; set; } = 1;
 
     [JsonPropertyName("StatLogEnabled")]
     public int StatLogEnabled { get; set; }
