@@ -62,7 +62,10 @@ public class FocusModeScreenTests
 
             thumb.SetHeldHidden(false);
             thumb.ApplyVisualOpacity(255);
-            Assert.True(overlay.IsVisible);                                            // not held: an Apply shows the text as before
+            Assert.False(overlay.IsVisible);                                           // the thumbnail is still hidden, so its text is too (#138)
+            thumb.ShowWithOverlay();                                                   // what the manager does when it lets go
+            thumb.ApplyVisualOpacity(255);
+            Assert.True(overlay.IsVisible);
         }
         finally { thumb.Cleanup(); t.Service.Dispose(); }
     });
@@ -115,7 +118,7 @@ public class FocusModeScreenTests
         Assert.Contains("_thumbnails.TryGetValue(ActiveClient(), out var thumb) ? thumb.CharacterName ?? \"\" : \"\"", manager);
         var window = SourceText.Code("Views", "ThumbnailWindow.cs");
         Assert.Contains("if (HeldHidden) return;", Body(window, "public void ShowWithOverlay()"));
-        Assert.Contains("if (shouldShow) { if (!Visible && !HeldHidden) Show(); }", window);
+        Assert.Contains("if (shouldShow) { if (!Visible && !HeldHidden) { Show(); ", window);
     }
 
     [Fact]

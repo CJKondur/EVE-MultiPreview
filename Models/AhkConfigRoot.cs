@@ -148,6 +148,7 @@ public class AhkConfigRoot
         s.PushOnlyWhenAway = g.PushOnlyWhenAway != 0;
         s.PushDiscordWebhook = g.PushDiscordWebhook ?? "";
         s.KeepPcAwake = g.KeepPcAwake != 0;
+        s.ShowPointerNotes = g.ShowPointerNotes != 0;
         s.MemoryAlertMb = g.MemoryAlertMb;
         s.MemoryGrowthMb = g.MemoryGrowthMb;
         s.MemoryGrowthMinutes = g.MemoryGrowthMinutes;
@@ -172,7 +173,7 @@ public class AhkConfigRoot
         s.GamepadEnabled = g.GamepadEnabled != 0;
         s.GamepadBindings = g.GamepadBindings ?? "";
         s.AlertOpacityPercent = g.AlertOpacityPercent;
-        s.AlertBorderThickness = g.AlertBorderThickness > 0 ? g.AlertBorderThickness : 3;
+        s.AlertBorderThickness = g.AlertBorderThickness >= 0 ? g.AlertBorderThickness : 3;   // 0 = no band (#138)
         s.AlertCooldown = g.AlertCooldown;
         s.AlertCooldownBySeverity = g.AlertCooldownBySeverity != 0;
         s.AlertCooldownCritical = g.AlertCooldownCritical;
@@ -302,9 +303,6 @@ public class AhkConfigRoot
         s.AccountCharacterMap = g.AccountCharacterMap ?? new();
         s.AccountLabels = g.AccountLabels ?? new();
 
-        // Thumbnail groups (global)
-        s.ThumbnailGroups = g.ThumbnailGroups ?? new();
-
         // EveManager pass-through
         s.EveManager = EveManager;
 
@@ -319,6 +317,9 @@ public class AhkConfigRoot
             profile.ClientPositions = ahkProfile.ClientPossitions ?? new();
             profile.Hotkeys = ConvertHotkeyArray(ahkProfile.Hotkeys);
             profile.HotkeyGroups = ahkProfile.HotkeyGroups ?? new();
+            // #138: a profile without a list of its own takes a copy of the shared one.
+            profile.ThumbnailGroups = ahkProfile.ThumbnailSettings?.ColourGroups
+                ?? (g.ThumbnailGroups ?? new()).Select(x => new ThumbnailGroup { Name = x.Name, Color = x.Color, Members = new(x.Members ?? new()) }).ToList();
             profile.SecondaryThumbnails = ahkProfile.SecondaryThumbnails ?? new();
             profile.ThumbnailVisibility = ahkProfile.ThumbnailVisibility ?? new();
             profile.Groups = ahkProfile.Groups ?? new();
@@ -537,6 +538,7 @@ public class AhkConfigRoot
         g.PushOnlyWhenAway = s.PushOnlyWhenAway ? 1 : 0;
         g.PushDiscordWebhook = s.PushDiscordWebhook;
         g.KeepPcAwake = s.KeepPcAwake ? 1 : 0;
+        g.ShowPointerNotes = s.ShowPointerNotes ? 1 : 0;
         g.MemoryAlertMb = s.MemoryAlertMb;
         g.MemoryGrowthMb = s.MemoryGrowthMb;
         g.MemoryGrowthMinutes = s.MemoryGrowthMinutes;
@@ -681,7 +683,7 @@ public class AhkConfigRoot
         g.AccountCharacterMap = s.AccountCharacterMap;
         g.AccountLabels = s.AccountLabels;
 
-        // Thumbnail groups
+        // The shared list of before #138: the current profile's, which is what an older MultiPreview then shows.
         g.ThumbnailGroups = s.ThumbnailGroups;
 
         // EveManager pass-through
@@ -705,6 +707,8 @@ public class AhkConfigRoot
             // Thumbnail Settings sub-object
             ap.ThumbnailSettings = new AhkThumbnailSettings
             {
+                // Left out only where it would say what the shared list already says: nothing.
+                ColourGroups = profile.ThumbnailGroups.Count == 0 && s.ThumbnailGroups.Count == 0 ? null : profile.ThumbnailGroups,
                 AppliedLayoutPreset = profile.AppliedLayoutPreset,
                 AutoSelectCharacters = profile.AutoSelectCharacters,
                 CycleOrder = EveMultiPreview.Services.AutoProfile.Join(profile.CycleOrder),
@@ -973,6 +977,13 @@ public class AhkProfile
 
 public class AhkThumbnailSettings
 {
+    /// <summary>#138: this profile's colour groups; absent in an older file (it had one list for all profiles).
+    /// Here and not beside "Groups": an older version's file may lack a key of this section and still count as unchanged
+    /// (SettingsHome.OnlyLacksNewerSettings).</summary>
+    [JsonPropertyName("ColourGroups")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<ThumbnailGroup>? ColourGroups { get; set; }
+
     /// <summary>The layout preset last applied to this profile (#94). Saved since the settings rework; a file
     /// without it loads "".</summary>
     [JsonPropertyName("AppliedLayoutPreset")]
@@ -1523,6 +1534,10 @@ public class AhkGlobalSettings
     // Keep the PC awake while EVE runs (IDEAS #46), new after 2.3.42: a file without it loads off.
     [JsonPropertyName("KeepPcAwake")]
     public int KeepPcAwake { get; set; }
+
+    // #138: on in a file without it, as the notes always were.
+    [JsonPropertyName("ShowPointerNotes")]
+    public int ShowPointerNotes { get; set; } = 1;
 
     // Client memory high (IDEAS #45), new after 2.3.42: a file without them loads 6144 MB, 1024 MB and 120 minutes.
     [JsonPropertyName("MemoryAlertMb")]

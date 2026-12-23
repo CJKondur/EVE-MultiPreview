@@ -74,7 +74,7 @@ public class StartupStepsTests
             ("Tray icon", "SetupTrayIcon();"),
             ("Alert hub show", "_alertHub.Show();"),
             ("Hotkey events", "_hotkeyService.SuspendToggled += () =>"),
-            ("Sound player and presence poll", "_soundPlayer = new MediaPlayer();"),
+            ("Presence poll", "var hotkeyToggleTimer = new"),
             ("Unclean exit notice", "ShowUncleanExitNotice(previousStart);"),
             ("Start-up command", "RunCommand(first);"),
             ("Update marker", "PendingUpdate.Settle("),

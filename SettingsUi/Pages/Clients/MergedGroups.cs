@@ -5,8 +5,8 @@ using EveMultiPreview.Models;
 
 namespace EveMultiPreview.SettingsUi;
 
-/// <summary>One group as the player sees it (spec §8.3, D3): the colour group (global, shared by
-/// every profile) and this profile's hotkey group with the same name. Either half may be missing.</summary>
+/// <summary>One group as the player sees it (spec §8.3, D3): this profile's colour group
+/// (each profile's own since #138) and its hotkey group with the same name. Either half may be missing.</summary>
 public sealed class MergedGroup
 {
     public MergedGroup(string name, ThumbnailGroup? colour, HotkeyGroup? keys)
@@ -17,7 +17,7 @@ public sealed class MergedGroup
     }
 
     public string Name { get; internal set; }
-    /// <summary>The AppSettings.ThumbnailGroups entry: name, colour, members. Every profile.</summary>
+    /// <summary>The AppSettings.ThumbnailGroups entry: name, colour, members. The current profile's.</summary>
     public ThumbnailGroup? Colour { get; internal set; }
     /// <summary>The current profile's Profile.HotkeyGroups entry: keys and switching order.</summary>
     public HotkeyGroup? Keys { get; internal set; }
@@ -62,15 +62,14 @@ public static class MergedGroups
 
     /// <summary>Free when no colour group and no hotkey group of ANY profile uses the name.</summary>
     public static bool IsNameFree(AppSettings s, string name) =>
-        !s.ThumbnailGroups.Any(g => g.Name == name)
-        && !s.HotkeyGroups.ContainsKey(name)
-        && !s.Profiles.Values.Any(p => p.HotkeyGroups.ContainsKey(name));
+        !s.Profiles.Values.Any(p => p.HotkeyGroups.ContainsKey(name) || p.ThumbnailGroups.Any(g => g.Name == name));
 
-    /// <summary>"New group": an empty hotkey half in this profile. Null for a blank or used name.</summary>
+    /// <summary>"New group": an empty hotkey half in this profile. Null for a blank name or one this profile
+    /// uses. A name only another profile uses is fine (#138): the two share their alert choices, which go by the name.</summary>
     public static MergedGroup? New(AppSettings s, string name)
     {
         name = name.Trim();
-        if (name.Length == 0 || !IsNameFree(s, name)) return null;
+        if (name.Length == 0 || s.HotkeyGroups.ContainsKey(name) || s.ThumbnailGroups.Any(g => g.Name == name)) return null;
         var before = Services.GroupAlertChoices.GroupNames(s);
         var keys = new HotkeyGroup();
         s.HotkeyGroups[name] = keys;
@@ -141,8 +140,8 @@ public static class MergedGroups
         SetMembers(g, list);
     }
 
-    /// <summary>Renames both halves: the colour group (global) and the key half in EVERY profile
-    /// that has one. False for a blank name or one any group in any profile uses.</summary>
+    /// <summary>Renames both halves, in EVERY profile that has a group of the name: its alert choices go by the name, so it stays
+    /// one group everywhere. False for a blank name or one any group in any profile uses.</summary>
     public static bool Rename(AppSettings s, MergedGroup g, string newName)
     {
         newName = newName.Trim();
@@ -151,7 +150,12 @@ public static class MergedGroups
         var before = Services.GroupAlertChoices.GroupNames(s);
         string oldName = g.Name;
         foreach (var profile in s.Profiles.Values)
+        {
             if (profile.HotkeyGroups.Remove(g.Name, out var half)) profile.HotkeyGroups[newName] = half;
+            // In this profile only the group itself: a second colour group of the name (an old file can hold one) keeps it.
+            if (!ReferenceEquals(profile.ThumbnailGroups, s.ThumbnailGroups))
+                foreach (var colour in profile.ThumbnailGroups.Where(c => c.Name == oldName)) colour.Name = newName;
+        }
         if (g.Colour != null) g.Colour.Name = newName;
         // IDEAS #31: the group's alert choices are kept under its name, and go with it. Through the helper every
         // path uses (RE1-m4): where another group still goes by the old name (a second colour group of that name),
@@ -161,8 +165,8 @@ public static class MergedGroups
         return true;
     }
 
-    /// <summary><paramref name="everywhere"/>: the colour group (every profile) and this profile's
-    /// keys. Otherwise only this profile's keys and order; the colour group stays.</summary>
+    /// <summary>In this profile only. <paramref name="everywhere"/>: the colour group and the keys. Otherwise only the keys and
+    /// order; the colour group stays.</summary>
     public static void Delete(AppSettings s, MergedGroup g, bool everywhere)
     {
         if (g.Keys != null && s.HotkeyGroups.TryGetValue(g.Name, out var k) && ReferenceEquals(k, g.Keys))
@@ -173,7 +177,7 @@ public static class MergedGroups
             s.ThumbnailGroups.Remove(g.Colour);   // reference equality: ThumbnailGroup has no Equals
             g.Colour = null;
         }
-        // IDEAS #31: while a group of that name is left (its colour half, or its keys in another profile), so are
+        // IDEAS #31: while a group of that name is left (its colour half, or either half in another profile), so are
         // its alert choices and (IDEAS #58) its sounds.
         if (IsNameFree(s, g.Name))
         {

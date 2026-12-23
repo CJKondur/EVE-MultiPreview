@@ -8,8 +8,8 @@ namespace EveMultiPreview.Services;
 /// of system, so they all count; a docking or an undock is no change of system and does not.
 /// Not a jump: the first system seen for a character (that is where it is), a system the character was already in (a second
 /// log file says it again), and any move from or to a blank system (nothing is known of the other end). The first
-/// sighting can come with the system the monitor knew the character in before (a character that logs in after start-up has
-/// it set silently), and then the move is a jump from there. A backfill (the monitor stating where everyone is, at
+/// sighting can come with the system the monitor knew the character in before (one whose
+/// place was never told here), and then the move is a jump from there. A backfill (the monitor stating where everyone is, at
 /// start-up or after a change of log folder) only sets where a character is. Characters are matched ignoring letter case,
 /// systems too.
 /// Per session: nothing here is written anywhere, no name is logged, and the count starts again at zero with the app.

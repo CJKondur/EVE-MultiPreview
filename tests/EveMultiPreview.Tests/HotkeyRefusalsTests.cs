@@ -988,7 +988,7 @@ public class HotkeyRefusalsTests
         // second later. Told at once, the pause key's note would be replaced by the second one: a one-shot timer of
         // a second tells both in one note.
         int wired = app.IndexOf("_hotkeyService.Refused.Changed += () =>", StringComparison.Ordinal);
-        var startup = app[wired..app.IndexOf("// Initialize sound player", wired, StringComparison.Ordinal)];
+        var startup = app[wired..app.IndexOf("Step(\"Presence poll\"", wired, StringComparison.Ordinal)];
         Assert.Contains("var refusedAtStartup = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };", startup);
         Assert.Contains("refusedAtStartup.Stop();\n                TellRefusedHotkeys();", startup);
         Assert.Contains("refusedAtStartup.Start();", startup);

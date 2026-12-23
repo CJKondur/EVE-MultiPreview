@@ -64,8 +64,6 @@ public static class AlertSoundFields
 /// <summary>Plays a sound once, as an alert would: the old ▶ ignored the volume (ruling 15).</summary>
 public static class AlertSoundPreview
 {
-    private static readonly List<MediaPlayer> Playing = new();
-
     /// <summary>Whether <paramref name="file"/> may be played: a plain file on a drive of this PC
     /// (CustomRuleCheck.LocalSound; a path to another computer would make Windows log in to it, IDEAS P63) that
     /// <paramref name="exists"/> says is there. The disk is not asked for a path the rule refuses.</summary>
@@ -79,13 +77,7 @@ public static class AlertSoundPreview
         if (!Playable(file, System.IO.File.Exists)) return false;
         try
         {
-            var player = new MediaPlayer { Volume = Math.Clamp(volumePercent, 0, 100) / 100.0 };
-            void Done() { player.Close(); Playing.Remove(player); }
-            player.MediaEnded += (_, _) => Done();
-            player.MediaFailed += (_, _) => Done();
-            player.Open(new Uri(file));
-            player.Play();
-            Playing.Add(player);   // held until it ends, so it isn't collected mid-sound
+            EveMultiPreview.Services.SoundPlayback.Play(file, volumePercent / 100.0);
             return true;
         }
         catch { return false; }

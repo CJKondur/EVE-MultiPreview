@@ -137,6 +137,7 @@ public partial class TextOverlayWindow : Window
         }
         else
         {
+            NameOverlay.Text = "";   // SetTextOverlayVisible shows the block again: not with the last character's name (#138)
             NameOverlay.Visibility = Visibility.Collapsed;
         }
     }

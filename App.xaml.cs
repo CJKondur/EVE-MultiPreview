@@ -197,14 +197,8 @@ public partial class App : Application
         catch (Exception ex) { LogError(ex); }
     }
 
-    // Sound player for cycle-wrap chime (single instance is fine here — wraps
-    // can't overlap meaningfully).
-    private MediaPlayer? _soundPlayer;
-
-    // Active alert MediaPlayer instances — kept alive until MediaEnded fires so a
-    // second alert in the same tick can't cancel the first one's playback.
-    private readonly object _soundPlayerLock = new();
-    private readonly List<MediaPlayer> _activeSoundPlayers = new();
+    // Stops the cycle-wrap chime that is playing: the next one starts over instead of sounding on top of it.
+    private Action? _stopWrapSound;
 
     private bool _isShuttingDown = false;
 
@@ -583,9 +577,8 @@ public partial class App : Application
                 {
                     Dispatcher.Invoke(() =>
                     {
-                        _soundPlayer?.Open(new Uri(wrap));
-                        _soundPlayer!.Volume = s.AlertSoundVolume / 100.0;
-                        _soundPlayer.Play();
+                        _stopWrapSound?.Invoke();
+                        _stopWrapSound = SoundPlayback.Play(wrap, s.AlertSoundVolume / 100.0);
                     });
                     Debug.WriteLine($"[CycleWrap:Sound] 🔊 Playing '{System.IO.Path.GetFileName(wrap)}'");
                 }
@@ -836,11 +829,8 @@ public partial class App : Application
             refusedAtStartup.Start();
             });
 
-            Step("Sound player and presence poll", () =>
+            Step("Presence poll", () =>
             {
-            // Initialize sound player
-            _soundPlayer = new MediaPlayer();
-
             // ── EVE window presence → hotkey activate/deactivate ──
             // Unregisters hotkeys from OS when no EVE windows are open so keys work
             // normally in other apps; re-registers them when EVE windows appear.
@@ -2166,7 +2156,7 @@ public partial class App : Application
         _logMonitor.SetCustomRules(CustomAlertEngine.Build(rules, ErrorLog.Shared));
     }
 
-    // ── Alert Sound System (per-event sounds, WAV/MP3 via MediaPlayer) ──
+    // ── Alert Sound System (per-event sounds, WAV/MP3 via SoundPlayback) ──
 
     // P57: the log reader's thread calls this for every alert, so it posts the play to the window's thread and returns; a busy
     // window no longer holds every client's alerts. The play is the member below, unchanged, run there in the order the
@@ -2262,29 +2252,9 @@ public partial class App : Application
         int loud = volume ?? AlertEscalation.Volume(s.AlertSoundVolume, 0, false);
         try
         {
-            // Each invocation gets its own MediaPlayer so concurrent alerts don't
-            // cancel each other (a shared MediaPlayer's second Open() unloads the
-            // first's media before it finishes playing). The instance is held in
-            // _activeSoundPlayers until MediaEnded fires, then disposed.
-            Dispatcher.Invoke(() =>
-            {
-                var player = new MediaPlayer { Volume = loud / 100.0 };
-                player.MediaEnded += (_, _) =>
-                {
-                    player.Close();
-                    lock (_soundPlayerLock) { _activeSoundPlayers.Remove(player); }
-                };
-                player.MediaFailed += (_, args) =>
-                {
-                    EveMultiPreview.Services.DiagnosticsService.LogAlerts(
-                        AlertSoundLog.MediaFailedLine(repeat, alertType, character, soundFile, args.ErrorException?.Message));
-                    player.Close();
-                    lock (_soundPlayerLock) { _activeSoundPlayers.Remove(player); }
-                };
-                lock (_soundPlayerLock) { _activeSoundPlayers.Add(player); }
-                player.Open(new Uri(soundFile));
-                player.Play();
-            });
+            // Each alert has a player of its own, so alerts at the same time don't cut each other off.
+            SoundPlayback.Play(soundFile, loud / 100.0, error => EveMultiPreview.Services.DiagnosticsService.LogAlerts(
+                AlertSoundLog.MediaFailedLine(repeat, alertType, character, soundFile, error)));
 
             var playedAt = DateTime.UtcNow;
             lock (_soundCooldownLock) _soundCooldowns[cooldownKey] = playedAt;

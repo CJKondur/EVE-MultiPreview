@@ -291,6 +291,8 @@ public class AppSettings
     /// <summary>Keep the PC awake while EVE runs (IDEAS #46): App's KeepAwake holds Windows from sleeping while a
     /// character is logged in; the display may still turn off. New key: off in a file without it.</summary>
     public bool KeepPcAwake { get; set; } = false;
+    /// <summary>#138: the short note near the pointer after a hotkey or a menu item (ThumbnailManager.ShowTooltipFeedback).</summary>
+    public bool ShowPointerNotes { get; set; } = true;
 
     /// <summary>"Client memory high" (IDEAS #45): the working set in MB at which a client is told once (512 to 65,536),
     /// how far above its lowest per-minute sample it may grow (128 to 32,768 MB) and the time that is measured over
@@ -613,9 +615,6 @@ public class AppSettings
     public string CharSelectForwardHotkey { get; set; } = "";
     public string CharSelectBackwardHotkey { get; set; } = "";
 
-    // ── Thumbnail Groups (global) ───────────────────────────────────
-    public List<ThumbnailGroup> ThumbnailGroups { get; set; } = new();
-
     // ── Thumbnail Annotations ───────────────────────────────────────
     // Per-character custom label text (e.g. "Scout", "DPS", "Logi").
     public Dictionary<string, string> ThumbnailAnnotations { get; set; } = new();
@@ -711,6 +710,9 @@ public class AppSettings
     [JsonIgnore] public bool ManageAffinity { get => _cp.ManageAffinity; set => _cp.ManageAffinity = value; }
     [JsonIgnore] public bool AutoBalanceCores { get => _cp.AutoBalanceCores; set => _cp.AutoBalanceCores = value; }
     [JsonIgnore] public Dictionary<string, int> PerClientCores { get => _cp.PerClientCores; set => _cp.PerClientCores = value; }
+
+    // Per-profile colour groups proxy (#138; every profile shared one list before)
+    [JsonIgnore] public List<ThumbnailGroup> ThumbnailGroups { get => _cp.ThumbnailGroups; set => _cp.ThumbnailGroups = value; }
 
     // Per-profile hotkey groups proxy
     [JsonIgnore] public Dictionary<string, HotkeyGroup> HotkeyGroups { get => _cp.HotkeyGroups; set => _cp.HotkeyGroups = value; }
@@ -894,6 +896,9 @@ public class Profile
     public Dictionary<string, ClientPosition> ClientPositions { get; set; } = new();
     public Dictionary<string, HotkeyBinding> Hotkeys { get; set; } = new();
     public Dictionary<string, HotkeyGroup> HotkeyGroups { get; set; } = new();
+    /// <summary>The colour groups (Clients › Groups): name, colour, members. Each profile's own since #138; a profile from an older
+    /// file starts with a copy of the one list all profiles shared.</summary>
+    public List<ThumbnailGroup> ThumbnailGroups { get; set; } = new();
     public Dictionary<string, SecondaryThumbnailSettings> SecondaryThumbnails { get; set; } = new();
     public Dictionary<string, ThumbnailGroup> Groups { get; set; } = new();
     public Dictionary<string, int> ThumbnailVisibility { get; set; } = new();

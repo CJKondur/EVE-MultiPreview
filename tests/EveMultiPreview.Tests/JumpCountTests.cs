@@ -268,9 +268,10 @@ public class JumpCountTests
         Wire(golden, jumps, seen);
 
         var path = LateLocal(golden, late, "Jita");
-        golden.Poll();                                                     // found, read the first time: Jita is set, nothing is raised
-        Assert.Empty(seen);
+        golden.Poll();                                                     // found, read the first time: told as where it is (#138), not as a jump
+        Assert.Equal(new[] { (late, "", "Jita", true) }, seen);
         Assert.Equal(0, jumps.CountOf(late));
+        seen.Clear();
 
         File.AppendAllText(path, "\uFEFF" + Stamp + "EVE System > Channel changed to Local : Perimeter\r\n",
             new System.Text.UnicodeEncoding(bigEndian: false, byteOrderMark: false));

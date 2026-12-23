@@ -1152,7 +1152,7 @@ public class AlertEscalationTests
         // App writes those two lines through the helper with the repeat it was handed, and no line of its own that
         // names the character for a failure (mutant "the old interpolated line is back").
         var play = Member(App(), "private SoundResult PlayAlertSound(string character, string alertType, string severity, int repeat, int? volume)");
-        Assert.Contains("AlertSoundLog.MediaFailedLine(repeat, alertType, character, soundFile, args.ErrorException?.Message)", play);
+        Assert.Contains("AlertSoundLog.MediaFailedLine(repeat, alertType, character, soundFile, error)", play);
         Assert.Contains("AlertSoundLog.PlayErrorLine(repeat, alertType, character, ex)", play);
         Assert.DoesNotContain("MediaFailed for", play);
         Assert.DoesNotContain("ERROR playing", play);
@@ -1176,13 +1176,12 @@ public class AlertEscalationTests
         Assert.Equal("Later", AnswerBehind(play, "if (_doNotDisturb.Silences(s, severity, DateTime.Now))")); // not now
         Assert.Equal("Later", AnswerBehind(play, "if (AlertSoundChoice.StillWaits(lastPlay, DateTime.UtcNow, soundCooldown))")); // not now (FY-I1: UTC)
         Assert.Equal("Never", AnswerBehind(play, "if (string.IsNullOrEmpty(soundFile) || !System.IO.File.Exists(soundFile))"));
-        Assert.Equal("Played", AnswerBehind(play, "player.Play();"));
+        Assert.Equal("Played", AnswerBehind(play, "SoundPlayback.Play("));
         Assert.Equal("Never", AnswerBehind(play, "catch (Exception ex)"));
         Assert.Equal(6, play.Split("return SoundResult.").Length - 1);               // and no other way out
 
         Assert.Contains("int loud = volume ?? AlertEscalation.Volume(s.AlertSoundVolume, 0, false);", play);
-        Assert.Contains("new MediaPlayer { Volume = loud / 100.0 }", play);
-        Assert.Equal(1, play.Split("Volume = ").Length - 1);
+        Assert.Contains("SoundPlayback.Play(soundFile, loud / 100.0, ", play);
     }
 
     /// <summary>The sound's quiet times are read and written by three callers on two threads: the log reader's
@@ -1243,7 +1242,7 @@ public class AlertEscalationTests
         // So is the line written before the quiet time is asked: a waiting repeat would write it every second.
         Assert.Contains("if (repeat == 0) EveMultiPreview.Services.DiagnosticsService.LogAlerts(\n            $\"[Sound] enter: ", play);
 
-        var played = Between("player.Play();", "return SoundResult.Played;");
+        var played = Between("SoundPlayback.Play(", "return SoundResult.Played;");
         Assert.Contains("if (repeat == 0)", played);
         var line = played.Split('\n').Single(l => l.Contains("PLAYING repeat"));
         Assert.Contains("{repeat}", line);

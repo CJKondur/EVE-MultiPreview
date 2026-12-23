@@ -966,17 +966,17 @@
     <sys:String x:Key="L.S.Groups.Members">成员，按切换顺序排列。拖动名称即可移动。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Groups.AddMember">添加…</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Groups.AddMemberTitle">向分组添加角色</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.Groups.Scope">颜色对所有配置文件生效。按键和顺序属于当前配置文件。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Groups.Scope">颜色、按键和顺序都属于当前配置文件。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Groups.Delete">删除…</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Groups.DeleteTitle">删除分组</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.Groups.DeleteBoth">删除分组“{0}”？&#x0A;&#x0A;全部删除：其颜色将从所有配置文件中移除，其按键和顺序将从当前配置文件中移除。&#x0A;仅当前配置文件的按键：移除按键和顺序，颜色分组保留。</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.Groups.DeleteColour">删除分组“{0}”？其颜色将从所有配置文件中移除。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Groups.DeleteBoth">删除分组“{0}”？&#x0A;&#x0A;删除整个分组：其颜色、按键和顺序将从当前配置文件中移除。&#x0A;仅当前配置文件的按键：移除按键和顺序，颜色分组保留。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Groups.DeleteColour">删除分组“{0}”？其颜色将从当前配置文件中移除。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Groups.DeleteKeys">从当前配置文件中删除分组“{0}”？</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.clients.groups.Intro">分组是一组共用边框颜色、并拥有各自上一个和下一个切换键的角色。可用于舰队、采矿队或侦察队。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.clients.groups.keys.Title">在分组内切换</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.clients.groups.keys.Body">**下一个客户端**和**上一个客户端**会按显示的顺序在分组成员之间切换。将一个名称拖到另一个名称上可移到该位置，拖到空白处则移到最后。&#x0A;&#x0A;一个角色可以属于多个分组。共用同一个“下一个”键的分组会合并为一个列表轮流切换。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.clients.groups.scope.Title">颜色与配置文件</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.clients.groups.scope.Body">分组的**颜色**在每个配置文件中都生效。它的**按键**和**顺序**属于当前配置文件，因此每个配置文件的切换方式可以不同。&#x0A;&#x0A;开启**显示分组边框**，即可用分组颜色绘制每个成员的缩略图。&#x0A;&#x0A;**删除**会询问是移除整个分组（包括颜色），还是仅移除当前配置文件的按键和顺序。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.clients.groups.scope.Body">分组的**颜色**、**按键**和**顺序**都属于当前配置文件，因此每个配置文件可以使用不同的颜色和切换方式。新名称会应用到所有包含该分组的配置文件。&#x0A;&#x0A;开启**显示分组边框**，即可用分组颜色绘制每个成员的缩略图。&#x0A;&#x0A;**删除**会询问是移除整个分组（包括颜色），还是仅移除当前配置文件的按键和顺序。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Page.clients.characters">角色</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Page.clients.characters.Desc">你的角色、按键和缩略图。打开某个角色即可查看它的全部设置。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.clients.characters.list">所有角色</sys:String> <!-- draft -->
@@ -1586,7 +1586,7 @@
     <sys:String x:Key="L.S.alerts.events.ignoreSmartbomb">忽略立体炸弹伤害</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.ignoreSmartbomb.Desc">立体炸弹命中时不会触发攻击警报，也不会闪烁受攻击边框；其他武器仍会触发。立体炸弹伤害仍计入统计叠加层。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.underFire">受攻击边框</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.alerts.events.underFire.Desc">该客户端受到玩家或 NPC 伤害时，缩略图会闪烁红色。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.underFire.Desc">当你在其他客户端时，若该客户端受到伤害，缩略图会闪烁红色。在 PVE 模式下，NPC 的攻击不计入。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.underFireTime">受攻击边框持续</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.underFireTime.Desc">最后一次受击后边框消失前的秒数。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.alerts.events.repeats">重复</sys:String> <!-- draft -->
@@ -1625,7 +1625,7 @@
     <sys:String x:Key="L.Help.alerts.events.logs.Title">警报从哪里来</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.events.logs.Body">- **聊天日志**让 MultiPreview 知道每个客户端所在的星系。&#x0A;- **游戏日志**包含战斗、舰队、对话和采矿的记录，并为统计叠加层提供数据。&#x0A;&#x0A;两者默认开启，并从 EVE 的默认文件夹读取。只有移动过 EVE 日志时才需要更改文件夹。更改会立即生效，读取会从原位置继续，因此不会重复提示。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.events.combat.Title">PVE 模式与受攻击边框</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.alerts.events.combat.Body">**PVE 模式**适用于刷怪和任务：NPC 攻击或扰断你时不再触发警报，玩家仍会触发，但日志行中名字不带军团或联盟代号的玩家不会。不过，玩家或无人机的攻击未命中时仍会触发警报。游戏不是英文时，MultiPreview 无法从日志中读出攻击者的名字，会把该攻击者当作玩家，因此 PVE 模式会对每次受击都触发警报。&#x0A;&#x0A;**忽略立体炸弹伤害**可在客户端受到立体炸弹命中时避免缩略图闪烁：立体炸弹装备既不会触发攻击警报，也不会闪烁受攻击边框，而其他武器仍会触发警报，伤害也仍计入统计叠加层。&#x0A;&#x0A;**受攻击边框**在该客户端受到伤害时于缩略图上闪烁红色，并在最后一次受击几秒后消失。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.events.combat.Body">**PVE 模式**适用于刷怪和任务：NPC 攻击或扰断你时不再触发警报，玩家仍会触发，但日志行中名字不带军团或联盟代号的玩家不会。不过，玩家或无人机的攻击未命中时仍会触发警报。游戏不是英文时，MultiPreview 无法从日志中读出攻击者的名字，会把该攻击者当作玩家，因此 PVE 模式会对每次受击都触发警报。&#x0A;&#x0A;**忽略立体炸弹伤害**可在客户端受到立体炸弹命中时避免缩略图闪烁：立体炸弹装备既不会触发攻击警报，也不会闪烁受攻击边框，而其他武器仍会触发警报，伤害也仍计入统计叠加层。&#x0A;&#x0A;**受攻击边框**在该客户端受到伤害时于缩略图上闪烁红色，并在最后一次受击几秒后消失。 你正在使用的客户端不会闪烁；在 **PVE 模式**下，NPC 的攻击不会触发闪烁。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.events.table.Title">事件表</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.events.table.Body">每一行是一种警报。&#x0A;- **严重程度**对每个事件是固定的。它决定事件的颜色、闪烁速度和通知选择（外观 &amp; 严重程度）。&#x0A;- **颜色**为单个事件指定专属颜色；↺ 恢复为严重程度的颜色。&#x0A;- **持续**是警报停留在缩略图上的时间。&#x0A;- **角标**在缩略图上统计该事件；**常亮**保持边框常亮而不闪烁。&#x0A;- **开启**可对所有人关闭该事件；分组仍可为其成员开启它（下方的按分组设置警报）。&#x0A;- **晶体损坏**仅适用于采矿模块，武器的晶体被摧毁时不会触发。&#x0A;- **无人机返航**在你开启之前保持关闭。只会读取 EVE 的英文召回日志行；游戏使用其他语言时，可以用自定义规则来匹配你的那一行。&#x0A;- **后勤空闲**在你为某个分组开启之前保持关闭。当某个后勤角色已有 20 秒没有发出远程维修，而你在同一星系的另一个角色正在受到伤害时，它会提醒你。为存放你后勤角色的分组开启它（下方的按分组设置警报）即可，且只有这类分组中的角色才算后勤；此表中的总开关不会标记任何人。日志里没有舰队名单，所以这里的舰队指你自己在同一星系的角色。&#x0A;&#x0A;**静默时间**可在几秒内阻止同一警报为某个角色重复触发。**按严重程度设置静默时间**（外观 &amp; 严重程度）可为每种严重程度单独设置。</sys:String> <!-- draft -->
     <!-- Alerts › Look & severity (Plan 3c) -->
@@ -1988,7 +1988,7 @@
     <sys:String x:Key="L.S.character.coreStale">已固定到核心 {0}，但这台电脑没有该核心，因此该固定不起作用。请选择一个核心，或选择“自动”来移除固定。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.CoreTable.Stale">核心 {0}（这台电脑上没有）</sys:String> <!-- draft -->
     <!-- The group delete question's buttons (Plan 3d) -->
-    <sys:String x:Key="L.S.Groups.DeleteEverywhere">全部删除</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Groups.DeleteEverywhere">删除整个分组</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Groups.DeleteKeysOnly">仅当前配置文件的按键</sys:String> <!-- draft -->
     <!-- Phase 2 surfaces (Plan 4) -->
     <sys:String x:Key="L.Tray.ProfileFmt">配置文件：{0}</sys:String> <!-- draft -->
@@ -2455,8 +2455,12 @@
     <sys:String x:Key="L.S.Push.Status.Limited">Discord 要求 MultiPreview 放慢发送速度。消息正在排队等候。</sys:String> <!-- draft -->
     <!-- Ideas batch 8 (Plan 12) -->
     <sys:String x:Key="L.S.Sec.app.general.session">游戏期间</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.app.general.notes">快捷键后的简短提示</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.app.general.notes.Desc">用一条小提示说明快捷键或菜单项刚刚做了什么，例如快捷键已暂停。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.app.general.keepAwake">EVE 运行时保持电脑唤醒</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.app.general.keepAwake.Desc">只要有角色登录，Windows 就不会进入睡眠。屏幕仍然可以关闭。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.app.general.notes.Title">简短提示</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.app.general.notes.Body">开启**快捷键后的简短提示**后，MultiPreview 会用一条小提示说明快捷键或菜单项刚刚做了什么，例如某个客户端已静音。不需要时可以关闭；警报不受影响。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.app.general.keepAwake.Title">保持电脑唤醒</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.app.general.keepAwake.Body">当 Windows 因为没人动过鼠标而让电脑进入睡眠时，挖矿或工业的会话就会中断。开启**EVE 运行时保持电脑唤醒**后，只要至少有一个客户端登录了角色，MultiPreview 就会请求 Windows 不要睡眠。&#x0A;&#x0A;- 屏幕仍会按自己的计时关闭。&#x0A;- 停在登录界面的客户端不算。&#x0A;- 最后一个角色的客户端关闭、你关掉此选项或 MultiPreview 退出时，Windows 又可以睡眠了。如果 MultiPreview 意外停止，Windows 会自行释放这个请求。</sys:String> <!-- draft -->
     <sys:String x:Key="L.AlertEvt.client_memory">客户端内存过高</sys:String> <!-- draft -->

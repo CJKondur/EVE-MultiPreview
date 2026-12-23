@@ -2565,6 +2565,7 @@ public sealed class ThumbnailManager : IDisposable
             // client never loses its selection highlight.
             if (isActive)
             {
+                thumb.SetUnderFire(false);   // switching to the client ends its pulse (#138); a later hit starts it again
                 // Active border — honor ShowClientHighlightBorder. When disabled,
                 // the active thumbnail gets no highlight at all (thickness 0) even
                 // while focused.
@@ -2779,6 +2780,7 @@ public sealed class ThumbnailManager : IDisposable
 
     public void ShowTooltipFeedback(string message)
     {
+        if (!_settings.Settings.ShowPointerNotes) return;   // App › General (#138)
         Application.Current?.Dispatcher.Invoke(() =>
         {
             try
@@ -2812,6 +2814,7 @@ public sealed class ThumbnailManager : IDisposable
                         Margin = new Thickness(8, 4, 8, 4)
                     }
                 };
+                Views.NoActivate.Apply(_tooltipWindow);   // out of Alt+Tab, and a click on it leaves the client in front (#138)
                 _tooltipWindow.Show();
 
                 // Auto-dismiss after 1500ms (AHK: SetTimer(() => ToolTip(), -1500))
@@ -4044,7 +4047,8 @@ public sealed class ThumbnailManager : IDisposable
         Application.Current?.Dispatcher.BeginInvoke(() =>
         {
             var thumb = FindThumbnailByCharacter(characterName);
-            thumb?.SetUnderFire(true);
+            // Not on the client in front (#138): the player sees its own shields.
+            if (thumb != null && !InFront(thumb.EveHwnd, Interop.User32.GetForegroundWindow())) thumb.SetUnderFire(true);
         });
     }
 

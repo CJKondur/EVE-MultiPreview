@@ -82,9 +82,9 @@ public class LogReaderDoesNotWaitTests
         Assert.DoesNotContain(".Message", body);                                                          // a message can quote a name
         int record = body.IndexOf("ErrorLog.Shared.Record(", StringComparison.Ordinal);
         Assert.DoesNotContain("character", body[record..body.IndexOf(");", record, StringComparison.Ordinal)]);   // nobody's name in the record
-        // The play's own wait for the window (it answers whether the sound started) is the repeats' path and stays.
+        // The play itself waits for no window: the player belongs to no thread (#138).
         var play = BodyOf(app, "private SoundResult PlayAlertSound(string character, string alertType, string severity, int repeat, int? volume)");
-        Assert.Equal(1, play.Split("Dispatcher.Invoke(").Length - 1);
+        Assert.DoesNotContain("Dispatcher.Invoke(", play);
     }
 
     /// <summary>P57 (Plan 26): a sound that was posted and reaches the window's thread after the exit began plays nothing

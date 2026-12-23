@@ -949,17 +949,17 @@
     <sys:String x:Key="L.S.Groups.Members">멤버, 전환 순서대로. 이름을 끌어서 옮기세요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Groups.AddMember">추가…</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Groups.AddMemberTitle">그룹에 캐릭터 추가</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.Groups.Scope">색은 모든 프로필에 적용돼요. 키와 순서는 이 프로필에 속해요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Groups.Scope">색, 키, 순서는 이 프로필에 속해요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Groups.Delete">삭제…</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Groups.DeleteTitle">그룹 삭제</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.Groups.DeleteBoth">'{0}' 그룹을 삭제할까요?&#x0A;&#x0A;모든 곳에서 삭제: 색은 모든 프로필에서, 키와 순서는 이 프로필에서 사라져요.&#x0A;이 프로필의 키만: 키와 순서는 제거되고, 색 그룹은 남아요.</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.Groups.DeleteColour">'{0}' 그룹을 삭제할까요? 색이 모든 프로필에서 사라져요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Groups.DeleteBoth">'{0}' 그룹을 삭제할까요?&#x0A;&#x0A;그룹 삭제하기: 색, 키, 순서가 이 프로필에서 사라져요.&#x0A;이 프로필의 키만: 키와 순서는 제거되고, 색 그룹은 남아요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Groups.DeleteColour">'{0}' 그룹을 삭제할까요? 색이 이 프로필에서 사라져요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Groups.DeleteKeys">'{0}' 그룹을 이 프로필에서 삭제할까요?</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.clients.groups.Intro">그룹은 테두리 색을 공유하고 자체 다음·이전 키를 가진 캐릭터 모음이에요. 함대, 채굴 팀, 정찰대 등에 사용하세요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.clients.groups.keys.Title">그룹 안에서 전환하기</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.clients.groups.keys.Body">**다음 클라이언트**와 **이전 클라이언트**는 표시된 순서대로 그룹 멤버 사이를 전환해요. 이름을 다른 이름 위로 끌면 그 자리로, 빈 공간으로 끌면 맨 뒤로 이동해요.&#x0A;&#x0A;캐릭터는 여러 그룹에 속할 수 있어요. 같은 다음 키를 쓰는 그룹은 하나의 목록처럼 번갈아 전환돼요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.clients.groups.scope.Title">색과 프로필</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.clients.groups.scope.Body">그룹의 **색**은 모든 프로필에 적용돼요. **키**와 **순서**는 현재 프로필에 속하므로 프로필마다 전환 방식이 다를 수 있어요.&#x0A;&#x0A;**그룹 테두리 표시**를 켜면 모든 멤버의 미리보기가 그룹 색으로 칠해져요.&#x0A;&#x0A;**삭제**하면 색을 포함한 그룹 전체를 지울지, 이 프로필의 키와 순서만 지울지 물어요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.clients.groups.scope.Body">그룹의 **색**, **키**, **순서**는 현재 프로필에 속하므로 프로필마다 색과 전환 방식이 다를 수 있어요. 새 이름은 그 그룹이 있는 모든 프로필에 적용돼요.&#x0A;&#x0A;**그룹 테두리 표시**를 켜면 모든 멤버의 미리보기가 그룹 색으로 칠해져요.&#x0A;&#x0A;**삭제**하면 색을 포함한 그룹 전체를 지울지, 이 프로필의 키와 순서만 지울지 물어요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Page.clients.characters">캐릭터</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Page.clients.characters.Desc">내 캐릭터와 단축키, 미리보기예요. 캐릭터를 열면 모든 정보를 볼 수 있어요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.clients.characters.list">모든 캐릭터</sys:String> <!-- draft -->
@@ -1569,7 +1569,7 @@
     <sys:String x:Key="L.S.alerts.events.ignoreSmartbomb">스마트밤 피해 무시</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.ignoreSmartbomb.Desc">스마트밤에 맞아도 공격 알림이 울리거나 피격 테두리가 깜빡이지 않아요. 다른 무기는 계속 울려요. 스마트밤 피해는 통계 오버레이에 계속 포함돼요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.underFire">피격 테두리</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.alerts.events.underFire.Desc">해당 클라이언트가 플레이어나 NPC에게 피해를 받는 동안 썸네일이 붉게 깜빡여요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.underFire.Desc">다른 클라이언트에 있는 동안 해당 클라이언트가 피해를 받으면 썸네일이 붉게 깜빡여요. PVE 모드에서는 NPC의 공격은 세지 않아요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.underFireTime">피격 테두리 지속</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.underFireTime.Desc">마지막 피격 후 테두리가 사라지기까지의 초.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.alerts.events.repeats">반복</sys:String> <!-- draft -->
@@ -1608,7 +1608,7 @@
     <sys:String x:Key="L.Help.alerts.events.logs.Title">알림이 오는 곳</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.events.logs.Body">- **채팅 로그**는 각 클라이언트가 어느 성계에 있는지 MultiPreview에 알려 줘요.&#x0A;- **게임 로그**에는 전투, 함대, 대화, 채굴 줄이 들어 있으며 통계 오버레이에도 쓰여요.&#x0A;&#x0A;둘 다 기본으로 켜져 있고 EVE의 기본 폴더에서 읽어요. EVE 로그를 옮겼을 때만 폴더를 바꾸세요. 변경은 바로 적용되고 읽기는 이전 위치에서 이어지므로 알림이 두 번 뜨지 않아요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.events.combat.Title">PVE 모드와 피격 테두리</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.alerts.events.combat.Body">**PVE 모드**는 래팅과 미션용이에요. NPC가 나를 공격하거나 스크램해도 더 이상 알림이 울리지 않고, 플레이어는 울려요. 다만 로그 줄에 코퍼레이션이나 얼라이언스 티커가 나오지 않는 플레이어는 울리지 않아요. 그래도 플레이어나 드론의 공격이 빗나가면 알림이 울려요. 게임이 영어가 아닌 클라이언트에서는 MultiPreview가 로그에서 공격자 이름을 읽지 못해 그 공격자를 플레이어로 세므로, PVE 모드가 모든 피격에 알림을 울려요.&#x0A;&#x0A;**스마트밤 피해 무시**는 클라이언트가 스마트밤에 맞을 때 썸네일이 깜빡이지 않게 해요. 스마트밤 모듈에는 공격 알림과 피격 테두리가 모두 뜨지 않으며, 다른 무기는 계속 알림을 울리고 피해는 통계 오버레이에 계속 포함돼요.&#x0A;&#x0A;**피격 테두리**는 해당 클라이언트가 피해를 받는 동안 썸네일에서 붉게 깜빡이고, 마지막 피격 몇 초 뒤에 사라져요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.events.combat.Body">**PVE 모드**는 래팅과 미션용이에요. NPC가 나를 공격하거나 스크램해도 더 이상 알림이 울리지 않고, 플레이어는 울려요. 다만 로그 줄에 코퍼레이션이나 얼라이언스 티커가 나오지 않는 플레이어는 울리지 않아요. 그래도 플레이어나 드론의 공격이 빗나가면 알림이 울려요. 게임이 영어가 아닌 클라이언트에서는 MultiPreview가 로그에서 공격자 이름을 읽지 못해 그 공격자를 플레이어로 세므로, PVE 모드가 모든 피격에 알림을 울려요.&#x0A;&#x0A;**스마트밤 피해 무시**는 클라이언트가 스마트밤에 맞을 때 썸네일이 깜빡이지 않게 해요. 스마트밤 모듈에는 공격 알림과 피격 테두리가 모두 뜨지 않으며, 다른 무기는 계속 알림을 울리고 피해는 통계 오버레이에 계속 포함돼요.&#x0A;&#x0A;**피격 테두리**는 해당 클라이언트가 피해를 받는 동안 썸네일에서 붉게 깜빡이고, 마지막 피격 몇 초 뒤에 사라져요. 지금 사용 중인 클라이언트에서는 깜빡이지 않고, **PVE 모드**에서는 NPC의 공격으로 시작되지 않아요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.events.table.Title">이벤트 표</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.events.table.Body">각 행은 알림 한 종류예요.&#x0A;- **심각도**는 이벤트마다 고정이에요. 이벤트의 색상, 깜빡임 속도, 토스트 선택을 정해요(모양 &amp; 심각도).&#x0A;- **색상**은 이벤트 하나에 고유 색상을 줘요. ↺는 심각도 색상으로 되돌려요.&#x0A;- **지속**은 알림이 썸네일에 남는 시간이에요.&#x0A;- **배지**는 썸네일에서 이벤트를 세요. **고정**은 깜빡이는 대신 테두리를 유지해요.&#x0A;- **켜짐**은 모두에게서 이벤트를 꺼요. 그래도 그룹은 구성원에게 다시 켤 수 있어요(아래의 그룹별 알림).&#x0A;- **크리스탈 파손**은 채굴 모듈에서만 울려요. 무기의 크리스탈이 파괴돼도 울리지 않아요.&#x0A;- **드론 복귀 중**은 켜기 전까지 꺼져 있어요. EVE의 영어 드론 회수 로그 줄만 읽어요. 게임이 다른 언어라면 사용자 지정 규칙으로 해당 줄을 인식할 수 있어요.&#x0A;- **Logi 대기 중**은 그룹에서 켜기 전까지 꺼져 있어요. 같은 시스템에 있는 다른 캐릭터가 피해를 입는 동안 Logi가 20초 동안 원격 수리를 보내지 않으면 알려 줘요. Logi가 있는 그룹에서 켜기만 하면 돼요(아래의 그룹별 알림). 이 이벤트를 켠 그룹의 캐릭터만 Logi로 취급되고, 이 표의 스위치로는 아무도 지정되지 않아요. 로그에는 함대 목록이 없어서, 여기서 함대는 같은 시스템에 있는 내 캐릭터들을 뜻해요.&#x0A;&#x0A;**대기 시간**은 같은 알림이 캐릭터에게 몇 초 동안 반복되는 것을 막아요. **심각도별 대기 시간**(모양 &amp; 심각도)은 심각도마다 자기 시간을 줘요.</sys:String> <!-- draft -->
     <!-- Alerts › Look & severity (Plan 3c) -->
@@ -1971,7 +1971,7 @@
     <sys:String x:Key="L.S.character.coreStale">코어 {0}에 고정되어 있지만 이 PC에는 해당 코어가 없어 고정이 적용되지 않아요. 코어를 선택하거나 '자동'을 선택해 고정을 해제하세요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.CoreTable.Stale">코어 {0} (이 PC에 없음)</sys:String> <!-- draft -->
     <!-- The group delete question's buttons (Plan 3d) -->
-    <sys:String x:Key="L.S.Groups.DeleteEverywhere">모든 곳에서 삭제</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Groups.DeleteEverywhere">그룹 삭제하기</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Groups.DeleteKeysOnly">이 프로필의 키만</sys:String> <!-- draft -->
     <!-- Phase 2 surfaces (Plan 4) -->
     <sys:String x:Key="L.Tray.ProfileFmt">프로필: {0}</sys:String> <!-- draft -->
@@ -2438,8 +2438,12 @@
     <sys:String x:Key="L.S.Push.Status.Limited">Discord가 MultiPreview에 천천히 보내 달라고 했어요. 메시지가 차례를 기다려요.</sys:String> <!-- draft -->
     <!-- Ideas batch 8 (Plan 12) -->
     <sys:String x:Key="L.S.Sec.app.general.session">플레이하는 동안</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.app.general.notes">단축키 후 짧은 메모</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.app.general.notes.Desc">단축키나 메뉴 항목이 방금 무엇을 했는지 작은 메모로 알려요. 예를 들면 단축키가 일시 중지되었다는 내용이에요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.app.general.keepAwake">EVE가 실행되는 동안 PC 깨어 있게 하기</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.app.general.keepAwake.Desc">캐릭터가 로그인해 있는 동안 Windows가 절전 모드로 들어가지 않아요. 화면은 그대로 꺼질 수 있어요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.app.general.notes.Title">짧은 메모</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.app.general.notes.Body">**단축키 후 짧은 메모**를 켜면 단축키나 메뉴 항목이 방금 무엇을 했는지 작은 메모로 알려요. 예를 들면 클라이언트가 음소거되었다는 내용이에요. 필요 없으면 끄세요. 알림에는 영향이 없어요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.app.general.keepAwake.Title">PC 깨어 있게 하기</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.app.general.keepAwake.Body">마우스를 아무도 만지지 않아서 Windows가 PC를 절전 모드로 보내면 채굴이나 산업 세션이 끊겨요. **EVE가 실행되는 동안 PC 깨어 있게 하기**를 켜면, 캐릭터가 로그인한 클라이언트가 하나라도 있는 동안 MultiPreview가 Windows에 절전 모드로 들어가지 말라고 요청해요.&#x0A;&#x0A;- 화면은 자체 타이머에 따라 계속 꺼져요.&#x0A;- 로그인 화면에 있는 클라이언트는 세지 않아요.&#x0A;- 마지막 캐릭터의 클라이언트가 닫히거나, 이 설정을 끄거나, MultiPreview가 종료되면 Windows는 다시 절전 모드로 들어갈 수 있어요. MultiPreview가 예기치 않게 멈추면 Windows가 요청을 스스로 해제해요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.AlertEvt.client_memory">클라이언트 메모리 높음</sys:String> <!-- draft -->

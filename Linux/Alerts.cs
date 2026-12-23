@@ -175,9 +175,13 @@ public sealed class Alerts : IDisposable
     public static void Say(string text, int milliseconds = 3000)
     {
         Console.WriteLine(text);
+        if (!NotesOn) return;   // App › General (#138): the console line stays
         Run("notify-send", "--app-name=EVE MultiPreview", "--expire-time=" + milliseconds,
             "--hint=string:x-canonical-private-synchronous:evemp-hotkey", text);
     }
+
+    /// <summary>Whether <see cref="Say"/> shows its notes (ShowPointerNotes): followed at start and after every change.</summary>
+    private static bool NotesOn = true;
 
     private static T Ui<T>(Func<T> read) =>
         Dispatcher.UIThread.CheckAccess() ? read() : Dispatcher.UIThread.Invoke(read);
@@ -259,6 +263,7 @@ public sealed class Alerts : IDisposable
     /// alerts), the time an event waits before it alerts again, per event and (IDEAS P28) per severity.</summary>
     private void ApplyMonitorOptions()
     {
+        NotesOn = S.ShowPointerNotes;
         _monitor.PveMode = S.PveMode;
         _monitor.IgnoreSmartbombDamage = S.IgnoreSmartbombDamage;
         _monitor.SetCooldown(S.AlertCooldown);

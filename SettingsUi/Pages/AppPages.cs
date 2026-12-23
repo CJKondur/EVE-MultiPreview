@@ -19,6 +19,7 @@ public static class AppPages
     {
         new HelpTopic("app.general", "language", new[] { "app.general.language", "app.general.scale" }),
         new HelpTopic("app.general", "startup", new[] { "app.general.startupSettings", "app.general.startWithWindows" }),
+        new HelpTopic("app.general", "notes", new[] { "app.general.notes" }),
         new HelpTopic("app.general", "keepAwake", new[] { "app.general.keepAwake" }),
         new HelpTopic("app.general", "downtime", new[] { "app.general.downtime" }),
         new HelpTopic("app.general", "tranquility", new[] { "app.general.tranquility" }),
@@ -83,6 +84,7 @@ public static class AppPages
         // IDEAS batch 8: App reads both on its half-second timer, so a change only saves.
         new SectionDef("app.general.session", new PageItem[]
         {
+            new SettingItem(Setting.Toggle("app.general.notes", s => s.ShowPointerNotes)),   // read at every note (#138)
             new SettingItem(Setting.Toggle("app.general.keepAwake", s => s.KeepPcAwake)),
             new SettingItem(Setting.Toggle("app.general.downtime", s => s.DowntimeWarnings)),
             // IDEAS #34, P120: App polls on its half-second timer, so a change only saves. The status check itself is not

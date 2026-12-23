@@ -379,8 +379,8 @@ public class ThumbnailWindow : Form
         set
         {
             bool shouldShow = value == WpfVisibility.Visible;
-            if (shouldShow) { if (!Visible && !HeldHidden) Show(); }
-            else { if (Visible) Hide(); }
+            if (shouldShow) { if (!Visible && !HeldHidden) { Show(); _textHidden = false; _textOverlay?.Show(); } }
+            else { if (Visible) HideWithOverlay(); }
         }
     }
 
@@ -1339,7 +1339,7 @@ public class ThumbnailWindow : Form
         // Reserve un-composited strip for BOTH the main border and the nested
         // inner alert border (#71); otherwise the DWM thumbnail would paint over
         // the inner band and hide it.
-        int b = Math.Max(0, _borderThickness) + Math.Max(0, _alertBorderThickness);
+        int b = Math.Max(0, DrawnBorderThickness) + Math.Max(0, _alertBorderThickness);
         int w = Math.Max(1, base.Width);
         int h = Math.Max(1, base.Height);
 
@@ -1431,7 +1431,7 @@ public class ThumbnailWindow : Form
             User32.SetLayeredWindowAttributes(_ownHwnd, 0, opacity, User32.LWA_ALPHA);
 
         if (_textOverlay != null)
-            _textOverlay.Visibility = opacity == 0 || HeldHidden ? WpfVisibility.Collapsed : WpfVisibility.Visible;   // IDEAS #35: a held thumbnail's text stays hidden
+            _textOverlay.Visibility = opacity == 0 || HeldHidden || _textHidden ? WpfVisibility.Collapsed : WpfVisibility.Visible;   // IDEAS #35: a held thumbnail's text stays hidden
 
         ApplyThumbnailPresentation();
         if (IsHandleCreated) Invalidate();
@@ -1523,7 +1523,9 @@ public class ThumbnailWindow : Form
     public const int UnderFirePulseMs = 250;
     private bool _isUnderFire;
     private double _underFirePhase;
-    private int _borderThicknessBeforeUnderFire;
+    /// <summary>The main border as drawn: at least 3 px while under fire. <see cref="_borderThickness"/> stays the resting one all
+    /// along, so a border that changes during the pulse is the one shown after it (#138).</summary>
+    private int DrawnBorderThickness => _isUnderFire ? Math.Max(3, _borderThickness) : _borderThickness;
     private WpfColor? _underFireColor;
 
     public void SetUnderFire(bool active)
@@ -1532,13 +1534,7 @@ public class ThumbnailWindow : Form
         {
             _isUnderFire = true;
             _underFirePhase = 0;
-            _borderThicknessBeforeUnderFire = _borderThickness;
-
-            if (_borderThickness < 3)
-            {
-                _borderThickness = 3;
-                ApplyThumbnailPresentation();
-            }
+            ApplyThumbnailPresentation();
 
             _underFirePulseTimer?.Stop();
             _underFirePulseTimer?.Dispose();
@@ -1563,7 +1559,6 @@ public class ThumbnailWindow : Form
             _underFirePulseTimer = null;
             _underFireColor = null;
 
-            _borderThickness = _borderThicknessBeforeUnderFire;
             ApplyThumbnailPresentation();
             if (IsHandleCreated) Invalidate();
         }
@@ -1830,8 +1825,13 @@ public class ThumbnailWindow : Form
         }
     }
 
+    /// <summary>The thumbnail was hidden with its text: a change of opacity (a logout does one) must not bring the text back
+    /// without it (#138).</summary>
+    private bool _textHidden;
+
     public void HideWithOverlay()
     {
+        _textHidden = true;
         Hide();
         _textOverlay?.Hide();
     }
@@ -1856,6 +1856,7 @@ public class ThumbnailWindow : Form
     public void ShowWithOverlay()
     {
         if (HeldHidden) return;   // IDEAS #35: held by focus mode
+        _textHidden = false;
         Show();
         _textOverlay?.Show();
         // Re-assert z-order: a plain Show() re-inserts the window at a default
@@ -1887,7 +1888,7 @@ public class ThumbnailWindow : Form
         // frame still surrounds the content.
         if (_frozenFrame != null && _isDwmHidden)
         {
-            int b = Math.Max(0, _borderThickness);
+            int b = Math.Max(0, DrawnBorderThickness);
             var dest = new Rectangle(b, b,
                 Math.Max(1, ClientSize.Width - 2 * b),
                 Math.Max(1, ClientSize.Height - 2 * b));
@@ -1912,7 +1913,7 @@ public class ThumbnailWindow : Form
         // Under-fire pulse takes priority over the normal border.
         if (_isUnderFire && _underFireColor is WpfColor uc)
         {
-            using var pen = new Pen(Color.FromArgb(uc.A, uc.R, uc.G, uc.B), _borderThickness)
+            using var pen = new Pen(Color.FromArgb(uc.A, uc.R, uc.G, uc.B), DrawnBorderThickness)
             {
                 Alignment = PenAlignment.Inset
             };

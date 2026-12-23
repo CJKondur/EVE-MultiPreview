@@ -33,12 +33,12 @@ public static class CharacterForget
             foreach (var slot in p.ClientSlots) slot.Characters.RemoveAll(Same);
             foreach (var group in p.HotkeyGroups.Values) group.Characters.RemoveAll(Same);
             foreach (var group in p.Groups.Values) group.Members.RemoveAll(Same);
+            foreach (var group in p.ThumbnailGroups) group.Members.RemoveAll(Same);
         }
         Keys(s.ThumbnailAnnotations);
         Keys(s.ThumbnailLabelStyles);
         Keys(s.PerCharacterStats);
         Keys(s.StatWindowPositions);
-        foreach (var group in s.ThumbnailGroups) group.Members.RemoveAll(Same);
         s.QuickSwitchCardOrder.RemoveAll(Same);
     }
 

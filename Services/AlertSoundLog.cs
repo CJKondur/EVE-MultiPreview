@@ -7,7 +7,7 @@ namespace EveMultiPreview.Services;
 /// the event and which repeat it was.</summary>
 public static class AlertSoundLog
 {
-    /// <summary>A sound the player could not open (MediaPlayer.MediaFailed), with the one error it reported.</summary>
+    /// <summary>A sound the player could not open (SoundPlayback), with the one error it reported.</summary>
     public static string MediaFailedLine(int repeat, string alertType, string character, string file, string? error) =>
         repeat == 0
             ? $"[Sound] MediaFailed for {alertType} on '{character}' file='{file}': {error}"

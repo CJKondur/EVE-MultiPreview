@@ -949,17 +949,17 @@
     <sys:String x:Key="L.S.Groups.Members">メンバー（切り替え順）。名前をドラッグして移動できます。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Groups.AddMember">追加…</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Groups.AddMemberTitle">グループにキャラクターを追加</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.Groups.Scope">色はすべてのプロファイルに適用されます。キーと順序はこのプロファイルに属します。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Groups.Scope">色、キー、順序はこのプロファイルに属します。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Groups.Delete">削除…</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Groups.DeleteTitle">グループを削除</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.Groups.DeleteBoth">グループ「{0}」を削除しますか？&#x0A;&#x0A;すべて削除：色はすべてのプロファイルから、キーと順序はこのプロファイルから消えます。&#x0A;このプロファイルのキーのみ：キーと順序は削除され、色のグループは残ります。</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.Groups.DeleteColour">グループ「{0}」を削除しますか？ 色はすべてのプロファイルから消えます。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Groups.DeleteBoth">グループ「{0}」を削除しますか？&#x0A;&#x0A;グループを削除：色、キー、順序がこのプロファイルから消えます。&#x0A;このプロファイルのキーのみ：キーと順序は削除され、色のグループは残ります。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Groups.DeleteColour">グループ「{0}」を削除しますか？ 色はこのプロファイルから消えます。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Groups.DeleteKeys">グループ「{0}」をこのプロファイルから削除しますか？</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.clients.groups.Intro">グループは、枠の色を共有し、専用の次へ・前へキーを持つキャラクターのまとまりです。艦隊、採掘チーム、斥候などに使えます。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.clients.groups.keys.Title">グループ内での切り替え</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.clients.groups.keys.Body">**次のクライアント**と**前のクライアント**は、表示された順序でグループのメンバー間を切り替えます。名前を別の名前にドラッグするとその位置へ、空きスペースにドラッグすると末尾へ移動します。&#x0A;&#x0A;キャラクターは複数のグループに所属できます。同じ次へキーを持つグループは、1つのリストとして順番に切り替わります。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.clients.groups.scope.Title">色とプロファイル</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.clients.groups.scope.Body">グループの**色**はすべてのプロファイルで有効です。**キー**と**順序**は現在のプロファイルに属するため、プロファイルごとに切り替え方を変えられます。&#x0A;&#x0A;**グループの枠を表示**をオンにすると、各メンバーのサムネイルがグループの色で表示されます。&#x0A;&#x0A;**削除**では、色を含むグループ全体を削除するか、このプロファイルのキーと順序だけを削除するかを選べます。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.clients.groups.scope.Body">グループの**色**、**キー**、**順序**は現在のプロファイルに属するため、プロファイルごとに色や切り替え方を変えられます。新しい名前は、そのグループがあるすべてのプロファイルに適用されます。&#x0A;&#x0A;**グループの枠を表示**をオンにすると、各メンバーのサムネイルがグループの色で表示されます。&#x0A;&#x0A;**削除**では、色を含むグループ全体を削除するか、このプロファイルのキーと順序だけを削除するかを選べます。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Page.clients.characters">キャラクター</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Page.clients.characters.Desc">キャラクター、そのキー、サムネイルの一覧です。開くと、そのキャラクターのすべてを確認できます。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.clients.characters.list">すべてのキャラクター</sys:String> <!-- draft -->
@@ -1569,7 +1569,7 @@
     <sys:String x:Key="L.S.alerts.events.ignoreSmartbomb">スマートボムのダメージを無視</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.ignoreSmartbomb.Desc">スマートボムの被弾では攻撃アラートも被弾の枠の点滅も発生しません。他の武器では引き続き発生します。スマートボムのダメージは統計オーバーレイに引き続き加算されます。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.underFire">被弾の枠</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.alerts.events.underFire.Desc">そのクライアントがプレイヤーまたは NPC からダメージを受けている間、サムネイルが赤く点滅します。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.underFire.Desc">別のクライアントを操作中に、そのクライアントがダメージを受けている間、サムネイルが赤く点滅します。PVE モードでは NPC の攻撃は対象外です。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.underFireTime">被弾の枠の表示時間</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.underFireTime.Desc">最後の被弾から枠が消えるまでの秒数。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.alerts.events.repeats">繰り返し</sys:String> <!-- draft -->
@@ -1608,7 +1608,7 @@
     <sys:String x:Key="L.Help.alerts.events.logs.Title">アラートの出どころ</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.events.logs.Body">- **チャットログ**は各クライアントがどのシステムにいるかを MultiPreview に伝えます。&#x0A;- **ゲームログ**には戦闘・艦隊・会話・採掘の行が含まれ、統計オーバーレイにも使われます。&#x0A;&#x0A;どちらも既定でオンで、EVE の通常のフォルダから読み取ります。EVE のログを移動した場合のみフォルダを変更してください。変更はすぐに反映され、読み取りは元の位置から続くため、通知が重複して表示されることはありません。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.events.combat.Title">PVE モードと被弾の枠</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.alerts.events.combat.Body">**PVE モード**はラッティングやミッション向けです。NPC に撃たれたりスクランブルされてもアラートは出なくなり、プレイヤーなら出ます。ただし、ログの行にコーポレーションやアライアンスのティッカーが付いていないプレイヤーでは出ません。なお、プレイヤーやドローンの攻撃がミスした場合は、引き続きアラートが出ます。ゲームが英語でないクライアントでは、MultiPreview はログから攻撃者の名前を読み取れず、その攻撃者をプレイヤーとして扱うため、PVE モードはすべての被弾でアラートを出します。&#x0A;&#x0A;**スマートボムのダメージを無視**は、クライアントがスマートボムの被弾を受けたときにサムネイルが点滅しないようにします。スマートボムモジュールでは攻撃アラートも被弾の枠も発生せず、他の武器は引き続きアラートを出し、ダメージは統計オーバーレイに加算されます。&#x0A;&#x0A;**被弾の枠**は、そのクライアントがダメージを受けている間サムネイルで赤く点滅し、最後の被弾から数秒後に消えます。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.events.combat.Body">**PVE モード**はラッティングやミッション向けです。NPC に撃たれたりスクランブルされてもアラートは出なくなり、プレイヤーなら出ます。ただし、ログの行にコーポレーションやアライアンスのティッカーが付いていないプレイヤーでは出ません。なお、プレイヤーやドローンの攻撃がミスした場合は、引き続きアラートが出ます。ゲームが英語でないクライアントでは、MultiPreview はログから攻撃者の名前を読み取れず、その攻撃者をプレイヤーとして扱うため、PVE モードはすべての被弾でアラートを出します。&#x0A;&#x0A;**スマートボムのダメージを無視**は、クライアントがスマートボムの被弾を受けたときにサムネイルが点滅しないようにします。スマートボムモジュールでは攻撃アラートも被弾の枠も発生せず、他の武器は引き続きアラートを出し、ダメージは統計オーバーレイに加算されます。&#x0A;&#x0A;**被弾の枠**は、そのクライアントがダメージを受けている間サムネイルで赤く点滅し、最後の被弾から数秒後に消えます。 操作中のクライアントでは点滅せず、**PVE モード**では NPC の攻撃で点滅が始まることはありません。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.events.table.Title">イベント表</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.events.table.Body">各行が 1 種類のアラートです。&#x0A;- **重大度**はイベントごとに固定です。イベントの色、点滅の速さ、通知の選択を決めます（外観 &amp; 重大度）。&#x0A;- **色**は 1 つのイベントに専用の色を付けます。↺ で重大度の色に戻ります。&#x0A;- **継続**はアラートがサムネイルに残る時間です。&#x0A;- **バッジ**はサムネイル上でイベントを数えます。**点灯**は点滅ではなく枠を保持します。&#x0A;- **オン**でそのイベントを全員で無効にします。それでもグループは、そのメンバーに対してオンにできます（下のグループごとのアラート）。&#x0A;- **クリスタル破損**は採掘モジュールでのみ発生します。武器のクリスタルが破壊されても発生しません。&#x0A;- **ドローン帰還中**は、オンにするまで無効です。EVE の英語のドローン回収ログ行だけを読み取ります。ゲームが別の言語の場合は、カスタムルールで自分の行に一致させられます。&#x0A;- **Logi 待機中**は、グループでオンにするまで無効です。Logi が 20 秒間リモートリペアを送っていないのに、同じシステムにいる別のキャラクターがダメージを受けているときに知らせます。Logi のいるグループでオンにするだけで有効になります（下のグループごとのアラート）。Logi として数えられるのは、そのグループのキャラクターだけです。この表のスイッチでは誰も対象になりません。ログにはフリートの一覧がないため、ここでのフリートとは、同じシステムにいる自分のキャラクターのことです。&#x0A;&#x0A;**静止時間**は、同じアラートが同じキャラクターに数秒間繰り返されるのを防ぎます。**重大度ごとの静止時間**（外観 &amp; 重大度）は、重大度ごとに専用の時間を設定します。</sys:String> <!-- draft -->
     <!-- Alerts › Look & severity (Plan 3c) -->
@@ -1971,7 +1971,7 @@
     <sys:String x:Key="L.S.character.coreStale">コア {0} に固定されていますが、このPCにはそのコアがないため、固定は無効です。コアを選ぶか、「自動」を選んで固定を解除してください。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.CoreTable.Stale">コア {0}（このPCにはありません）</sys:String> <!-- draft -->
     <!-- The group delete question's buttons (Plan 3d) -->
-    <sys:String x:Key="L.S.Groups.DeleteEverywhere">すべて削除</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Groups.DeleteEverywhere">グループを削除</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Groups.DeleteKeysOnly">このプロファイルのキーのみ</sys:String> <!-- draft -->
     <!-- Phase 2 surfaces (Plan 4) -->
     <sys:String x:Key="L.Tray.ProfileFmt">プロファイル: {0}</sys:String> <!-- draft -->
@@ -2438,8 +2438,12 @@
     <sys:String x:Key="L.S.Push.Status.Limited">Discord から送信を遅くするよう求められました。メッセージは順番を待っています。</sys:String> <!-- draft -->
     <!-- Ideas batch 8 (Plan 12) -->
     <sys:String x:Key="L.S.Sec.app.general.session">プレイ中</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.app.general.notes">ホットキー後の短いメモ</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.app.general.notes.Desc">ホットキーやメニュー項目が何をしたかを小さなメモで知らせます。たとえばホットキーが一時停止中であることなどです。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.app.general.keepAwake">EVE の実行中は PC をスリープさせない</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.app.general.keepAwake.Desc">キャラクターがログインしている間、Windows はスリープしません。画面は消灯できます。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.app.general.notes.Title">短いメモ</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.app.general.notes.Body">**ホットキー後の短いメモ** をオンにすると、ホットキーやメニュー項目が何をしたかを小さなメモで知らせます。たとえばクライアントがミュートされたことなどです。不要ならオフにしてください。アラートには影響しません。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.app.general.keepAwake.Title">PC をスリープさせない</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.app.general.keepAwake.Body">マウスを誰も触らないために Windows が PC をスリープさせると、採掘や産業のセッションが途切れます。**EVE の実行中は PC をスリープさせない**をオンにすると、キャラクターがログインしているクライアントが 1 つ以上ある間、MultiPreview は Windows にスリープしないよう依頼します。&#x0A;&#x0A;- 画面は、それ自体のタイマーで消灯します。&#x0A;- ログイン画面のクライアントは数えません。&#x0A;- 最後のキャラクターのクライアントが閉じたとき、この設定をオフにしたとき、MultiPreview を終了したときは、Windows は再びスリープできます。MultiPreview が予期せず停止した場合も、Windows が自動で依頼を解除します。</sys:String> <!-- draft -->
     <sys:String x:Key="L.AlertEvt.client_memory">クライアントのメモリ使用量が多い</sys:String> <!-- draft -->

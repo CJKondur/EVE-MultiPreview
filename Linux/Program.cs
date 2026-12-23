@@ -1455,7 +1455,7 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
             thumb.ConfineDragsToMonitor = S.ConfineDragsToMonitor;
             thumb.HoverScale = S.ResizeThumbnailsOnHover ? S.HoverScale : 1.0;   // ThumbnailManager.HoverScaleFor
             thumb.SetBackground(Brush(S.ThumbnailBackgroundColor));   // S7: behind the picture until there is one
-            thumb.Apply(UnderFireLook(thumb.Client.Character, LoginLook(thumb.Client.Character, TemplateLook(thumb, Look(thumb.Client.Character, isActive, thumb.Hovered)))));
+            thumb.Apply(UnderFireLook(thumb.Client.Character, LoginLook(thumb.Client.Character, TemplateLook(thumb, Look(thumb.Client.Character, isActive, thumb.Hovered))), isActive));
             thumb.MenuOpen = _menu != null;
             thumb.Follow();   // a drag that ended or a pointer that left lets a waiting enlargement happen
             thumb.SetMark(MarkOf(thumb.Client.Window) ?? LoginMark(thumb.Client.Character));
@@ -1621,8 +1621,9 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
     /// the Windows thumbnail draws it) for UnderFireTimeoutSeconds after the last hit. An alert's own border wins while it shows.
     /// The alpha changes only every 250 ms, so Apply's early-out holds between steps: every changed look is a repaint the
     /// compositor puts over the clients, and a fight puts every client under fire at once.</summary>
-    private ThumbnailLook UnderFireLook(string character, ThumbnailLook look)
+    private ThumbnailLook UnderFireLook(string character, ThumbnailLook look, bool isActive)
     {
+        if (isActive) { _underFire.Remove(character); return look; }   // the player is looking at it (#138)
         if (!_underFire.TryGetValue(character, out var last)) return look;
         var now = DateTime.UtcNow;
         if (!S.EnableUnderFireIndicator || now < last || (now - last).TotalSeconds >= S.UnderFireTimeoutSeconds)
@@ -1630,7 +1631,7 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
             _underFire.Remove(character);
             return look;
         }
-        if (_alertBorders.ContainsKey(character)) return look;
+        if (S.AlertBorderThickness > 0 && _alertBorders.ContainsKey(character)) return look;
         double phase = Environment.TickCount64 / UnderFirePulseMs * 0.75;
         byte alpha = (byte)Math.Clamp(168 + 87 * Math.Sin(phase), 0, 255);
         return look with { Border = UnderFireBrush(alpha), BorderThickness = Math.Max(3, look.BorderThickness) };
@@ -1695,9 +1696,9 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
         // ThumbnailManager.ApplyActiveBorders: with "Show a border on the active client" off, the active one has no border at all.
         double thickness = isActive ? (S.ShowClientHighlightBorder ? S.ClientHighlightBorderThickness : 0)
             : BorderColorRule.ShowsInactiveBorder(S, character) ? S.InactiveClientBorderThickness : 0;
-        if (_alertBorders.TryGetValue(character, out var alert)
+        if (S.AlertBorderThickness > 0 && _alertBorders.TryGetValue(character, out var alert)   // 0 = no alert border, as on Windows (#138)
             && (alert.Steady || Environment.TickCount64 / alert.RateMs % 2 == 0))
-            (border, thickness) = (alert.Brush, Math.Max(1, S.AlertBorderThickness));
+            (border, thickness) = (alert.Brush, S.AlertBorderThickness);
         // Streamer mode: the name becomes "Client N", a label the player typed is left out (StreamerKind.Label).
         var label = S.ThumbnailAnnotations.TryGetValue(character, out var note) && !string.IsNullOrWhiteSpace(note)
             ? StreamerMask.Name(StreamerKind.Label, note)

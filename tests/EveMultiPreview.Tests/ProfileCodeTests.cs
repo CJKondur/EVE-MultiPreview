@@ -81,7 +81,7 @@ public class ProfileCodeTests
         p.PerClientAudioVolume[Alpha] = 40;
         s.ThumbnailAnnotations[Alpha] = "Fixture Scout";
         s.ThumbnailLabelStyles[Alpha] = new ThumbnailLabelStyle { Color = "#112233", Size = 14 };
-        s.ThumbnailGroups.Add(new ThumbnailGroup { Name = "Fixture Fleet", Color = "#ff0000", Members = { Alpha, Bravo, "Fixture Elsewhere" } });
+        p.ThumbnailGroups.Add(new ThumbnailGroup { Name = "Fixture Fleet", Color = "#ff0000", Members = { Alpha, Bravo, "Fixture Elsewhere" } });
         s.PerCharacterStats[Alpha] = new CharacterStatSettings();
         s.StatWindowPositions[Alpha] = new ThumbnailRect { X = 1, Y = 2, Width = 3, Height = 4 };
         s.QuickSwitchCardOrder.Add(Alpha);
@@ -148,7 +148,7 @@ public class ProfileCodeTests
         Assert.Equal("#4fc3f7", made.Groups["Fixture Miners"].Color);
         Assert.Equal("Fixture Scout", d.ThumbnailAnnotations[Alpha]);
         Assert.Equal(("#112233", 14), (d.ThumbnailLabelStyles[Alpha].Color, d.ThumbnailLabelStyles[Alpha].Size));
-        var fleet = Assert.Single(d.ThumbnailGroups);
+        var fleet = Assert.Single(made.ThumbnailGroups);
         Assert.Equal(("Fixture Fleet", "#ff0000"), (fleet.Name, fleet.Color));
         Assert.Equal(new[] { Alpha, Bravo }, fleet.Members);                                 // not the one the profile does not name
     }
@@ -642,7 +642,7 @@ public class ProfileCodeTests
         Assert.Equal(new[] { Bravo }, made.HotkeyGroups["Fixture Cycle"].Characters);
         Assert.Empty(d.ThumbnailAnnotations);
         Assert.Empty(d.ThumbnailLabelStyles);
-        Assert.Equal(new[] { Bravo }, Assert.Single(d.ThumbnailGroups).Members);
+        Assert.Equal(new[] { Bravo }, Assert.Single(made.ThumbnailGroups).Members);
         // A group no mapped character is in is not made, a global one or a profile one.
         Assert.DoesNotContain("Fixture Miners", made.Groups.Keys);
         // The look is the code's whatever the mapping.
@@ -650,7 +650,7 @@ public class ProfileCodeTests
         Assert.Equal(0, code.ApplyTo(d2, empty, new Dictionary<int, string>()));
         Assert.Equal(180, empty.ThumbnailOpacity);
         Assert.Empty(empty.ThumbnailPositions);
-        Assert.Empty(d2.ThumbnailGroups);
+        Assert.Empty(empty.ThumbnailGroups);
     }
 
     [Fact]
@@ -674,13 +674,13 @@ public class ProfileCodeTests
         var (d, made) = Destination();
         d.ThumbnailAnnotations["fixture alpha"] = "Mine";
         d.ThumbnailLabelStyles[Alpha] = new ThumbnailLabelStyle { Color = "#000000", Size = 9 };
-        d.ThumbnailGroups.Add(new ThumbnailGroup { Name = "Fixture Own", Color = "#00ff00", Members = { Alpha } });
+        made.ThumbnailGroups.Add(new ThumbnailGroup { Name = "Fixture Own", Color = "#00ff00", Members = { Alpha } });
         code.ApplyTo(d, made, code.DefaultMapping(code.Characters));
         Assert.Equal("Mine", d.ThumbnailAnnotations["fixture alpha"]);
         Assert.DoesNotContain(Alpha, d.ThumbnailAnnotations.Keys);
         Assert.Equal(("#000000", 9), (d.ThumbnailLabelStyles[Alpha].Color, d.ThumbnailLabelStyles[Alpha].Size));
-        Assert.Equal(new[] { Alpha }, d.ThumbnailGroups.First(g => g.Name == "Fixture Own").Members);   // already in a group: not added to a second
-        Assert.Equal(new[] { Bravo }, d.ThumbnailGroups.First(g => g.Name == "Fixture Fleet").Members); // Bravo had none: joins
+        Assert.Equal(new[] { Alpha }, made.ThumbnailGroups.First(g => g.Name == "Fixture Own").Members);   // already in a group: not added to a second
+        Assert.Equal(new[] { Bravo }, made.ThumbnailGroups.First(g => g.Name == "Fixture Fleet").Members); // Bravo had none: joins
     }
 
     [Fact]

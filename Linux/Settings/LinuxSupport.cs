@@ -203,6 +203,7 @@ internal static class LinuxSupport
         ["app.general.scale"] = S,            // LinuxLooks.Scale: the settings window's size (S4)
         ["app.general.startupSettings"] = S,  // Previews.Start (S3b)
         ["app.general.startWithWindows"] = W,
+        ["app.general.notes"] = S,   // Alerts.Say
         ["app.general.keepAwake"] = S, ["app.general.downtime"] = S,   // LinuxKeepAwake (systemd-inhibit), Previews.FollowDowntime (S3b)
         ["app.general.tranquility"] = S, ["app.general.tranquilityWaiting"] = S,   // S7: Previews.FollowTranquility, the shared watch; no live check on either platform yet (P120)
         ["app.general.jumpCalibration"] = S,  // Linux/ThumbnailMenu: Open range on Dotlan ›

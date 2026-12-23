@@ -65,19 +65,20 @@ public static class GroupAlertChoices
     /// is what every group chose about it.</summary>
     public static string ForgetEvent(string? json, string eventKey) => Text.ForgetEvent(json, eventKey);
 
-    /// <summary>The names groups go by, in every profile: every colour group, and every profile's groups with keys.
+    /// <summary>The names groups go by, in every profile: its colour groups and its groups with keys.
     /// A name in it is in use; every other name is free (MergedGroups.IsNameFree asks the same of one name).</summary>
     public static HashSet<string> GroupNames(AppSettings s)
     {
         var names = new HashSet<string>(StringComparer.Ordinal);
         if (s == null) return names;
-        if (s.ThumbnailGroups != null)
-            foreach (var colour in s.ThumbnailGroups)
-                if (!string.IsNullOrEmpty(colour?.Name)) names.Add(colour.Name);
         if (s.HotkeyGroups != null) names.UnionWith(s.HotkeyGroups.Keys);
         if (s.Profiles != null)
             foreach (var profile in s.Profiles.Values)
+            {
                 if (profile?.HotkeyGroups != null) names.UnionWith(profile.HotkeyGroups.Keys);
+                foreach (var colour in profile?.ThumbnailGroups ?? new())
+                    if (!string.IsNullOrEmpty(colour?.Name)) names.Add(colour.Name);
+            }
         return names;
     }
 

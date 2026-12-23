@@ -294,7 +294,7 @@ public sealed class ProfileCode
             Slots = Named(p.ClientSlots.Select(x => (x.Name, "", (IEnumerable<string>)x.Characters)), false, true),
             HotkeyGroups = Named(p.HotkeyGroups.Select(kv => (kv.Key, "", (IEnumerable<string>)kv.Value.Characters)), false, false),
             Groups = Named(p.Groups.Select(kv => (kv.Key, kv.Value.Color, (IEnumerable<string>)kv.Value.Members)), true, false),
-            ThumbnailGroups = Named(s.ThumbnailGroups.Select(g => (g.Name, g.Color, (IEnumerable<string>)g.Members)), true, true),
+            ThumbnailGroups = Named(p.ThumbnailGroups.Select(g => (g.Name, g.Color, (IEnumerable<string>)g.Members)), true, true),
             Labels = Each(s.ThumbnailAnnotations, (r, t) =>
             {
                 var text = PlainText.OneLine(t, MaxLabel);
@@ -366,7 +366,7 @@ public sealed class ProfileCode
     /// data of the carried per-character stores under the local name. For a mapped character the code's data REPLACES what the
     /// copy held in the carried per-profile stores, and nothing else of the copy changes (its hotkeys, CPU masks and audio
     /// volumes stay; no other character is touched; no other profile is touched). Two roles mapped to one local character: the
-    /// first role wins. The settings-wide stores (labels, label styles, thumbnail groups) only ever GAIN what the character did
+    /// first role wins. The settings-wide stores (labels, label styles) and the colour groups only ever GAIN what the character did
     /// not have, since they are shared by every profile. Returns the number of roles applied.</summary>
     public int ApplyTo(AppSettings s, Profile made, IReadOnlyDictionary<int, string> mapping)
     {
@@ -447,14 +447,15 @@ public sealed class ProfileCode
         foreach (var l in Labels) if (Target(l.Role) is { } t && !Has(s.ThumbnailAnnotations, t)) s.ThumbnailAnnotations[t] = l.Text;
         foreach (var l in LabelStyles) if (Target(l.Role) is { } t && !Has(s.ThumbnailLabelStyles, t))
             s.ThumbnailLabelStyles[t] = new ThumbnailLabelStyle { Color = l.Colour, Size = l.Size };
+        // The colour groups are the made profile's own (#138), and still only gain what a character did not have.
         foreach (var group in ThumbnailGroups)
         {
             var add = group.Roles.Select(Target).Where(t => t != null).Cast<string>()
-                .Where(t => !s.ThumbnailGroups.Any(g => g.Members.Any(m => string.Equals(m, t, StringComparison.OrdinalIgnoreCase)))).ToList();
+                .Where(t => !made.ThumbnailGroups.Any(g => g.Members.Any(m => string.Equals(m, t, StringComparison.OrdinalIgnoreCase)))).ToList();
             if (add.Count == 0) continue;
-            var shared = s.ThumbnailGroups.FirstOrDefault(x => string.Equals(x.Name, group.Name, StringComparison.OrdinalIgnoreCase));
-            if (shared == null) s.ThumbnailGroups.Add(shared = new ThumbnailGroup { Name = group.Name, Color = group.Colour });
-            shared.Members.AddRange(add);
+            var own = made.ThumbnailGroups.FirstOrDefault(x => string.Equals(x.Name, group.Name, StringComparison.OrdinalIgnoreCase));
+            if (own == null) made.ThumbnailGroups.Add(own = new ThumbnailGroup { Name = group.Name, Color = group.Colour });
+            own.Members.AddRange(add);
         }
         return mapped.Count;
     }

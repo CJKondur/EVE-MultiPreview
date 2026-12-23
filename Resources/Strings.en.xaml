@@ -943,17 +943,17 @@
     <sys:String x:Key="L.S.Groups.Members">Members, in switching order. Drag a name to move it.</sys:String>
     <sys:String x:Key="L.S.Groups.AddMember">Add…</sys:String>
     <sys:String x:Key="L.S.Groups.AddMemberTitle">Add a character to the group</sys:String>
-    <sys:String x:Key="L.S.Groups.Scope">Colour applies to every profile. Keys and order belong to this profile.</sys:String>
+    <sys:String x:Key="L.S.Groups.Scope">Colour, keys and order belong to this profile.</sys:String>
     <sys:String x:Key="L.S.Groups.Delete">Delete…</sys:String>
     <sys:String x:Key="L.S.Groups.DeleteTitle">Delete group</sys:String>
-    <sys:String x:Key="L.S.Groups.DeleteBoth">Delete the group '{0}'?&#x0A;&#x0A;Delete everywhere: its colour goes from every profile, and its keys and order from this profile.&#x0A;Only this profile's keys: the keys and order go, and the colour group stays.</sys:String>
-    <sys:String x:Key="L.S.Groups.DeleteColour">Delete the group '{0}'? Its colour goes from every profile.</sys:String>
+    <sys:String x:Key="L.S.Groups.DeleteBoth">Delete the group '{0}'?&#x0A;&#x0A;Delete the group: its colour, keys and order go from this profile.&#x0A;Only this profile's keys: the keys and order go, and the colour group stays.</sys:String>
+    <sys:String x:Key="L.S.Groups.DeleteColour">Delete the group '{0}'? Its colour goes from this profile.</sys:String>
     <sys:String x:Key="L.S.Groups.DeleteKeys">Delete the group '{0}' from this profile?</sys:String>
     <sys:String x:Key="L.Help.clients.groups.Intro">A group is a set of characters with a shared border colour and its own next and previous keys. Use one for a fleet, a mining crew or your scouts.</sys:String>
     <sys:String x:Key="L.Help.clients.groups.keys.Title">Switching inside a group</sys:String>
     <sys:String x:Key="L.Help.clients.groups.keys.Body">**Next client** and **Previous client** switch between the group's members in the order shown. Drag a name onto another to move it there, or onto empty space to move it last.&#x0A;&#x0A;A character can be in several groups. Groups that share a next key take turns as one list.</sys:String>
     <sys:String x:Key="L.Help.clients.groups.scope.Title">Colours and profiles</sys:String>
-    <sys:String x:Key="L.Help.clients.groups.scope.Body">A group's **colour** applies in every profile. Its **keys** and **order** belong to the current profile, so each profile can switch differently.&#x0A;&#x0A;Turn on **Show group borders** to paint every member's thumbnail in its group colour.&#x0A;&#x0A;**Delete** asks whether to remove the whole group, colour included, or only this profile's keys and order.</sys:String>
+    <sys:String x:Key="L.Help.clients.groups.scope.Body">A group's **colour**, **keys** and **order** belong to the current profile, so each profile can colour and switch differently. A new name applies in every profile that has the group.&#x0A;&#x0A;Turn on **Show group borders** to paint every member's thumbnail in its group colour.&#x0A;&#x0A;**Delete** asks whether to remove the whole group, colour included, or only this profile's keys and order.</sys:String>
     <!-- Clients › Characters -->
     <sys:String x:Key="L.S.Page.clients.characters">Characters</sys:String>
     <sys:String x:Key="L.S.Page.clients.characters.Desc">Your characters, their keys and thumbnails. Open one to see everything about it.</sys:String>
@@ -1568,7 +1568,7 @@
     <sys:String x:Key="L.S.alerts.events.ignoreSmartbomb">Ignore smartbomb damage</sys:String>
     <sys:String x:Key="L.S.alerts.events.ignoreSmartbomb.Desc">Smartbomb hits don't raise an attack alert or flash the under-fire border; other weapons still do. Smartbomb damage still counts in the stats overlay.</sys:String>
     <sys:String x:Key="L.S.alerts.events.underFire">Under-fire border</sys:String>
-    <sys:String x:Key="L.S.alerts.events.underFire.Desc">A thumbnail pulses red while that client takes damage, from players or NPCs.</sys:String>
+    <sys:String x:Key="L.S.alerts.events.underFire.Desc">A thumbnail pulses red while that client takes damage and you are in another one. In PVE mode, hits from NPCs don't count.</sys:String>
     <sys:String x:Key="L.S.alerts.events.underFireTime">Under-fire border lasts</sys:String>
     <sys:String x:Key="L.S.alerts.events.underFireTime.Desc">Seconds after the last hit before the border goes.</sys:String>
     <sys:String x:Key="L.S.Sec.alerts.events.repeats">Repeats</sys:String>
@@ -1607,7 +1607,7 @@
     <sys:String x:Key="L.Help.alerts.events.logs.Title">Where alerts come from</sys:String>
     <sys:String x:Key="L.Help.alerts.events.logs.Body">- **Chat logs** tell MultiPreview which system each client is in.&#x0A;- **Game logs** carry combat, fleet, conversation and mining lines, and feed the stats overlay.&#x0A;&#x0A;Both are on by default and read from EVE's usual folders. Change a folder only if you moved EVE's logs. A change applies at once, and reading carries on where it was, so no alert shows twice.</sys:String>
     <sys:String x:Key="L.Help.alerts.events.combat.Title">PVE mode and the under-fire border</sys:String>
-    <sys:String x:Key="L.Help.alerts.events.combat.Body">**PVE mode** is for ratting and missions: NPCs shooting or scrambling you no longer raise an alert, players still do, except a player whose log line shows no corporation or alliance ticker. A miss from a player or a drone still raises an alert. On a game client that is not in English, MultiPreview cannot read an attacker's name from the log and counts that attacker as a player, so PVE mode raises an alert on every hit.&#x0A;&#x0A;**Ignore smartbomb damage** keeps thumbnails from flashing when a client takes smartbomb hits: neither the attack alert nor the under-fire border triggers for smartbomb modules, while other weapons still alert and the damage still counts in the stats overlay.&#x0A;&#x0A;The **under-fire border** pulses red on a thumbnail while that client takes damage, and goes a few seconds after the last hit.</sys:String>
+    <sys:String x:Key="L.Help.alerts.events.combat.Body">**PVE mode** is for ratting and missions: NPCs shooting or scrambling you no longer raise an alert, players still do, except a player whose log line shows no corporation or alliance ticker. A miss from a player or a drone still raises an alert. On a game client that is not in English, MultiPreview cannot read an attacker's name from the log and counts that attacker as a player, so PVE mode raises an alert on every hit.&#x0A;&#x0A;**Ignore smartbomb damage** keeps thumbnails from flashing when a client takes smartbomb hits: neither the attack alert nor the under-fire border triggers for smartbomb modules, while other weapons still alert and the damage still counts in the stats overlay.&#x0A;&#x0A;The **under-fire border** pulses red on a thumbnail while that client takes damage, and goes a few seconds after the last hit. It doesn't pulse for the client you are in, and in **PVE mode** hits from NPCs don't start it.</sys:String>
     <sys:String x:Key="L.Help.alerts.events.table.Title">The event table</sys:String>
     <sys:String x:Key="L.Help.alerts.events.table.Body">Each row is one kind of alert.&#x0A;- **Severity** is fixed for each event. It gives the event its colour, flash speed and toast choice (Look &amp; severity).&#x0A;- **Colour** gives one event its own colour; ↺ goes back to the severity's.&#x0A;- **Lasts** is how long the alert stays on the thumbnail.&#x0A;- **Badge** counts the event on the thumbnail; **Steady** holds the border instead of blinking.&#x0A;- **On** switches the event off for everyone; a group can still switch it on for its members (Alerts per group, below).&#x0A;- **Crystal broken** is raised for mining modules only, not when a weapon's crystal is destroyed.&#x0A;- **Drones returning** is off until you switch it on. It is read from EVE's English recall line only; with the game in another language, a custom rule can match yours.&#x0A;- **Logi idle** is off until you switch it on for a group. It tells you when a logi has sent no remote repair for 20 seconds while another of your characters in the same system takes damage. Switching it on for the group that holds your logi (Alerts per group, below) is enough, and only the characters of such a group count as logi; the switch in this table marks nobody. The logs carry no fleet list, so your fleet is your own characters in the same system.&#x0A;&#x0A;**Quiet time** stops the same alert repeating for a character for a few seconds. **Quiet time per severity** (Look &amp; severity) gives each severity its own.</sys:String>
     <!-- Alerts › Look & severity (Plan 3c) -->
@@ -1970,7 +1970,7 @@
     <sys:String x:Key="L.S.character.coreStale">Pinned to core {0}, which this PC doesn't have, so the pin does nothing. Pick a core, or Automatic to remove it.</sys:String>
     <sys:String x:Key="L.S.CoreTable.Stale">Core {0} (not on this PC)</sys:String>
     <!-- The group delete question's buttons (Plan 3d) -->
-    <sys:String x:Key="L.S.Groups.DeleteEverywhere">Delete everywhere</sys:String>
+    <sys:String x:Key="L.S.Groups.DeleteEverywhere">Delete the group</sys:String>
     <sys:String x:Key="L.S.Groups.DeleteKeysOnly">Only this profile's keys</sys:String>
     <!-- Phase 2 surfaces (Plan 4) -->
     <sys:String x:Key="L.Tray.ProfileFmt">Profile: {0}</sys:String>
@@ -2437,8 +2437,12 @@
     <sys:String x:Key="L.S.Push.Status.Limited">Discord asked MultiPreview to slow down. Messages wait their turn.</sys:String>
     <!-- Ideas batch 8 (Plan 12) -->
     <sys:String x:Key="L.S.Sec.app.general.session">While you play</sys:String>
+    <sys:String x:Key="L.S.app.general.notes">Short notes after a hotkey</sys:String>
+    <sys:String x:Key="L.S.app.general.notes.Desc">A small note says what a hotkey or a menu item just did, for example that hotkeys are suspended.</sys:String>
     <sys:String x:Key="L.S.app.general.keepAwake">Keep the PC awake while EVE runs</sys:String>
     <sys:String x:Key="L.S.app.general.keepAwake.Desc">While a character is logged in, Windows does not go to sleep. The screen can still turn off.</sys:String>
+    <sys:String x:Key="L.Help.app.general.notes.Title">Short notes</sys:String>
+    <sys:String x:Key="L.Help.app.general.notes.Body">With **Short notes after a hotkey** on, MultiPreview says in a small note what a hotkey or a menu item just did, for example that a client is muted. Turn it off if you don't want them; alerts are not affected.</sys:String>
     <sys:String x:Key="L.Help.app.general.keepAwake.Title">Keeping the PC awake</sys:String>
     <sys:String x:Key="L.Help.app.general.keepAwake.Body">A mining or industry session ends when Windows puts the PC to sleep because nobody touched the mouse. With **Keep the PC awake while EVE runs** on, MultiPreview asks Windows not to sleep while at least one client has a character logged in.&#x0A;&#x0A;- The screen still turns off on its own timer.&#x0A;- A client at the login screen does not count.&#x0A;- When the last character's client closes, when you turn this off, or when MultiPreview closes, Windows may sleep again. If MultiPreview stops unexpectedly, Windows lets go of the request by itself.</sys:String>
     <sys:String x:Key="L.AlertEvt.client_memory">Client memory high</sys:String>

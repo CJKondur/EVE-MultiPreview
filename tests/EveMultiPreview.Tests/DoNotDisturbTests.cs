@@ -601,7 +601,7 @@ public class DoNotDisturbTests
         int enabled = wrap.IndexOf("!s.CycleWrapSoundEnabled", StringComparison.Ordinal);
         int held = wrap.IndexOf("if (DoNotDisturbOn) return;", StringComparison.Ordinal);
         int file = wrap.IndexOf("AlertSoundChoice.WrapSound(s)", StringComparison.Ordinal);
-        int play = wrap.IndexOf("_soundPlayer.Play();", StringComparison.Ordinal);
+        int play = wrap.IndexOf("SoundPlayback.Play(wrap, ", StringComparison.Ordinal);
         Assert.True(enabled >= 0 && held > enabled && file > held && play > file, "the switch, do-not-disturb, the file, then the sound");
         Assert.DoesNotContain("_doNotDisturb.Silences(", wrap);
     }

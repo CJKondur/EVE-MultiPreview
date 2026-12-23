@@ -128,6 +128,8 @@ public class ConfigCompatibilityTests
         ("GamepadEnabled", "0"), ("GamepadBindings", "\"\""),
         // 3.1.3: Open range on Dotlan › at Jump Drive Calibration 5 in a file without it.
         ("DotlanJumpCalibration", "5"),
+        // #138: the short notes stay on in a file without it.
+        ("ShowPointerNotes", "1"),
         // Home › Direction for new thumbnails: columns, as always, in a file without it.
         ("ThumbnailStartHorizontal", "0"),
         // #137: the stats windows look as they always did in a file without these.

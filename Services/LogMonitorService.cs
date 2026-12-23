@@ -1639,6 +1639,7 @@ public sealed class LogMonitorService : IDisposable
 
                     if (firstReadChar == null)
                         firstReadChar = _fileCharacterMap.GetValueOrDefault(path);
+                    string? systemBefore = firstReadChar == null ? null : _characterSystems.GetValueOrDefault(firstReadChar);
 
                     // ── System name extraction (matches AHK _ReadInitialSystem_Chat / _Game) ──
                     if (!string.IsNullOrEmpty(firstReadChar))
@@ -1695,6 +1696,10 @@ public sealed class LogMonitorService : IDisposable
                             }
                         }
                     }
+
+                    // #138: a client that started after MultiPreview. What the first scan finds is told by FlushBackfillSystems.
+                    if (_initialScanComplete && firstReadChar != null && _characterSystems.GetValueOrDefault(firstReadChar) != systemBefore)
+                        _lateSystems.Add(firstReadChar);
 
                     // Set position to EOF so live monitoring starts from current end. A log that began after
                     // its chat channel was taken on (FromItsStart) is read once more from its first line instead,
@@ -1758,7 +1763,16 @@ public sealed class LogMonitorService : IDisposable
                     $"[Read] ❌ Exception on {Path.GetFileName(path)} at pos={state.LastPosition}: {ex.GetType().Name}: {ex.Message}");
             }
         }
+        if (_lateSystems.Count == 0) return;
+        // Once per character, after every new log is read: several old ones of a character may name a system each.
+        var late = _lateSystems.ToList();
+        _lateSystems.Clear();
+        foreach (var character in late)
+            if (_characterSystems.TryGetValue(character, out var system)) TellFoundSystem(character, system);
     }
+
+    /// <summary>The characters whose system a log's first read found after the first scan (the reading thread's).</summary>
+    private readonly HashSet<string> _lateSystems = new(StringComparer.Ordinal);
 
     /// <summary>One line made a parser throw, or a listener: events are raised on the reading thread, so what a
     /// subscriber throws lands here too. The line is skipped, so the lines behind it are still read and the ones before
@@ -2663,7 +2677,7 @@ public sealed class LogMonitorService : IDisposable
                 SourceName = entityName,
                 CharacterName = character,
                 IsNpc = isNpc,
-                SuppressUnderFire = suppressSmartbomb,
+                SuppressUnderFire = suppressSmartbomb || (PveMode && isNpc),   // PvE mode: a rat's hit is no news (#138)
                 Type = damageType,
             });
 
@@ -3284,13 +3298,16 @@ public sealed class LogMonitorService : IDisposable
     /// </summary>
     private void FlushBackfillSystems()
     {
-        foreach (var (character, systemName) in _characterSystems)
-        {
-            try { SystemMoved?.Invoke(character, "", systemName, true); }
-            catch (Exception ex) { RecordListenerThrow(ex); }
-            SystemChanged?.Invoke(character, systemName);
-            Debug.WriteLine($"[LogMonitor:Flush] 🚀 Flushed system '{systemName}' for '{character}'");
-        }
+        foreach (var (character, systemName) in _characterSystems) TellFoundSystem(character, systemName);
+    }
+
+    /// <summary>A system read from what a log already held: told to the listeners, but no alert, since nobody jumped just now.</summary>
+    private void TellFoundSystem(string character, string systemName)
+    {
+        try { SystemMoved?.Invoke(character, "", systemName, true); }
+        catch (Exception ex) { RecordListenerThrow(ex); }
+        SystemChanged?.Invoke(character, systemName);
+        Debug.WriteLine($"[LogMonitor:Flush] 🚀 Flushed system '{systemName}' for '{character}'");
     }
 
     /// <summary>

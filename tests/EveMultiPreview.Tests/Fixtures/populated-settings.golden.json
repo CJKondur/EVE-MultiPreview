@@ -264,6 +264,7 @@
     "PushOnlyWhenAway": 1,
     "PushDiscordWebhook": "",
     "KeepPcAwake": 0,
+    "ShowPointerNotes": 1,
     "MemoryAlertMb": 6144,
     "MemoryGrowthMb": 1024,
     "MemoryGrowthMinutes": 120,
