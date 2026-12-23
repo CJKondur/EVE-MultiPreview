@@ -1860,12 +1860,11 @@
     <sys:String x:Key="L.S.Sec.tools.stats.characters">Per character</sys:String>
     <sys:String x:Key="L.S.tools.stats.characterTable">Numbers per character</sys:String>
     <sys:String x:Key="L.S.tools.stats.characterTable.Desc">Open a character to choose its own numbers.</sys:String>
-    <sys:String x:Key="L.S.StatsTable.ColNumbers">Numbers</sys:String>
     <sys:String x:Key="L.S.StatsTable.Default">Default</sys:String>
     <sys:String x:Key="L.S.StatsTable.Summary">{0} always shown, {1} never shown</sys:String>
     <sys:String x:Key="L.S.StatsTable.Empty">No characters yet. Start EVE and log in, or add characters on Clients › Characters.</sys:String>
     <sys:String x:Key="L.Help.tools.stats.characters.Title">Numbers per character</sys:String>
-    <sys:String x:Key="L.Help.tools.stats.characters.Body">A character can show different numbers, for example repairs on a logistics alt. The table lists every character; › opens its page at **Choose numbers**.</sys:String>
+    <sys:String x:Key="L.Help.tools.stats.characters.Body">A character can show different numbers, for example repairs on a logistics alt. The list shows every character; click one to open its page at **Choose numbers**.</sys:String>
     <!-- Tools › EVE settings (Plan 3c) -->
     <sys:String x:Key="L.S.Page.tools.eve">EVE settings</sys:String>
     <sys:String x:Key="L.S.Page.tools.eve.Desc">Copy EVE's own settings (windows, overview, keys, graphics) between profiles, characters and accounts.</sys:String>

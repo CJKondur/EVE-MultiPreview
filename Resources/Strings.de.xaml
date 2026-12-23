@@ -1860,12 +1860,11 @@
     <sys:String x:Key="L.S.Sec.tools.stats.characters">Pro Charakter</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.characterTable">Zahlen pro Charakter</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.characterTable.Desc">Öffne einen Charakter, um seine eigenen Zahlen zu wählen.</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.StatsTable.ColNumbers">Zahlen</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.StatsTable.Default">Standard</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.StatsTable.Summary">{0} immer angezeigt, {1} nie angezeigt</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.StatsTable.Empty">Noch keine Charaktere. Starte EVE und melde dich an oder füge Charaktere unter Clients › Charaktere hinzu.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.tools.stats.characters.Title">Zahlen pro Charakter</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.tools.stats.characters.Body">Ein Charakter kann andere Zahlen anzeigen, zum Beispiel Reparaturen bei einem Logistik-Alt. Die Tabelle listet jeden Charakter; › öffnet dessen Seite bei **Zahlen auswählen**.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.tools.stats.characters.Body">Ein Charakter kann andere Zahlen anzeigen, zum Beispiel Reparaturen bei einem Logistik-Alt. Die Liste zeigt jeden Charakter; ein Klick darauf öffnet dessen Seite bei **Zahlen auswählen**.</sys:String> <!-- draft -->
     <!-- Tools › EVE settings (Plan 3c, drafts) -->
     <sys:String x:Key="L.S.Page.tools.eve">EVE-Einstellungen</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Page.tools.eve.Desc">EVEs eigene Einstellungen (Fenster, Übersicht, Tasten, Grafik) zwischen Profilen, Charakteren und Accounts kopieren.</sys:String> <!-- draft -->

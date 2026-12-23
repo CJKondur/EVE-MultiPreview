@@ -1861,12 +1861,11 @@
     <sys:String x:Key="L.S.Sec.tools.stats.characters">캐릭터별</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.characterTable">캐릭터별 숫자</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.characterTable.Desc">캐릭터를 열어 해당 캐릭터의 숫자를 선택하세요.</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.StatsTable.ColNumbers">숫자</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.StatsTable.Default">기본값</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.StatsTable.Summary">항상 표시 {0}개, 표시 안 함 {1}개</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.StatsTable.Empty">아직 캐릭터가 없어요. EVE를 실행해 로그인하거나 클라이언트 › 캐릭터에서 캐릭터를 추가하세요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.tools.stats.characters.Title">캐릭터별 숫자</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.tools.stats.characters.Body">캐릭터마다 다른 숫자를 표시할 수 있어요. 예를 들어 로지스틱스 부캐는 수리량이에요. 표에는 모든 캐릭터가 나열되며 ›는 해당 페이지의 **숫자 선택**을 열어요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.tools.stats.characters.Body">캐릭터마다 다른 숫자를 표시할 수 있어요. 예를 들어 로지스틱스 부캐는 수리량이에요. 목록에는 모든 캐릭터가 나열되며 클릭하면 해당 페이지의 **숫자 선택**을 열어요.</sys:String> <!-- draft -->
     <!-- Tools › EVE settings (Plan 3c, drafts) -->
     <sys:String x:Key="L.S.Page.tools.eve">EVE 설정</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Page.tools.eve.Desc">EVE 자체 설정(창, 오버뷰, 키, 그래픽)을 프로필, 캐릭터, 계정 사이에서 복사해요.</sys:String> <!-- draft -->

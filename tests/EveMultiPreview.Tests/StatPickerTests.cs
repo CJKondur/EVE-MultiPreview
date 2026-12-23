@@ -143,4 +143,54 @@ public class StatPickerTests : IDisposable
         var item = SettingsRegistry.Items.OfType<EditorItem>().Single(e => e.Id == "tools.stats.characterTable");
         Assert.Equal(new[] { "BtnRefreshStatChars", "LvStatCharacters" }, item.Replaces.OrderBy(r => r));
     });
+
+    /// <summary>Two characters in a row, each one button as wide as its half of the card with its text at the left and › at
+    /// the right, in every look; a click on it opens the character's page.</summary>
+    [Fact]
+    public void CharacterTiles_FillTwoColumns_AndOpenOnAClick_InEveryLook() => Sta.Run(() =>
+    {
+        foreach (var name in new[] { "Fixture Alpha", "Fixture Bravo", "Fixture Charlie With A Rather Long Name" }) P.Hotkeys[name] = new HotkeyBinding();
+        foreach (var style in UiStyles.All)
+        {
+            using var look = TestStyles.Use(style);
+            var window = TestStyles.Window(style);
+            var editor = new StatCharactersEditor(_t.Ctx);
+            window.SizeToContent = System.Windows.SizeToContent.Manual;
+            (window.Width, window.Height) = (760, 500); window.SetResourceReference(System.Windows.Controls.Control.BackgroundProperty, "Fx.BgBrush");
+            window.Content = editor;
+            window.Show();
+            try
+            {
+                window.UpdateLayout();
+                var tiles = Descendants(editor).OfType<System.Windows.Controls.Button>().ToList();
+                Assert.Equal(3, tiles.Count);
+                System.Windows.Point At(System.Windows.UIElement e) => e.TranslatePoint(new System.Windows.Point(0, 0), editor);
+                Assert.Equal(At(tiles[0]).Y, At(tiles[1]).Y, 1.0);
+                Assert.True(At(tiles[1]).X > At(tiles[0]).X + 250, style.Id);
+                Assert.Equal(At(tiles[0]).X, At(tiles[2]).X, 1.0);
+                Assert.True(At(tiles[2]).Y > At(tiles[0]).Y, style.Id);
+                foreach (var tile in tiles)
+                {
+                    Assert.Same(window.FindResource("Look.Tile"), tile.Style);   // the page's text colours need the page's surface, not a button's
+                    var content = (System.Windows.FrameworkElement)tile.Content;
+                    Assert.True(content.ActualWidth > tile.ActualWidth - 60, $"{style.Id}: {content.ActualWidth} of {tile.ActualWidth}");
+                }
+                _t.Host.Navigations.Clear();
+                tiles[1].RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                Assert.Equal(("character/Fixture Bravo", (string?)"character.statsPicker"), _t.Host.Navigations.Single());
+                Snapshot.Save(window, "stat-characters-" + style.Id);
+            }
+            finally { window.Close(); }
+        }
+    });
+
+    private static System.Collections.Generic.IEnumerable<System.Windows.DependencyObject> Descendants(System.Windows.DependencyObject root)
+    {
+        for (int i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(root); i++)
+        {
+            var child = System.Windows.Media.VisualTreeHelper.GetChild(root, i);
+            yield return child;
+            foreach (var below in Descendants(child)) yield return below;
+        }
+    }
 }

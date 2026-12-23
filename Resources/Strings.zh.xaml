@@ -1878,12 +1878,11 @@
     <sys:String x:Key="L.S.Sec.tools.stats.characters">每个角色</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.characterTable">每个角色的数字</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.characterTable.Desc">打开角色以选择其专属数字。</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.StatsTable.ColNumbers">数字</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.StatsTable.Default">默认</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.StatsTable.Summary">始终显示 {0} 项，从不显示 {1} 项</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.StatsTable.Empty">还没有角色。启动 EVE 并登录，或在 客户端 › 角色 添加角色。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.tools.stats.characters.Title">每个角色的数字</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.tools.stats.characters.Body">角色可以显示不同的数字，例如后勤小号显示维修量。表格列出所有角色；› 会打开其页面的**选择数字**。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.tools.stats.characters.Body">角色可以显示不同的数字，例如后勤小号显示维修量。列表显示所有角色；点击某个角色会打开其页面的**选择数字**。</sys:String> <!-- draft -->
     <!-- Tools › EVE settings (Plan 3c, drafts) -->
     <sys:String x:Key="L.S.Page.tools.eve">EVE 设置</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Page.tools.eve.Desc">在配置文件、角色和账号之间复制 EVE 自带的设置（窗口、总览、按键、画面）。</sys:String> <!-- draft -->

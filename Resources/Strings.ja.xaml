@@ -1861,12 +1861,11 @@
     <sys:String x:Key="L.S.Sec.tools.stats.characters">キャラクターごと</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.characterTable">キャラクターごとの数値</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.characterTable.Desc">キャラクターを開いて、専用の数値を選びます。</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.StatsTable.ColNumbers">数値</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.StatsTable.Default">既定</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.StatsTable.Summary">常に表示 {0} 件、非表示 {1} 件</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.StatsTable.Empty">まだキャラクターがいません。EVE を起動してログインするか、クライアント › キャラクター でキャラクターを追加してください。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.tools.stats.characters.Title">キャラクターごとの数値</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.tools.stats.characters.Body">キャラクターごとに違う数値を表示できます。たとえばロジスティクスのサブ垢ではリペア量です。表には全キャラクターが並び、› でそのページの**数値を選ぶ**が開きます。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.tools.stats.characters.Body">キャラクターごとに違う数値を表示できます。たとえばロジスティクスのサブ垢ではリペア量です。一覧には全キャラクターが並び、クリックするとそのページの**数値を選ぶ**が開きます。</sys:String> <!-- draft -->
     <!-- Tools › EVE settings (Plan 3c, drafts) -->
     <sys:String x:Key="L.S.Page.tools.eve">EVE 設定</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Page.tools.eve.Desc">EVE 自身の設定（ウィンドウ、オーバービュー、キー、グラフィック）をプロファイル、キャラクター、アカウント間でコピーします。</sys:String> <!-- draft -->

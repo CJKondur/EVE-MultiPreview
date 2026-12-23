@@ -1,6 +1,8 @@
 using System.Globalization;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using EveMultiPreview.Models;
 using EveMultiPreview.Services;
@@ -48,7 +50,7 @@ internal sealed partial class SettingsEditors
             : string.Format(CultureInfo.CurrentCulture, S3("L.S.StatsTable.Summary"), shown, hidden);
     }
 
-    /// <summary>Every known character with its summary and a button to its page at Choose numbers. Reads only; follows running
+    /// <summary>Every known character with its summary, two in a row; a click anywhere on one opens its page at Choose numbers. Reads only; follows running
     /// clients and the pickers by itself (looked at every second while shown, drawn again only when something changed).</summary>
     internal Control StatCharactersCard(SettingsContext ctx)
     {
@@ -71,21 +73,32 @@ internal sealed partial class SettingsEditors
                 host.Children.Add(Note("L.S.StatsTable.Empty"));
                 return;
             }
-            var table = Table("Auto,*,Auto");
-            int header = Row(table);
-            Put(table, Head("L.S.Characters.ColCharacter"), header, 0);
-            Put(table, Head("L.S.StatsTable.ColNumbers"), header, 1);
+            var tiles = new UniformGrid { Columns = 2, Margin = new Thickness(-4, 0) };   // the tiles' own 4 px margins
             foreach (var name in names)
             {
-                int r = Row(table);
-                Put(table, new TextBlock { Text = name, FontWeight = Avalonia.Media.FontWeight.SemiBold }, r, 0);
-                Put(table, new TextBlock { Text = StatsSummary(ctx.S, name), Opacity = 0.7 }, r, 1);
-                var open = new Button { Content = new TextBlock { Text = "›" }, Padding = new Thickness(10, 2) };
-                ToolTip.SetTip(open, string.Format(S3("L.S.Characters.Open"), name));
-                open.Click += (_, _) => ctx.Host.Navigate(CharacterPage.IdFor(name), "character.statsPicker");
-                Put(table, open, r, 2);
+                var text = new StackPanel
+                {
+                    Children =
+                    {
+                        new TextBlock { Text = name, FontWeight = Avalonia.Media.FontWeight.SemiBold, TextTrimming = Avalonia.Media.TextTrimming.CharacterEllipsis },
+                        new TextBlock { Text = StatsSummary(ctx.S, name), Opacity = 0.7, TextTrimming = Avalonia.Media.TextTrimming.CharacterEllipsis },
+                    },
+                };
+                var arrow = new TextBlock { Text = "›", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
+                DockPanel.SetDock(arrow, Dock.Right);
+                var tile = new Button
+                {
+                    Content = new DockPanel { Children = { arrow, text } },
+                    HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Stretch,
+                    Padding = new Thickness(12, 6), Margin = new Thickness(4),
+                };
+                var open = string.Format(S3("L.S.Characters.Open"), name);
+                ToolTip.SetTip(tile, open);
+                AutomationProperties.SetName(tile, open);
+                tile.Click += (_, _) => ctx.Host.Navigate(CharacterPage.IdFor(name), "character.statsPicker");
+                tiles.Children.Add(tile);
             }
-            host.Children.Add(table);
+            host.Children.Add(tiles);
         }
 
         WhileShown(panel, TimeSpan.FromSeconds(1), Refresh);

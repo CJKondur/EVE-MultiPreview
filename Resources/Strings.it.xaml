@@ -1878,12 +1878,11 @@
     <sys:String x:Key="L.S.Sec.tools.stats.characters">Per personaggio</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.characterTable">Numeri per personaggio</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.characterTable.Desc">Apri un personaggio per scegliere i suoi numeri.</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.StatsTable.ColNumbers">Numeri</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.StatsTable.Default">Predefinito</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.StatsTable.Summary">{0} sempre mostrati, {1} mai mostrati</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.StatsTable.Empty">Ancora nessun personaggio. Avvia EVE e accedi, oppure aggiungi personaggi in Client › Personaggi.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.tools.stats.characters.Title">Numeri per personaggio</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.tools.stats.characters.Body">Un personaggio può mostrare numeri diversi, per esempio le riparazioni su un alt di logistica. La tabella elenca tutti i personaggi; › apre la sua pagina su **Scegli i numeri**.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.tools.stats.characters.Body">Un personaggio può mostrare numeri diversi, per esempio le riparazioni su un alt di logistica. L'elenco mostra tutti i personaggi; fai clic su uno per aprire la sua pagina su **Scegli i numeri**.</sys:String> <!-- draft -->
     <!-- Tools › EVE settings (Plan 3c, drafts) -->
     <sys:String x:Key="L.S.Page.tools.eve">Impostazioni EVE</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Page.tools.eve.Desc">Copia le impostazioni di EVE (finestre, panoramica, tasti, grafica) tra profili, personaggi e account.</sys:String> <!-- draft -->

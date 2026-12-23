@@ -1880,12 +1880,11 @@
     <sys:String x:Key="L.S.Sec.tools.stats.characters">Для каждого персонажа</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.characterTable">Показатели по персонажам</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.characterTable.Desc">Откройте персонажа, чтобы выбрать его показатели.</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.StatsTable.ColNumbers">Показатели</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.StatsTable.Default">По умолчанию</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.StatsTable.Summary">Всегда показаны: {0}, никогда: {1}</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.StatsTable.Empty">Персонажей пока нет. Запустите EVE и войдите или добавьте персонажей в разделе Клиенты › Персонажи.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.tools.stats.characters.Title">Показатели по персонажам</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.tools.stats.characters.Body">Разные персонажи могут показывать разные показатели, например ремонт у логистического альта. В таблице все персонажи; › открывает его страницу на пункте **Выбрать показатели**.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.tools.stats.characters.Body">Разные персонажи могут показывать разные показатели, например ремонт у логистического альта. В списке все персонажи; щёлкните по персонажу, чтобы открыть его страницу на пункте **Выбрать показатели**.</sys:String> <!-- draft -->
     <!-- Tools › EVE settings (Plan 3c, drafts) -->
     <sys:String x:Key="L.S.Page.tools.eve">Настройки EVE</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Page.tools.eve.Desc">Копирование собственных настроек EVE (окна, обзор, клавиши, графика) между профилями, персонажами и аккаунтами.</sys:String> <!-- draft -->

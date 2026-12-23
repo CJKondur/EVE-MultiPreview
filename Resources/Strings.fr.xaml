@@ -1863,12 +1863,11 @@
     <sys:String x:Key="L.S.Sec.tools.stats.characters">Par personnage</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.characterTable">Chiffres par personnage</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.tools.stats.characterTable.Desc">Ouvrez un personnage pour choisir ses propres chiffres.</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.StatsTable.ColNumbers">Chiffres</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.StatsTable.Default">Par défaut</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.StatsTable.Summary">{0} toujours affichés, {1} jamais affichés</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.StatsTable.Empty">Aucun personnage pour l'instant. Lancez EVE et connectez-vous, ou ajoutez des personnages dans Clients › Personnages.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.tools.stats.characters.Title">Chiffres par personnage</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.tools.stats.characters.Body">Un personnage peut afficher d'autres chiffres, par exemple les réparations sur un alt de logistique. Le tableau liste chaque personnage ; › ouvre sa page sur **Choisir les chiffres**.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.tools.stats.characters.Body">Un personnage peut afficher d'autres chiffres, par exemple les réparations sur un alt de logistique. La liste montre chaque personnage ; cliquez sur l'un d'eux pour ouvrir sa page sur **Choisir les chiffres**.</sys:String> <!-- draft -->
     <!-- Tools › EVE settings (Plan 3c, drafts) -->
     <sys:String x:Key="L.S.Page.tools.eve">Paramètres EVE</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Page.tools.eve.Desc">Copier les paramètres propres à EVE (fenêtres, aperçu, touches, graphismes) entre profils, personnages et comptes.</sys:String> <!-- draft -->
