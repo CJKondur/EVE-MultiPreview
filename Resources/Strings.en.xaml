@@ -2443,6 +2443,13 @@
     <sys:String x:Key="L.S.app.general.keepAwake.Desc">While a character is logged in, Windows does not go to sleep. The screen can still turn off.</sys:String>
     <sys:String x:Key="L.Help.app.general.notes.Title">Short notes</sys:String>
     <sys:String x:Key="L.Help.app.general.notes.Body">With **Short notes after a hotkey** on, MultiPreview says in a small note what a hotkey or a menu item just did, for example that a client is muted. Turn it off if you don't want them; alerts are not affected.</sys:String>
+    <sys:String x:Key="L.S.Sec.app.general.window">Settings window</sys:String>
+    <sys:String x:Key="L.S.app.general.exitOnClose">Exit when settings is closed</sys:String>
+    <sys:String x:Key="L.S.app.general.exitOnClose.Desc">Closing this window quits MultiPreview. When off, it keeps running in the tray.</sys:String>
+    <sys:String x:Key="L.S.app.general.minimizeToTray">Minimize to tray</sys:String>
+    <sys:String x:Key="L.S.app.general.minimizeToTray.Desc">Minimizing hides this window from the taskbar. Click the tray icon to open it again.</sys:String>
+    <sys:String x:Key="L.Help.app.general.window.Title">Closing and minimizing</sys:String>
+    <sys:String x:Key="L.Help.app.general.window.Body">Closing this window normally leaves MultiPreview running in the tray, so your thumbnails, hotkeys and alerts keep working.&#x0A;&#x0A;- **Exit when settings is closed** quits MultiPreview instead, thumbnails and all.&#x0A;- **Minimize to tray** hides the minimized window from the taskbar. Open it again from the tray icon. If settings are set to open minimized at start, MultiPreview then starts in the tray.</sys:String>
     <sys:String x:Key="L.Help.app.general.keepAwake.Title">Keeping the PC awake</sys:String>
     <sys:String x:Key="L.Help.app.general.keepAwake.Body">A mining or industry session ends when Windows puts the PC to sleep because nobody touched the mouse. With **Keep the PC awake while EVE runs** on, MultiPreview asks Windows not to sleep while at least one client has a character logged in.&#x0A;&#x0A;- The screen still turns off on its own timer.&#x0A;- A client at the login screen does not count.&#x0A;- When the last character's client closes, when you turn this off, or when MultiPreview closes, Windows may sleep again. If MultiPreview stops unexpectedly, Windows lets go of the request by itself.</sys:String>
     <sys:String x:Key="L.AlertEvt.client_memory">Client memory high</sys:String>

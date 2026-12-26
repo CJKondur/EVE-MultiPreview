@@ -2461,6 +2461,13 @@
     <sys:String x:Key="L.S.app.general.keepAwake.Desc">只要有角色登录，Windows 就不会进入睡眠。屏幕仍然可以关闭。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.app.general.notes.Title">简短提示</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.app.general.notes.Body">开启**快捷键后的简短提示**后，MultiPreview 会用一条小提示说明快捷键或菜单项刚刚做了什么，例如某个客户端已静音。不需要时可以关闭；警报不受影响。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Sec.app.general.window">设置窗口</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.app.general.exitOnClose">关闭设置时退出</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.app.general.exitOnClose.Desc">关闭此窗口会退出 MultiPreview。关闭此选项时，它会继续在托盘中运行。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.app.general.minimizeToTray">最小化到托盘</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.app.general.minimizeToTray.Desc">最小化后，此窗口会从任务栏消失。点击托盘图标可再次打开。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.app.general.window.Title">关闭与最小化</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.app.general.window.Body">通常关闭此窗口后，MultiPreview 仍在托盘中运行，缩略图、快捷键和警报都照常工作。&#x0A;&#x0A;- **关闭设置时退出**会完全退出 MultiPreview，包括缩略图。&#x0A;- **最小化到托盘**会让最小化的窗口不再显示在任务栏上，可从托盘图标再次打开。如果设置为启动时以最小化方式打开设置，MultiPreview 就会直接在托盘中启动。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.app.general.keepAwake.Title">保持电脑唤醒</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.app.general.keepAwake.Body">当 Windows 因为没人动过鼠标而让电脑进入睡眠时，挖矿或工业的会话就会中断。开启**EVE 运行时保持电脑唤醒**后，只要至少有一个客户端登录了角色，MultiPreview 就会请求 Windows 不要睡眠。&#x0A;&#x0A;- 屏幕仍会按自己的计时关闭。&#x0A;- 停在登录界面的客户端不算。&#x0A;- 最后一个角色的客户端关闭、你关掉此选项或 MultiPreview 退出时，Windows 又可以睡眠了。如果 MultiPreview 意外停止，Windows 会自行释放这个请求。</sys:String> <!-- draft -->
     <sys:String x:Key="L.AlertEvt.client_memory">客户端内存过高</sys:String> <!-- draft -->

@@ -19,6 +19,7 @@ public static class AppPages
     {
         new HelpTopic("app.general", "language", new[] { "app.general.language", "app.general.scale" }),
         new HelpTopic("app.general", "startup", new[] { "app.general.startupSettings", "app.general.startWithWindows" }),
+        new HelpTopic("app.general", "window", new[] { "app.general.exitOnClose", "app.general.minimizeToTray" }),
         new HelpTopic("app.general", "notes", new[] { "app.general.notes" }),
         new HelpTopic("app.general", "keepAwake", new[] { "app.general.keepAwake" }),
         new HelpTopic("app.general", "downtime", new[] { "app.general.downtime" }),
@@ -80,6 +81,12 @@ public static class AppPages
                 _ => StartWithWindows.IsEnabled(),
                 (_, v) => StartWithWindows.Set(v is true),
                 binds: Array.Empty<string>()) with { External = true, Replaces = new[] { "ChkStartWithWindows" } }),
+        }),
+        // Read when the window is closed or minimized, so a change only saves.
+        new SectionDef("app.general.window", new PageItem[]
+        {
+            new SettingItem(Setting.Toggle("app.general.exitOnClose", s => s.ExitWhenSettingsClosed)),
+            new SettingItem(Setting.Toggle("app.general.minimizeToTray", s => s.MinimizeToTray)),
         }),
         // IDEAS batch 8: App reads both on its half-second timer, so a change only saves.
         new SectionDef("app.general.session", new PageItem[]

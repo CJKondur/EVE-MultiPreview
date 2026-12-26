@@ -265,6 +265,8 @@
     "PushDiscordWebhook": "",
     "KeepPcAwake": 0,
     "ShowPointerNotes": 1,
+    "ExitWhenSettingsClosed": 0,
+    "MinimizeToTray": 0,
     "MemoryAlertMb": 6144,
     "MemoryGrowthMb": 1024,
     "MemoryGrowthMinutes": 120,

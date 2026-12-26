@@ -2444,6 +2444,13 @@
     <sys:String x:Key="L.S.app.general.keepAwake.Desc">캐릭터가 로그인해 있는 동안 Windows가 절전 모드로 들어가지 않아요. 화면은 그대로 꺼질 수 있어요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.app.general.notes.Title">짧은 메모</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.app.general.notes.Body">**단축키 후 짧은 메모**를 켜면 단축키나 메뉴 항목이 방금 무엇을 했는지 작은 메모로 알려요. 예를 들면 클라이언트가 음소거되었다는 내용이에요. 필요 없으면 끄세요. 알림에는 영향이 없어요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Sec.app.general.window">설정 창</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.app.general.exitOnClose">설정을 닫으면 종료</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.app.general.exitOnClose.Desc">이 창을 닫으면 MultiPreview가 종료돼요. 끄면 트레이에서 계속 실행돼요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.app.general.minimizeToTray">트레이로 최소화</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.app.general.minimizeToTray.Desc">최소화하면 이 창이 작업 표시줄에서 사라져요. 트레이 아이콘을 클릭하면 다시 열려요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.app.general.window.Title">닫기와 최소화</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.app.general.window.Body">보통 이 창을 닫아도 MultiPreview는 트레이에서 계속 실행되고, 미리보기와 단축키, 알림도 그대로 작동해요.&#x0A;&#x0A;- **설정을 닫으면 종료**를 켜면 미리보기까지 포함해 MultiPreview가 완전히 종료돼요.&#x0A;- **트레이로 최소화**를 켜면 최소화한 창이 작업 표시줄에 보이지 않아요. 트레이 아이콘으로 다시 열어요. 시작할 때 설정을 최소화해서 열도록 했다면 MultiPreview가 트레이에서 시작돼요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.app.general.keepAwake.Title">PC 깨어 있게 하기</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.app.general.keepAwake.Body">마우스를 아무도 만지지 않아서 Windows가 PC를 절전 모드로 보내면 채굴이나 산업 세션이 끊겨요. **EVE가 실행되는 동안 PC 깨어 있게 하기**를 켜면, 캐릭터가 로그인한 클라이언트가 하나라도 있는 동안 MultiPreview가 Windows에 절전 모드로 들어가지 말라고 요청해요.&#x0A;&#x0A;- 화면은 자체 타이머에 따라 계속 꺼져요.&#x0A;- 로그인 화면에 있는 클라이언트는 세지 않아요.&#x0A;- 마지막 캐릭터의 클라이언트가 닫히거나, 이 설정을 끄거나, MultiPreview가 종료되면 Windows는 다시 절전 모드로 들어갈 수 있어요. MultiPreview가 예기치 않게 멈추면 Windows가 요청을 스스로 해제해요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.AlertEvt.client_memory">클라이언트 메모리 높음</sys:String> <!-- draft -->

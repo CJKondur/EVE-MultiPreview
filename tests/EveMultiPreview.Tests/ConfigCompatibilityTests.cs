@@ -130,6 +130,8 @@ public class ConfigCompatibilityTests
         ("DotlanJumpCalibration", "5"),
         // #138: the short notes stay on in a file without it.
         ("ShowPointerNotes", "1"),
+        // The settings window closes and minimizes as it always did in a file without these.
+        ("ExitWhenSettingsClosed", "0"), ("MinimizeToTray", "0"),
         // Home › Direction for new thumbnails: columns, as always, in a file without it.
         ("ThumbnailStartHorizontal", "0"),
         // #137: the stats windows look as they always did in a file without these.

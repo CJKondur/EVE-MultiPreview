@@ -61,7 +61,7 @@ public sealed partial class Previews
     private void FollowStatWindows(bool eveFocused)
     {
         if (_statWindows.Count == 0) return;
-        bool visibleByFocus = !S.HideStatsOnLostFocus || eveFocused || _settingsWindow != null;
+        bool visibleByFocus = !S.HideStatsOnLostFocus || eveFocused || SettingsShown;
         bool any = _thumbs.Count > 0 && visibleByFocus && !_allHidden && !_primaryHidden;
         foreach (var (character, window) in _statWindows)
         {

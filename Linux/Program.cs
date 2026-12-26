@@ -57,6 +57,10 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
     private bool _allHidden;
     private Alerts? _alerts;
     private SharedSettingsWindow? _settingsWindow;
+    private bool _settingsInTray;   // "Minimize to tray" hid it
+    private WindowState _settingsState = WindowState.Normal;   // what it comes back to
+    private bool SettingsShown => _settingsWindow != null && !_settingsInTray;
+    private bool _exiting;
     private AlertHistoryWindow? _historyWindow;
     /// <summary>The alerts the player has not looked at yet, and the walk "Go to the last alert" makes through them.</summary>
     private readonly AlertAttention _attention = new();
@@ -136,7 +140,8 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
         if (Environment.GetEnvironmentVariable("EVEMP_OPEN_HISTORY") == "1") OpenAlertHistory();
         // "When MultiPreview starts" (StartupSettings): the settings window opens by itself, minimized when asked, half a
         // second in (App's startup timer). Linux has no setup wizard, so SetupCompleted is not asked.
-        if (S.StartupSettings != StartupSettingsMode.Off && _settingsWindow == null)
+        // Minimized with "Minimize to tray" is nothing to show: it opens from the tray icon.
+        if (S.StartupSettings != StartupSettingsMode.Off && _settingsWindow == null && !(S.StartupSettings == StartupSettingsMode.OpenMinimized && S.MinimizeToTray))
             DispatcherTimer.RunOnce(() =>
             {
                 OpenSettings();
@@ -667,14 +672,35 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
         _cropsHidden = false;   // CropManager.ShowCrops: opening the settings brings hidden crops back (issue #81)
         if (_settingsWindow != null)
         {
-            if (_settingsWindow.WindowState == WindowState.Minimized) _settingsWindow.WindowState = WindowState.Normal;
+            if (_settingsWindow.WindowState == WindowState.Minimized) _settingsWindow.WindowState = _settingsState;
+            if (_settingsInTray) { _settingsInTray = false; _settingsWindow.Show(); }
             if (pageId != null) _settingsWindow.ShowPage(pageId);
             _settingsWindow.Activate();
             return;
         }
-        _settingsWindow = new SharedSettingsWindow(this, pageId);
-        _settingsWindow.Closed += (_, _) => { _settingsWindow = null; CaptureHotkey(false); };
-        _settingsWindow.Show();
+        var window = _settingsWindow = new SharedSettingsWindow(this, pageId);
+        _settingsState = WindowState.Normal;
+        window.PropertyChanged += (_, e) =>
+        {
+            if (e.Property != Window.WindowStateProperty || _settingsInTray) return;
+            if (window.WindowState != WindowState.Minimized) { _settingsState = window.WindowState; return; }
+            if (S.MinimizeToTray) Dispatcher.UIThread.Post(() => HideSettingsToTray(window));   // not inside the change itself
+        };
+        window.Closed += (_, _) =>
+        {
+            _settingsWindow = null;
+            _settingsInTray = false;
+            CaptureHotkey(false);
+            if (S.ExitWhenSettingsClosed && !_exiting) Dispatcher.UIThread.Post(Exit);   // the window has saved its last change by then
+        };
+        window.Show();
+    }
+
+    private void HideSettingsToTray(SharedSettingsWindow window)
+    {
+        if (window != _settingsWindow || window.WindowState != WindowState.Minimized) return;   // closed or restored since
+        _settingsInTray = true;
+        window.Hide();
     }
 
     /// <summary>Opens the alert history window (the tray's "Alert history…" and the Alerts page's button), or brings the open one forward.</summary>
@@ -944,6 +970,8 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
 
     public void Exit()
     {
+        if (_exiting) return;
+        _exiting = true;
         _stallWatch?.Dispose();
         _probeTimer?.Dispose();
         _nameBar?.Close();
@@ -1418,7 +1446,7 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
         bool inScope = S.GlobalHotkeys || _thumbs.ContainsKey(active) || _clients.IsOurs(active);
         // "Hide when another program is in front" (HideThumbnailsOnLostFocus): the thumbnails show only while an EVE client or
         // a MultiPreview window is in front, or the settings window is open (ThumbnailManager's focus sweep).
-        bool lostFocus = S.HideThumbnailsOnLostFocus && !(_thumbs.ContainsKey(active) || _clients.IsOurs(active) || _settingsWindow != null);
+        bool lostFocus = S.HideThumbnailsOnLostFocus && !(_thumbs.ContainsKey(active) || _clients.IsOurs(active) || SettingsShown);
         if (inScope != _keysInScope)
         {
             _keysInScope = inScope;

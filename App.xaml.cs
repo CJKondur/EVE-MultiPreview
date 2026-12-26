@@ -152,6 +152,7 @@ public partial class App : Application
     private ProcessMonitorService? _processMonitor;
     private CropManager? _cropManager;
     private Window? _settingsWindow;
+    private Views.MinimizeToTray? _settingsTray;
 
     // IDEAS #57: where the settings live this run, decided first thing in OnStartup.
     private SettingsHomeResult? _home;
@@ -2479,10 +2480,10 @@ public partial class App : Application
     private void OpenSettings(bool startMinimized, string? pageId = null)
     {
         SettingsDiag($"OpenSettings called, startMinimized={startMinimized}, page={pageId ?? "-"}, existing={_settingsWindow != null}");
-        if (_settingsWindow != null && _settingsWindow.IsVisible)
+        if (_settingsWindow != null && (_settingsWindow.IsVisible || _settingsTray?.InTray == true))
         {
-            if (_settingsWindow.WindowState == WindowState.Minimized)
-                _settingsWindow.WindowState = WindowState.Normal;
+            _settingsTray?.Restore();
+            _thumbnailManager?.SetSettingsOpen(true);
 
             try { SettingsUi.SettingsShell.OpenOn(_settingsWindow, pageId); }   // already open: move it to the page, then to the front
             catch (Exception ex) { LogError(ex); }   // a failed navigation still brings the window forward
@@ -2490,6 +2491,9 @@ public partial class App : Application
             SettingsDiag("Re-activated existing Settings window");
             return;
         }
+
+        // "Open settings minimized" with "Minimize to tray": there is nothing to show, so it opens from the tray icon.
+        if (startMinimized && _settings!.Settings.MinimizeToTray) return;
 
         Action applyLiveSettings = () =>
         {
@@ -2647,6 +2651,14 @@ public partial class App : Application
             }
         }
 
+        _settingsTray = new Views.MinimizeToTray(_settingsWindow, () => _settings!.Settings.MinimizeToTray, () =>
+        {
+            // In the tray counts as closed for the thumbnails.
+            _thumbnailManager?.SetSuppressTopmost(false);
+            _thumbnailManager?.SetSettingsClickSuppression(false);
+            _thumbnailManager?.SetSettingsOpen(false);
+        });
+
         var shellHwnd = IntPtr.Zero;   // set below, once the window has a handle; Closed only clears its own
         _settingsWindow.Closed += (_, _) =>
         {
@@ -2657,9 +2669,13 @@ public partial class App : Application
             _thumbnailManager?.SetSettingsOpen(false);
 
             _settingsWindow = null;
+            _settingsTray = null;
             if (_hotkeyService != null && _hotkeyService.SettingsWindowHandle == shellHwnd) _hotkeyService.SettingsWindowHandle = IntPtr.Zero;
             if (!_isShuttingDown)
             {
+                // After this handler: the window has saved and applied its last change by then.
+                if (_settings!.Settings.ExitWhenSettingsClosed)
+                    Dispatcher.BeginInvoke(new Action(() => { if (!_isShuttingDown) ExitApplication(); }));
                 applyLiveSettings();
             }
 
