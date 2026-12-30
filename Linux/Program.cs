@@ -972,6 +972,7 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
     {
         if (_exiting) return;
         _exiting = true;
+        RestoreClientFullscreen();
         _stallWatch?.Dispose();
         _probeTimer?.Dispose();
         _nameBar?.Close();
@@ -1432,7 +1433,9 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
         // None in front: the window manager is between two windows mid-switch. That is not "EVE lost focus" - read as such,
         // a held cycle key landed in the gap, the keys went out of scope and were bound again (stopping the held key), and
         // the thumbnails hid or froze for a tick (#118). The window that was in front stands until another one is.
+        bool switched = active != 0 && active != _lastFront;
         if (active == 0) active = _lastFront; else _lastFront = active;
+        FollowClientFullscreen(active, switched);
         if (active != _lastActive && _thumbs.ContainsKey(active))
         {
             if (_thumbs.ContainsKey(_lastActive)) _previousActive = _lastActive;
@@ -1714,6 +1717,36 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
         if (!shown) { window.Hide(); return; }
         if (window.TryGetPlatformHandle() is { } handle) _clients.UnlistBeforeShow((uint)(long)handle.Handle, window.Topmost);
         window.Show();
+    }
+
+    // ── Clients out of the fullscreen state (DropClientFullscreen) ──
+
+    /// <summary>The clients taken out of fullscreen: the tick it was asked, and where the client was.</summary>
+    private readonly Dictionary<uint, (int Tick, (int X, int Y, int Width, int Height)? At)> _droppedFullscreen = new();
+
+    /// <summary>Wine marks every client that covers its monitor as fullscreen, and KWin stacks the focused fullscreen window (and
+    /// one on another monitor) above "always on top" windows, so the thumbnails vanish. With the switch on, the client in front is
+    /// looked at every tick and the others twice a second. Wine may ask for fullscreen again when a client is activated: that is
+    /// taken back, but at most once a second for a client that stays in front, so the two never fight at tick speed.</summary>
+    private void FollowClientFullscreen(uint active, bool switched)
+    {
+        if (!S.DropClientFullscreen) { RestoreClientFullscreen(); return; }
+        foreach (uint window in _thumbs.Keys)
+        {
+            if (window != active && _ticks % 5 != 0) continue;
+            if (!(switched && window == active) && _droppedFullscreen.TryGetValue(window, out var last) && _ticks - last.Tick < 10) continue;
+            if (_clients.State(window) is not { Fullscreen: true, Minimized: false }) continue;
+            _droppedFullscreen[window] = (_ticks, _clients.Rectangle(window));
+            _clients.Fullscreen(window, false);
+        }
+    }
+
+    /// <summary>Switched off, or MultiPreview exits: the clients that are still where they were become fullscreen again.</summary>
+    private void RestoreClientFullscreen()
+    {
+        foreach (var (window, dropped) in _droppedFullscreen)
+            if (_thumbs.ContainsKey(window) && dropped.At != null && _clients.Rectangle(window) == dropped.At) _clients.Fullscreen(window, true);
+        _droppedFullscreen.Clear();
     }
 
     private bool Hidden(string character) => S.ThumbnailVisibility.TryGetValue(character, out var v) && v != 0;

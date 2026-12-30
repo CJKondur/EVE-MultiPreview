@@ -72,5 +72,9 @@
     <sys:String x:Key="L.Linux.Report.Note">不会发送任何东西。zip 保存在你选择的位置，由你决定交给谁。你的用户名、电脑名和 Discord webhook 始终会被去掉。</sys:String>
     <sys:String x:Key="L.Linux.Help.Report">**创建错误报告…** 会生成一个可附在错误报告中的 zip。其中包含：&#x0A;&#x0A;- MultiPreview 的版本、Linux 内核、发行版和桌面环境、语言和外观；&#x0A;- 每台显示器的尺寸、位置、工作区和缩放；&#x0A;- 你的设置，不含你的 Discord webhook；&#x0A;- MultiPreview 每个日志的最后 500 行。&#x0A;&#x0A;你的用户名会从每个文件夹路径中去掉，电脑名也是。**隐藏角色名**（在你关闭之前一直开启）会把你的角色名替换为 Character 1、Character 2 等；MultiPreview 不认识的名字（例如日志中的其他玩家）会保留。保存之前你能看到每个文件，MultiPreview 从不把 zip 发送到任何地方。</sys:String>
     <sys:String x:Key="L.Linux.Eve.NotFound">未找到 EVE 的设置文件夹。请先启动一次 EVE，或选择该文件夹（通常在 steamapps/compatdata/8500/pfx/drive_c/users/steamuser/AppData/Local/CCP/EVE，以 _tranquility 结尾）。</sys:String>
+    <!-- Clients out of the desktop's fullscreen state (KDE) -->
+    <sys:String x:Key="L.S.linux.dropFullscreen">让缩略图保持在全屏客户端之上</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.linux.dropFullscreen.Desc">适用于 KDE Plasma：在那里，全屏的 EVE 客户端会遮住始终置顶的缩略图。请求桌面把 EVE 客户端当作普通窗口处理。之后你的面板可能会遮住 EVE 的一部分。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Linux.Help.Stacking">- **始终置顶**让缩略图保持在所有窗口之上，包括浏览器。&#x0A;- **保持在 EVE 客户端之上**让它们在你游戏时位于 EVE 之上，但允许其他应用遮住它们。请在关闭“始终置顶”时使用。&#x0A;- **切换到其他应用时隐藏**在没有 EVE 客户端位于前台时把它们收起。&#x0A;- **隐藏你正在玩的客户端**只隐藏位于前台的客户端的缩略图，因为你已经在看它了。&#x0A;- **让缩略图保持在全屏客户端之上**适用于 KDE Plasma 这类桌面，它们会把你正在玩的全屏客户端放在所有其他窗口之上。请与前两个开关之一一起使用。如果面板遮住了 EVE 的一部分，请把面板设为自动隐藏。</sys:String> <!-- draft -->
 
 </ResourceDictionary>

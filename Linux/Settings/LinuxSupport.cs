@@ -280,6 +280,7 @@ internal static class LinuxSupport
         foreach (var section in page.Sections)
         {
             var items = section.Items.Where(i => Shows(i.Id)).Select(i => Linuxify(i, page.Id)).ToList();
+            if (LinuxItems.TryGetValue(section.Id, out var own)) items.Add(own);
             if (items.Count > 0 || Additions.ContainsKey(section.Id)) sections.Add(section with { Items = items });
         }
         return sections.Count == 0 ? null : page with { Sections = sections };
@@ -293,7 +294,8 @@ internal static class LinuxSupport
     /// <summary>The help topics Linux shows, each naming only the cards it shows (the search opens a topic at its first card,
     /// and the help pane follows the cards it names).</summary>
     public static IReadOnlyList<HelpTopic> Topics => _topics ??= HelpTopics.All.Where(Shows)
-        .Select(t => t.SettingIds.All(Shows) ? t : t with { SettingIds = t.SettingIds.Where(Shows).ToList() }).ToList();
+        .Select(t => t.SettingIds.All(Shows) ? t : t with { SettingIds = t.SettingIds.Where(Shows).ToList() })
+        .Select(t => t.SettingIds.Contains("thumbs.visibility.aboveClients") ? t with { SettingIds = t.SettingIds.Append("linux.dropFullscreen").ToList() } : t).ToList();
 
     // ── Linux wording ──
 
@@ -344,10 +346,21 @@ internal static class LinuxSupport
         ["L.Report.Note"] = "L.Linux.Report.Note",
         // S8: EVE's settings live in the Proton prefix on Linux, not in %LOCALAPPDATA% (Tools › EVE settings).
         ["L.S.Eve.NotFound"] = "L.Linux.Eve.NotFound",
+        // Linux has one more switch there (linux.dropFullscreen).
+        ["L.Help.thumbs.visibility.stacking.Body"] = "L.Linux.Help.Stacking",
     };
 
     /// <summary>The key Linux shows for <paramref name="key"/>.</summary>
     public static string Key(string key) => KeyOverrides.GetValueOrDefault(key, key);
+
+    // ── Linux-only settings ──
+
+    /// <summary>Settings only Linux has, by the shared section they end. The Windows app's pages and search never see them.</summary>
+    public static IReadOnlyDictionary<string, SettingItem> LinuxItems { get; } = new Dictionary<string, SettingItem>(StringComparer.Ordinal)
+    {
+        // Previews.FollowClientFullscreen reads it every tick: Save is enough.
+        ["thumbs.visibility.stacking"] = new(Setting.Toggle("linux.dropFullscreen", s => s.DropClientFullscreen, ApplyScope.Save)),
+    };
 
     // ── Linux-only cards ──
 

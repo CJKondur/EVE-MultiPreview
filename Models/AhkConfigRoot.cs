@@ -151,6 +151,7 @@ public class AhkConfigRoot
         s.ShowPointerNotes = g.ShowPointerNotes != 0;
         s.ExitWhenSettingsClosed = g.ExitWhenSettingsClosed != 0;
         s.MinimizeToTray = g.MinimizeToTray != 0;
+        s.DropClientFullscreen = g.DropClientFullscreen != 0;
         s.MemoryAlertMb = g.MemoryAlertMb;
         s.MemoryGrowthMb = g.MemoryGrowthMb;
         s.MemoryGrowthMinutes = g.MemoryGrowthMinutes;
@@ -543,6 +544,7 @@ public class AhkConfigRoot
         g.ShowPointerNotes = s.ShowPointerNotes ? 1 : 0;
         g.ExitWhenSettingsClosed = s.ExitWhenSettingsClosed ? 1 : 0;
         g.MinimizeToTray = s.MinimizeToTray ? 1 : 0;
+        g.DropClientFullscreen = s.DropClientFullscreen ? 1 : 0;
         g.MemoryAlertMb = s.MemoryAlertMb;
         g.MemoryGrowthMb = s.MemoryGrowthMb;
         g.MemoryGrowthMinutes = s.MemoryGrowthMinutes;
@@ -1549,6 +1551,10 @@ public class AhkGlobalSettings
 
     [JsonPropertyName("MinimizeToTray")]
     public int MinimizeToTray { get; set; }
+
+    // Linux only (LinuxSupport.LinuxItems): a file without it loads off.
+    [JsonPropertyName("DropClientFullscreen")]
+    public int DropClientFullscreen { get; set; }
 
     // Client memory high (IDEAS #45), new after 2.3.42: a file without them loads 6144 MB, 1024 MB and 120 minutes.
     [JsonPropertyName("MemoryAlertMb")]

@@ -79,7 +79,7 @@ public sealed class LinuxSupportTests : IDisposable
             foreach (var section in page.Sections)
             {
                 Assert.True(section.Items.Count > 0 || LinuxSupport.Additions.ContainsKey(section.Id), $"empty section {section.Id}");
-                foreach (var item in section.Items) Assert.Equal(Support.Supported, LinuxSupport.Items[item.Id]);
+                foreach (var item in section.Items.Except(LinuxSupport.LinuxItems.Values)) Assert.Equal(Support.Supported, LinuxSupport.Items[item.Id]);
             }
         }
         // Mutation guard: the filter really removes something (a Windows-only card and a whole Windows-only page).

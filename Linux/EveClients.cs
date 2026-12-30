@@ -40,6 +40,7 @@ public sealed unsafe class EveClients : IDisposable
         _skipTaskbar = Xcb.Atom(_c, "_NET_WM_STATE_SKIP_TASKBAR");
         _skipPager = Xcb.Atom(_c, "_NET_WM_STATE_SKIP_PAGER");
         _above = Xcb.Atom(_c, "_NET_WM_STATE_ABOVE");
+        _fullscreen = Xcb.Atom(_c, "_NET_WM_STATE_FULLSCREEN");
         _composite = Xcb.InitComposite(_c);
         if (Environment.GetEnvironmentVariable("EVEMP_NO_RENDER") != "1") _renderFormats = XRender.Formats(_c);
     }
@@ -101,7 +102,7 @@ public sealed unsafe class EveClients : IDisposable
 
     public void Activate(uint window) => Xcb.RequestActivate(_c, _root, window, _netActiveWindow);
 
-    private readonly uint _netMoveResize, _netWmState, _maxVert, _maxHorz, _hidden, _skipTaskbar, _skipPager, _above;
+    private readonly uint _netMoveResize, _netWmState, _maxVert, _maxHorz, _hidden, _skipTaskbar, _skipPager, _above, _fullscreen;
 
     /// <summary>Before one of our own windows (a thumbnail, a crop, a stats overlay) is shown again: out of the taskbar and the
     /// pager, and above other windows when <paramref name="above"/>. A window manager drops a window's states when it is
@@ -121,20 +122,30 @@ public sealed unsafe class EveClients : IDisposable
     /// <summary>Asks the window manager to maximize the client (SW_MAXIMIZE), or to take that back.</summary>
     public void Maximize(uint window, bool on = true) => Xcb.RequestState(_c, _root, window, _netWmState, on, _maxVert, _maxHorz);
 
-    /// <summary>What _NET_WM_STATE says of the client: maximized both ways (IsZoomed), minimized (IsIconic).</summary>
-    public (bool Maximized, bool Minimized) State(uint window)
+    /// <summary>Asks the window manager to take the client out of the fullscreen state, or to put it back. KWin gives a window
+    /// that leaves fullscreen the size it had before, so the client is asked back to where it is now.</summary>
+    public void Fullscreen(uint window, bool on)
+    {
+        var r = Rectangle(window);
+        Xcb.RequestState(_c, _root, window, _netWmState, on, _fullscreen, 0);
+        if (!on && r is { } at) MoveClient(window, at.X, at.Y, at.Width, at.Height);
+    }
+
+    /// <summary>What _NET_WM_STATE says of the client: maximized both ways (IsZoomed), minimized (IsIconic), fullscreen.</summary>
+    public (bool Maximized, bool Minimized, bool Fullscreen) State(uint window)
     {
         var v = Xcb.Property(_c, window, _netWmState);
-        if (v == null) return (false, false);
-        bool vert = false, horz = false, hidden = false;
+        if (v == null) return (false, false, false);
+        bool vert = false, horz = false, hidden = false, fullscreen = false;
         for (int i = 0; i + 4 <= v.Length; i += 4)
         {
             uint atom = BitConverter.ToUInt32(v, i);
             vert |= atom == _maxVert;
             horz |= atom == _maxHorz;
             hidden |= atom == _hidden;
+            fullscreen |= atom == _fullscreen;
         }
-        return (vert && horz, hidden);
+        return (vert && horz, hidden, fullscreen);
     }
 
     private uint _netFrameExtents;

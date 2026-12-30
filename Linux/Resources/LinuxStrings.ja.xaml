@@ -72,5 +72,9 @@
     <sys:String x:Key="L.Linux.Report.Note">何も送信されません。zip は選んだ場所に保存され、誰に渡すかはあなたが決めます。ユーザー名、PC の名前、Discord の webhook は常に取り除かれます。</sys:String>
     <sys:String x:Key="L.Linux.Help.Report">**バグ報告を作成…** は、バグ報告に添付できる zip を作ります。中身は次のとおりです：&#x0A;&#x0A;- MultiPreview のバージョン、Linux のカーネル、ディストリビューション、デスクトップ、言語、外観；&#x0A;- 各モニターのサイズ、位置、作業領域、拡大率；&#x0A;- 設定（Discord の webhook は除きます）；&#x0A;- MultiPreview の各ログの最後の 500 行。&#x0A;&#x0A;ユーザー名はすべてのフォルダーパスから取り除かれ、PC の名前も同様です。**キャラクター名を隠す**（オフにするまでオン）は、キャラクターの名前を Character 1、Character 2 などに置き換えます。MultiPreview が知らない名前（ログ内の他のプレイヤーなど）は残ります。保存する前にすべてのファイルを確認でき、MultiPreview が zip をどこかへ送ることはありません。</sys:String>
     <sys:String x:Key="L.Linux.Eve.NotFound">EVE の設定フォルダーが見つかりません。EVE を一度起動するか、フォルダーを選んでください（通常は steamapps/compatdata/8500/pfx/drive_c/users/steamuser/AppData/Local/CCP/EVE 内の _tranquility で終わるフォルダー）。</sys:String>
+    <!-- Clients out of the desktop's fullscreen state (KDE) -->
+    <sys:String x:Key="L.S.linux.dropFullscreen">サムネイルを全画面のクライアントより前面に保つ</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.linux.dropFullscreen.Desc">KDE Plasma 向けです。KDE Plasma では、全画面の EVE クライアントが「常に最前面」のサムネイルも覆います。EVE クライアントを通常のウィンドウとして扱うようデスクトップに求めます。パネルが EVE の一部を覆うことがあります。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Linux.Help.Stacking">- **常に最前面**はサムネイルをブラウザを含むすべてのウィンドウより前面に保ちます。&#x0A;- **EVE クライアントより前面に保つ**はプレイ中 EVE より前面に保ちますが、他のアプリが覆うことはできます。「常に最前面」をオフにして使います。&#x0A;- **他のアプリに切り替えたら隠す**は、前面に EVE クライアントがない間サムネイルを片付けます。&#x0A;- **プレイ中のクライアントを隠す**は、すでに見ているので前面のクライアントのサムネイルだけを隠します。&#x0A;- **サムネイルを全画面のクライアントより前面に保つ**は、プレイ中の全画面クライアントを他のすべてのウィンドウより前面に置く KDE Plasma のようなデスクトップ向けです。最初の 2 つのスイッチのどちらかと一緒に使います。パネルが EVE の一部を覆う場合は、パネルを自動的に隠す設定にしてください。</sys:String> <!-- draft -->
 
 </ResourceDictionary>

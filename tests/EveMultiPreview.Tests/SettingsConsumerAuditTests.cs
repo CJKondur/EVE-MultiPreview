@@ -55,6 +55,9 @@ public class SettingsConsumerAuditTests
         ["AhkCharCacheEntry.Method"] = "Tools › EVE settings: how a cached character name was found",
         ["Profile.AppliedLayoutPreset"] = "shown under Thumbnails › Layout & screens as the layout in effect; display only by design (#94)",
 
+        // Linux only; the Linux tests (DropFullscreenTests) check that the Linux app reads it.
+        ["AppSettings.DropClientFullscreen"] = "read by the Linux app (Previews.FollowClientFullscreen); Windows has no such state",
+
         // The AHK version's settings: saved so its files stay whole, with no control here.
         ["AppSettings.EveManagerUseESI"] = "AHK carry-over, kept in the file; IDEAS #21 would be its first reader",
         ["AppSettings.EnableKeyBlockGuard"] = "AHK carry-over, kept in the file",

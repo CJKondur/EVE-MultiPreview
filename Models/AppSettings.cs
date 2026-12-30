@@ -297,6 +297,9 @@ public class AppSettings
     public bool ExitWhenSettingsClosed { get; set; } = false;
     /// <summary>Minimizing the settings window hides it to the tray instead of the taskbar. New key: off.</summary>
     public bool MinimizeToTray { get; set; } = false;
+    /// <summary>Linux only: EVE clients are taken out of the desktop's fullscreen state, which KDE stacks above "always on top"
+    /// windows. Kept by the Windows app, which never reads it. New key: off.</summary>
+    public bool DropClientFullscreen { get; set; } = false;
 
     /// <summary>"Client memory high" (IDEAS #45): the working set in MB at which a client is told once (512 to 65,536),
     /// how far above its lowest per-minute sample it may grow (128 to 32,768 MB) and the time that is measured over
