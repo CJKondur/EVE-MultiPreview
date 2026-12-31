@@ -121,7 +121,7 @@ internal static class LinuxSupport
         // ── Thumbnails › Visibility ──
         ["thumbs.visibility.alwaysOnTop"] = S, ["thumbs.visibility.aboveClients"] = S,   // S7: Previews.ThumbnailsTopmost (topmost only while EVE or MultiPreview is in front)
         ["thumbs.visibility.hideOnLostFocus"] = S,   // Previews.Tick (S3b)
-        ["thumbs.visibility.hideActive"] = S, ["thumbs.nameBar"] = S,
+        ["thumbs.visibility.hideActive"] = S, ["thumbs.visibility.hideLone"] = S, ["thumbs.nameBar"] = S,
         ["thumbs.visibility.notLoggedIn"] = S, ["thumbs.visibility.notLoggedInColor"] = S,   // Previews.LoginLook / LoginMark (S6)
         ["thumbs.visibility.pipTable"] = S,   // MoreEditors.PipTable (S3b)
 

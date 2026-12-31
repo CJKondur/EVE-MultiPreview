@@ -17,7 +17,7 @@ public class VisibilityPageTests : IDisposable
     public void AlwaysOnTop_RepinsThumbnailsAndCrops_TheRestOnlySave()
     {
         Assert.Equal(ApplyScope.Thumbnails | ApplyScope.Crops, Find("thumbs.visibility.alwaysOnTop").Apply);
-        foreach (var id in new[] { "thumbs.visibility.aboveClients", "thumbs.visibility.hideOnLostFocus", "thumbs.visibility.hideActive" })
+        foreach (var id in new[] { "thumbs.visibility.aboveClients", "thumbs.visibility.hideOnLostFocus", "thumbs.visibility.hideActive", "thumbs.visibility.hideLone" })
             Assert.Equal(ApplyScope.Save, Find(id).Apply);
     }
 

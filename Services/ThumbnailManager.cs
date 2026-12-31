@@ -957,6 +957,7 @@ public sealed class ThumbnailManager : IDisposable
             thumbWindow.HideWithOverlay();
         }
         if (_nameBarHold && ThumbnailMenu.HasCharacter(window.CharacterName)) thumbWindow.SetHeldHidden(true);   // IDEAS #38: the name bar holds every main thumbnail with a character, a new one too (a nameless one is held once it has a name: OnWindowTitleChanged)
+        FollowLoneClient();   // #139: the first client's thumbnail is held at once, and a second client lets both show
 
         // Apply system name *after* window show to guarantee WPF visibility rendering
         if (!string.IsNullOrEmpty(window.CharacterName) &&
@@ -4711,6 +4712,7 @@ public sealed class ThumbnailManager : IDisposable
         foreach (var (hwnd, thumb) in _thumbnails)
         {
             bool hold = (_nameBarHold && ThumbnailMenu.HasCharacter(thumb.CharacterName)) || (!string.IsNullOrEmpty(thumb.CharacterName) && held.Contains(thumb.CharacterName));   // IDEAS #38: focus mode OR the name bar (a client with no name has no button, so its thumbnail stays)
+            hold |= _loneClientHold;   // #139
             if (hold == thumb.HeldHidden)
             {
                 if (hold) thumb.HideWithOverlay();
@@ -4762,6 +4764,21 @@ public sealed class ThumbnailManager : IDisposable
         HoldForFocus(_focusHeld);
     }
 
+    /// <summary>#139: "Hide while only one client is running" holds the one main thumbnail there is.</summary>
+    private bool _loneClientHold;
+
+    /// <summary>#139, when a thumbnail is made, at App's half-second look and when settings apply: while the switch is on and one
+    /// client runs (at character select counts too), its main thumbnail is held hidden as focus mode and the name bar hold theirs;
+    /// a second client, or the switch going off, lets go. While it holds it asks again each time, so a client that was closed and
+    /// started between two looks is held too. The window's thread.</summary>
+    public void FollowLoneClient()
+    {
+        bool hold = _settings.Settings.HideThumbnailsWithOneClient && _thumbnails.Count == 1;
+        if (!hold && !_loneClientHold) return;
+        _loneClientHold = hold;
+        HoldForFocus(_focusHeld);
+    }
+
     /// <summary>IDEAS P124: every look of focus mode, with the characters it holds. CropManager holds and lets go of their
     /// crop windows. The window's thread.</summary>
     public event Action<IReadOnlySet<string>>? FocusHeldChanged;
@@ -4771,7 +4788,7 @@ public sealed class ThumbnailManager : IDisposable
     /// while Hide the active thumbnail is on.</summary>
     private bool ShowsWhenLetGo(IntPtr hwnd, ThumbnailWindow thumb) =>
         !_thumbnailsHidden && !_primaryHidden && !_primaryHiddenByFocus && !(_nameBarHold && ThumbnailMenu.HasCharacter(thumb.CharacterName))
-        && !IsCharacterUserHidden(thumb.CharacterName ?? "")
+        && !_loneClientHold && !IsCharacterUserHidden(thumb.CharacterName ?? "")
         && !(_settings.Settings.HideActiveThumbnail && hwnd == Interop.User32.GetForegroundWindow());
 
     /// <summary>Get the ThumbnailWindow for a given character name, or null if not present.</summary>

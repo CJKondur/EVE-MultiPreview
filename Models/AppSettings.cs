@@ -52,6 +52,8 @@ public class AppSettings
 
     // ── Behavior ────────────────────────────────────────────────────
     public bool HideActiveThumbnail { get; set; } = false;
+    /// <summary>The main thumbnails stay hidden while a single EVE client is running (#139). New key: off.</summary>
+    public bool HideThumbnailsWithOneClient { get; set; } = false;
     public int MinimizeDelay { get; set; } = 100;
 
     /// <summary>Minimum interval, in milliseconds, between successive cycle-hotkey

@@ -132,6 +132,7 @@ public class ConfigCompatibilityTests
         ("ShowPointerNotes", "1"),
         // The settings window closes and minimizes as it always did in a file without these.
         ("ExitWhenSettingsClosed", "0"), ("MinimizeToTray", "0"),
+        ("HideThumbnailsWithOneClient", "0"),   // #139
         ("DropClientFullscreen", "0"),   // Linux only
         // Home › Direction for new thumbnails: columns, as always, in a file without it.
         ("ThumbnailStartHorizontal", "0"),

@@ -1479,6 +1479,8 @@
     <sys:String x:Key="L.S.thumbs.visibility.hideOnLostFocus.Desc">EVE 클라이언트가 앞에 없는 동안 썸네일이 사라지고, 앞에 오면 다시 나타나요. 설정이 열려 있는 동안에는 유지돼요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.thumbs.visibility.hideActive">플레이 중인 클라이언트 숨기기</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.thumbs.visibility.hideActive.Desc">맨 앞 클라이언트의 썸네일만 숨겨져요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.thumbs.visibility.hideLone">클라이언트가 하나만 실행 중이면 숨기기</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.thumbs.visibility.hideLone.Desc">두 번째 EVE 클라이언트를 시작하면 썸네일이 나타나요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.thumbs.visibility.login">로그인 화면의 클라이언트</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.thumbs.visibility.notLoggedIn">로그인하지 않은 클라이언트 표시</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.thumbs.visibility.notLoggedIn.Desc">캐릭터 선택 화면에 있는 클라이언트를 썸네일에 어떻게 보여줄지 정해요.</sys:String> <!-- draft -->
@@ -1504,7 +1506,7 @@
     <sys:String x:Key="L.S.Pip.RemoveConfirm">{0}의 보조 썸네일을 제거할까요? 위치와 크기는 사라져요. 유지하려면 대신 끄세요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.visibility.Intro">썸네일이 다른 창 위에 있거나 숨겨지는 때, 로그인 화면의 클라이언트 모습, 보조 썸네일.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.visibility.stacking.Title">맨 위에 유지와 숨기기</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.thumbs.visibility.stacking.Body">- **항상 위에 표시**는 썸네일을 브라우저를 포함한 모든 창 위에 유지해요.&#x0A;- **EVE 클라이언트 위에 유지**는 플레이하는 동안 EVE 위에 두지만 다른 앱이 가릴 수 있게 해요. '항상 위에 표시'를 끄고 사용하세요.&#x0A;- **다른 앱으로 전환하면 숨기기**는 EVE 클라이언트가 앞에 없는 동안 썸네일을 치워요.&#x0A;- **플레이 중인 클라이언트 숨기기**는 이미 보고 있으므로 맨 앞 클라이언트의 썸네일만 숨겨요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.thumbs.visibility.stacking.Body">- **항상 위에 표시**는 썸네일을 브라우저를 포함한 모든 창 위에 유지해요.&#x0A;- **EVE 클라이언트 위에 유지**는 플레이하는 동안 EVE 위에 두지만 다른 앱이 가릴 수 있게 해요. '항상 위에 표시'를 끄고 사용하세요.&#x0A;- **다른 앱으로 전환하면 숨기기**는 EVE 클라이언트가 앞에 없는 동안 썸네일을 치워요.&#x0A;- **플레이 중인 클라이언트 숨기기**는 이미 보고 있으므로 맨 앞 클라이언트의 썸네일만 숨겨요.&#x0A;- **클라이언트가 하나만 실행 중이면 숨기기**는 두 번째 EVE 클라이언트를 시작할 때까지 썸네일을 숨겨요. 아직 로그인 화면에 있는 클라이언트도 포함돼요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.visibility.login.Title">로그인 화면의 클라이언트</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.visibility.login.Body">캐릭터 선택 화면에 있는 클라이언트는 **'로그인 안 됨'** 텍스트, **색 테두리**를 보여주거나 **어둡게** 표시할 수 있어, 아직 로그인해야 할 클라이언트를 알 수 있어요.&#x0A;&#x0A;텍스트는 실시간 화면 아래에 그려지므로 썸네일이 일부 투명할 때만 보여요 (모양 › 불투명도).</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.visibility.pip.Title">보조 썸네일</sys:String> <!-- draft -->

@@ -57,7 +57,7 @@ public static class ThumbnailsPages
         new HelpTopic(LayoutId, "history", new[] { "thumbs.layout.history" }),
         new HelpTopic(VisibilityId, "stacking", new[]
         {
-            "thumbs.visibility.alwaysOnTop", "thumbs.visibility.aboveClients", "thumbs.visibility.hideOnLostFocus", "thumbs.visibility.hideActive",
+            "thumbs.visibility.alwaysOnTop", "thumbs.visibility.aboveClients", "thumbs.visibility.hideOnLostFocus", "thumbs.visibility.hideActive", "thumbs.visibility.hideLone",
         }),
         new HelpTopic(VisibilityId, "nameBar", new[] { "thumbs.nameBar" }),
         new HelpTopic(VisibilityId, "login", new[] { "thumbs.visibility.notLoggedIn", "thumbs.visibility.notLoggedInColor" }),
@@ -389,6 +389,8 @@ public static class ThumbnailsPages
         {
             Toggle("thumbs.visibility.hideOnLostFocus", s => s.HideThumbnailsOnLostFocus, ApplyScope.Save, "ChkHideOnLostFocus"),
             Toggle("thumbs.visibility.hideActive", s => s.HideActiveThumbnail, ApplyScope.Save, "ChkHideActive"),
+            // #139: ThumbnailManager.FollowLoneClient reads it at App's half-second look: Save is enough.
+            Toggle("thumbs.visibility.hideLone", s => s.HideThumbnailsWithOneClient, ApplyScope.Save),
             // IDEAS #38: App's half-second look (FollowNameBar) holds the main thumbnails and makes or closes the bar: Save is enough.
             Toggle("thumbs.nameBar", s => s.NameBarMode, ApplyScope.Save),
         }),

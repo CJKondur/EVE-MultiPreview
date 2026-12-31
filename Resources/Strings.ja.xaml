@@ -1479,6 +1479,8 @@
     <sys:String x:Key="L.S.thumbs.visibility.hideOnLostFocus.Desc">前面に EVE クライアントがない間はサムネイルが消え、前面に来ると戻ります。設定を開いている間は表示されたままです。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.thumbs.visibility.hideActive">プレイ中のクライアントを隠す</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.thumbs.visibility.hideActive.Desc">前面にあるクライアントのサムネイルだけが隠れます。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.thumbs.visibility.hideLone">起動中のクライアントが 1 つだけの間は隠す</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.thumbs.visibility.hideLone.Desc">2 つ目の EVE クライアントを起動するとサムネイルが表示されます。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sec.thumbs.visibility.login">ログイン画面のクライアント</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.thumbs.visibility.notLoggedIn">未ログインのクライアントのマーク</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.thumbs.visibility.notLoggedIn.Desc">キャラクター選択画面のままのクライアントをサムネイルでどう示すか。</sys:String> <!-- draft -->
@@ -1504,7 +1506,7 @@
     <sys:String x:Key="L.S.Pip.RemoveConfirm">{0} のセカンドサムネイルを削除しますか？位置とサイズは失われます。残したい場合は、代わりにオフにしてください。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.visibility.Intro">サムネイルが他のウィンドウより前面に残る・隠れるタイミング、ログイン画面のクライアントの見え方、セカンドサムネイル。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.visibility.stacking.Title">最前面と非表示</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.thumbs.visibility.stacking.Body">- **常に最前面**はサムネイルをブラウザを含むすべてのウィンドウより前面に保ちます。&#x0A;- **EVE クライアントより前面に保つ**はプレイ中 EVE より前面に保ちますが、他のアプリが覆うことはできます。「常に最前面」をオフにして使います。&#x0A;- **他のアプリに切り替えたら隠す**は、前面に EVE クライアントがない間サムネイルを片付けます。&#x0A;- **プレイ中のクライアントを隠す**は、すでに見ているので前面のクライアントのサムネイルだけを隠します。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.thumbs.visibility.stacking.Body">- **常に最前面**はサムネイルをブラウザを含むすべてのウィンドウより前面に保ちます。&#x0A;- **EVE クライアントより前面に保つ**はプレイ中 EVE より前面に保ちますが、他のアプリが覆うことはできます。「常に最前面」をオフにして使います。&#x0A;- **他のアプリに切り替えたら隠す**は、前面に EVE クライアントがない間サムネイルを片付けます。&#x0A;- **プレイ中のクライアントを隠す**は、すでに見ているので前面のクライアントのサムネイルだけを隠します。&#x0A;- **起動中のクライアントが 1 つだけの間は隠す**は、2 つ目の EVE クライアントを起動するまでサムネイルを隠します。ログイン画面のクライアントも数に入ります。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.visibility.login.Title">ログイン画面のクライアント</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.visibility.login.Body">キャラクター選択画面のままのクライアントには、**「未ログイン」**テキスト、**色付きの枠**、または**暗くする**表示を出せるので、まだログインが必要なクライアントが分かります。&#x0A;&#x0A;テキストはライブ映像の下に描かれるため、サムネイルが半透明のときだけ見えます（外観 › 不透明度）。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.thumbs.visibility.pip.Title">セカンドサムネイル</sys:String> <!-- draft -->

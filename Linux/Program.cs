@@ -1472,10 +1472,11 @@ public sealed partial class Previews : ITrayActions, ISettingsHost
         bool eveFocused = _thumbs.ContainsKey(active) || _clients.IsOurs(active);
         _eveFocused = eveFocused;   // ThumbnailsTopmost (S7)
         bool skipDraw = (S.StaticThumbnails && _ticks % 10 != 0) || (S.SuspendThumbnailsWhenBackground && !eveFocused);
+        bool loneClient = S.HideThumbnailsWithOneClient && _thumbs.Count == 1;   // #139: ThumbnailManager.FollowLoneClient
         foreach (var thumb in _thumbs.Values)
         {
             bool isActive = thumb.Client.Window == active;
-            bool shown = !_allHidden && !_primaryHidden && !Hidden(thumb.Client.Character) && !(isActive && S.HideActiveThumbnail) && !lostFocus
+            bool shown = !_allHidden && !_primaryHidden && !Hidden(thumb.Client.Character) && !(isActive && S.HideActiveThumbnail) && !lostFocus && !loneClient
                 && !FocusMode.Holds(_focusHeld, thumb.Client.Character) && !S.NameBarMode;   // the name bar holds the main thumbnails
             ShowOrHide(thumb, shown);
             if (!shown) continue;

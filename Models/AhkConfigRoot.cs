@@ -77,6 +77,7 @@ public class AhkConfigRoot
         s.PreferredMonitor = g.PreferredMonitor;
         s.LockPositions = g.LockPositions != 0;
         s.HideActiveThumbnail = g.HideActiveThumbnail != 0;
+        s.HideThumbnailsWithOneClient = g.HideThumbnailsWithOneClient != 0;
         s.IndividualThumbnailResize = g.IndividualThumbnailResize != 0;
         s.LockResizeAspect = g.LockResizeAspect != 0;
         s.AutoLayoutOnMonitorChange = g.AutoLayoutOnMonitorChange != 0;
@@ -474,6 +475,7 @@ public class AhkConfigRoot
         g.PreferredMonitor = s.PreferredMonitor;
         g.LockPositions = s.LockPositions ? 1 : 0;
         g.HideActiveThumbnail = s.HideActiveThumbnail ? 1 : 0;
+        g.HideThumbnailsWithOneClient = s.HideThumbnailsWithOneClient ? 1 : 0;
         g.IndividualThumbnailResize = s.IndividualThumbnailResize ? 1 : 0;
         g.LockResizeAspect = s.LockResizeAspect ? 1 : 0;
         g.AutoLayoutOnMonitorChange = s.AutoLayoutOnMonitorChange ? 1 : 0;
@@ -1327,6 +1329,10 @@ public class AhkGlobalSettings
 
     [JsonPropertyName("HideActiveThumbnail")]
     public int HideActiveThumbnail { get; set; }
+
+    // #139: a file without it loads off.
+    [JsonPropertyName("HideThumbnailsWithOneClient")]
+    public int HideThumbnailsWithOneClient { get; set; }
 
     [JsonPropertyName("IndividualThumbnailResize")]
     public int IndividualThumbnailResize { get; set; }

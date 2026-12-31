@@ -75,6 +75,6 @@
     <!-- Clients out of the desktop's fullscreen state (KDE) -->
     <sys:String x:Key="L.S.linux.dropFullscreen">让缩略图保持在全屏客户端之上</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.linux.dropFullscreen.Desc">适用于 KDE Plasma：在那里，全屏的 EVE 客户端会遮住始终置顶的缩略图。请求桌面把 EVE 客户端当作普通窗口处理。之后你的面板可能会遮住 EVE 的一部分。</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Linux.Help.Stacking">- **始终置顶**让缩略图保持在所有窗口之上，包括浏览器。&#x0A;- **保持在 EVE 客户端之上**让它们在你游戏时位于 EVE 之上，但允许其他应用遮住它们。请在关闭“始终置顶”时使用。&#x0A;- **切换到其他应用时隐藏**在没有 EVE 客户端位于前台时把它们收起。&#x0A;- **隐藏你正在玩的客户端**只隐藏位于前台的客户端的缩略图，因为你已经在看它了。&#x0A;- **让缩略图保持在全屏客户端之上**适用于 KDE Plasma 这类桌面，它们会把你正在玩的全屏客户端放在所有其他窗口之上。请与前两个开关之一一起使用。如果面板遮住了 EVE 的一部分，请把面板设为自动隐藏。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Linux.Help.Stacking">- **始终置顶**让缩略图保持在所有窗口之上，包括浏览器。&#x0A;- **保持在 EVE 客户端之上**让它们在你游戏时位于 EVE 之上，但允许其他应用遮住它们。请在关闭“始终置顶”时使用。&#x0A;- **切换到其他应用时隐藏**在没有 EVE 客户端位于前台时把它们收起。&#x0A;- **隐藏你正在玩的客户端**只隐藏位于前台的客户端的缩略图，因为你已经在看它了。&#x0A;- **让缩略图保持在全屏客户端之上**适用于 KDE Plasma 这类桌面，它们会把你正在玩的全屏客户端放在所有其他窗口之上。请与前两个开关之一一起使用。如果面板遮住了 EVE 的一部分，请把面板设为自动隐藏。&#x0A;- **只运行一个客户端时隐藏**会隐藏缩略图，直到你启动第二个 EVE 客户端。仍在登录界面的客户端也计算在内。</sys:String> <!-- draft -->
 
 </ResourceDictionary>

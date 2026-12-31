@@ -445,6 +445,62 @@ public class NameBarTests
         finally { alpha.Cleanup(); bravo.Cleanup(); t.Service.Dispose(); }
     });
 
+    /// <summary>#139: "Hide while only one client is running" uses the same hold.</summary>
+    [Fact]
+    public void ThumbnailManager_HoldsTheOnlyClient_AndASecondOneLetsBothShow() => Sta.Run(() =>
+    {
+        using var t = new TestSettings();
+        var manager = new ThumbnailManager(new WindowDiscoveryService(), t.Service);
+        using var alpha = new ThumbnailWindow();
+        using var second = new ThumbnailWindow();
+        try
+        {
+            alpha.Initialize(IntPtr.Zero, "Fixture Alpha", 200, 120, -20000, -20000);
+            second.Initialize(IntPtr.Zero, "", 200, 120, -20000, -20000);                        // still at character select: it counts
+            var thumbnails = Thumbnails(manager);
+            thumbnails[(IntPtr)1001] = alpha;
+            alpha.ShowWithOverlay();
+
+            manager.FollowLoneClient();                                                          // off by default
+            Assert.True(alpha.Visible);
+
+            t.Service.Settings.HideThumbnailsWithOneClient = true;
+            manager.FollowLoneClient();
+            Assert.False(alpha.Visible);
+            alpha.ShowWithOverlay();                                                             // no other path shows it
+            manager.HoldForFocus(FocusMode.Nobody);
+            Assert.False(alpha.Visible);
+
+            thumbnails[(IntPtr)1002] = second;
+            second.ShowWithOverlay();
+            manager.FollowLoneClient();
+            Assert.True(alpha.Visible);
+            Assert.True(second.Visible);
+
+            thumbnails.TryRemove((IntPtr)1002, out _);                                           // the second client closes
+            manager.FollowLoneClient();
+            Assert.False(alpha.Visible);
+
+            manager.HoldForFocus(Set("Fixture Alpha"));                                          // focus mode holds it as well
+            t.Service.Settings.HideThumbnailsWithOneClient = false;
+            manager.FollowLoneClient();
+            Assert.False(alpha.Visible);
+            manager.HoldForFocus(FocusMode.Nobody);
+            Assert.True(alpha.Visible);
+        }
+        finally { alpha.Cleanup(); second.Cleanup(); t.Service.Dispose(); }
+    });
+
+    [Fact]
+    public void TheLoneClientHold_IsFollowedByBothApps()
+    {
+        var app = SourceText.Code("App.xaml.cs");
+        Assert.Equal(2, Regex.Matches(app, @"_thumbnailManager\?\.FollowLoneClient\(\);").Count);   // the half-second look, and settings applying
+        var linux = SourceText.Code("Linux/Program.cs");
+        Assert.Contains("bool loneClient = S.HideThumbnailsWithOneClient && _thumbs.Count == 1;", linux);
+        Assert.Contains("&& !lostFocus && !loneClient", linux);
+    }
+
     [Fact]
     public void ThumbnailManager_AClientAtCharacterSelect_IsNotHeld_UntilItHasAName() => Sta.Run(() =>
     {

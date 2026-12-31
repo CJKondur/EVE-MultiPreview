@@ -862,6 +862,7 @@ public partial class App : Application
                 FollowFocusMode();
                 FollowAutoProfile();
                 FollowNameBar();          // IDEAS #38
+                _thumbnailManager?.FollowLoneClient();   // #139
                 FollowStartupCommand();   // IDEAS P130 (b)
             };
             hotkeyToggleTimer.Start();
@@ -2537,6 +2538,7 @@ public partial class App : Application
             FollowCommandServer();   // IDEAS #39: the pipe opens or closes with its switch
             FollowGamepad();         // IDEAS #43: the pad is read, or not, as its switch says; the lines are read again
             FollowNameBar();         // IDEAS #38: the bar and the hold on the thumbnails follow their switch at once
+            _thumbnailManager?.FollowLoneClient();   // #139: at once too
             if (StreamerMask.IsOn != _streamerMaskDrawn)   // IDEAS #19: its names follow streamer mode at once, once per flip
             {
                 _streamerMaskDrawn = StreamerMask.IsOn;

@@ -203,6 +203,7 @@
     "PreferredMonitor": 1,
     "LockPositions": 0,
     "HideActiveThumbnail": 0,
+    "HideThumbnailsWithOneClient": 0,
     "IndividualThumbnailResize": 0,
     "LockResizeAspect": 0,
     "AutoLayoutOnMonitorChange": 0,
