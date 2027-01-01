@@ -22,6 +22,7 @@ internal sealed partial class SettingsEditors
     {
         var panel = Titled(EditorIds.LookGallery);
         var cards = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 6, 0, 0) };
+        Grid.SetIsSharedSizeScope(cards, true);   // every description is as high as the highest (as Windows): the cards stay one size
         var current = LinuxLooks.Find(ctx.S.UiStyle);
         foreach (var id in LinuxLooks.Ids) cards.Children.Add(LookCard(ctx, LinuxLooks.Find(id), current.Id == id));
         panel.Children.Add(cards);
@@ -37,16 +38,17 @@ internal sealed partial class SettingsEditors
         name.Margin = new Thickness(0, 6, 0, 0);
         var descText = SettingsContext.Str("L.S.Style." + look.Id + ".Desc");
         var desc = LinuxLooks.Text(descText, "Desc");
-        desc.MaxLines = 2;
-        desc.TextTrimming = TextTrimming.CharacterEllipsis;
-        desc.Height = Math.Ceiling(2 * 1.35 * desc.FontSize);   // two lines whatever it holds (the Windows LinesHigh)
+        desc.MinHeight = Math.Ceiling(2 * 1.35 * desc.FontSize);   // two lines at least (the Windows LinesHigh)
+        var descRow = new Grid();
+        descRow.RowDefinitions.Add(new RowDefinition(GridLength.Auto) { SharedSizeGroup = "Desc" });
+        descRow.Children.Add(desc);
         var mark = LinuxLooks.Text("✓ " + SettingsContext.Str("L.S.Look.Current"), "Desc");
         LinuxLooks.Paint(mark, TextBlock.ForegroundProperty, "Fx.AccentBrush");
         mark.Opacity = isCurrent ? 1 : 0;   // the row is on every card, shown on one: the cards stay the same size
         var body = new StackPanel { Width = LookCardWidth - 20 };
         body.Children.Add(Miniature(look, LookCardWidth - 20));
         body.Children.Add(name);
-        body.Children.Add(desc);
+        body.Children.Add(descRow);
         body.Children.Add(mark);
         var frame = new Border { Child = body, Padding = new Thickness(8), BorderThickness = new Thickness(2), CornerRadius = new CornerRadius(6) };
         LinuxLooks.Paint(frame, Border.BorderBrushProperty, isCurrent ? "Fx.AccentBrush" : "Fx.BorderBrush");

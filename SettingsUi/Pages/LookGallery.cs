@@ -19,8 +19,8 @@ namespace EveMultiPreview.SettingsUi;
 /// app takes it at once. The current card has an accent outline, a check mark and the word "Current". The gallery knows
 /// the looks only through UiStyles.All: a look added later gets its card without a change here. App settings › Look shows
 /// it, and so does the setup wizard. Every card is the same size (the owner, 2026-10-17: "all the same just to make it
-/// look more uniform"): one preview box, the miniature scaled into it; the name on one line and the description on two,
-/// trimmed beyond; the "Current" row kept on every card, shown on one.</summary>
+/// look more uniform"): one preview box, the miniature scaled into it; the name on one line and the description whole,
+/// on as many lines as the longest one needs (two at least); the "Current" row kept on every card, shown on one.</summary>
 public sealed class LookGallery : System.Windows.Controls.UserControl, IRefreshable
 {
     public const string ItemId = EditorIds.LookGallery;
@@ -48,6 +48,7 @@ public sealed class LookGallery : System.Windows.Controls.UserControl, IRefresha
         _saved = saved;
         _pick = pick;
         foreach (var style in UiStyles.All) _panel.Children.Add(Card(style, cardWidth));
+        Grid.SetIsSharedSizeScope(_panel, true);   // every description is as high as the highest: the cards stay one size
         // The cards are one radio group for the keyboard too (spec §9.2): the arrow keys move from card to card and stay
         // in the gallery, and the gallery is one tab stop, not one per look (Tab comes back to the card it left).
         KeyboardNavigation.SetDirectionalNavigation(_panel, KeyboardNavigationMode.Cycle);
@@ -91,8 +92,8 @@ public sealed class LookGallery : System.Windows.Controls.UserControl, IRefresha
         var name = new TextBlock { FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 6, 0, 0), TextWrapping = TextWrapping.NoWrap, TextTrimming = TextTrimming.CharacterEllipsis };
         name.SetResourceReference(StyleProperty, "Fx.Label");
         Loc.SetKey(name, "L.S.Style." + style.Id);
-        var desc = new TextBlock { TextWrapping = TextWrapping.Wrap, TextTrimming = TextTrimming.CharacterEllipsis };
-        desc.SetBinding(HeightProperty, new System.Windows.Data.MultiBinding
+        var desc = new TextBlock { TextWrapping = TextWrapping.Wrap };
+        desc.SetBinding(MinHeightProperty, new System.Windows.Data.MultiBinding
         {
             Converter = new LinesHigh(2),
             Bindings =
@@ -103,7 +104,7 @@ public sealed class LookGallery : System.Windows.Controls.UserControl, IRefresha
         });
         desc.SetResourceReference(StyleProperty, "Fx.Desc");
         Loc.SetKey(desc, "L.S.Style." + style.Id + ".Desc");
-        desc.SetResourceReference(ToolTipProperty, "L.S.Style." + style.Id + ".Desc");   // the whole of a trimmed description
+        desc.SetResourceReference(ToolTipProperty, "L.S.Style." + style.Id + ".Desc");
         var body = new StackPanel();
         // The box: the same for every look, in the look's page colour where its miniature leaves room (spec §9.2).
         var picture = new Border
@@ -114,7 +115,11 @@ public sealed class LookGallery : System.Windows.Controls.UserControl, IRefresha
         _pictures[style] = picture;
         body.Children.Add(picture);
         body.Children.Add(name);
-        body.Children.Add(desc);
+        // A look with large type (Terminal's 16 px monospace) needs more than two lines in the wizard's narrow cards.
+        var descRow = new Grid();
+        descRow.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto, SharedSizeGroup = "Desc" });
+        descRow.Children.Add(desc);
+        body.Children.Add(descRow);
         var card = new RadioButton { GroupName = "Look", Content = body, Tag = style, Width = width };
         card.SetResourceReference(StyleProperty, "Look.Card");
         Loc.SetNameKey(card, "L.S.Style." + style.Id);
@@ -237,7 +242,7 @@ public sealed class LookGallery : System.Windows.Controls.UserControl, IRefresha
     }
 
     /// <summary>A text's height for a number of its lines, from its font (which a look sets, Fx.Desc): a card's
-    /// description is two lines high whatever it holds, trimmed with an ellipsis beyond them.</summary>
+    /// description is at least two lines high whatever it holds.</summary>
     private sealed class LinesHigh : System.Windows.Data.IMultiValueConverter
     {
         private readonly int _lines;

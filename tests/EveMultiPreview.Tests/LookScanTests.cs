@@ -68,12 +68,14 @@ public class LookScanTests
     private static readonly Regex OwnGrid = new(@"\bnew Grid\b|\bGrid _(table|form)\b|ColumnDefinitions\.Add");
 
     /// <summary>Spec §5.4: a hand-built editor lays its table on EditorTable, whose rows and cells a look can reach, never
-    /// on a bare grid. The card frame of EditorCard is not a table.</summary>
+    /// on a bare grid. The card frame of EditorCard is not a table, nor is the one-cell grid that gives every look card
+    /// the same description height (LookGallery), as long as it has no columns.</summary>
     [Fact]
     public void EditorsLayTheirTablesOnEditorTable()
     {
         var files = Directory.EnumerateFiles(RepoPaths.File("SettingsUi", "Pages"), "*.cs", SearchOption.AllDirectories)
-            .Where(f => Path.GetFileName(f) is not ("EditorCard.cs" or "EditorTable.cs")).ToList();
+            .Where(f => Path.GetFileName(f) is not ("EditorCard.cs" or "EditorTable.cs" or "LookGallery.cs")).ToList();
+        Assert.DoesNotContain("ColumnDefinitions", File.ReadAllText(RepoPaths.File("SettingsUi", "Pages", "LookGallery.cs")));
         var problems = files.Where(f => OwnGrid.IsMatch(File.ReadAllText(f)) && !TablesNotMovedYet.Contains(Path.GetFileName(f)))
             .Select(f => Path.GetRelativePath(RepoPaths.Root, f) + " lays a table on a grid of its own").ToList();
         problems.AddRange(TablesNotMovedYet.Where(n => files.Any(f => Path.GetFileName(f) == n && !OwnGrid.IsMatch(File.ReadAllText(f))))

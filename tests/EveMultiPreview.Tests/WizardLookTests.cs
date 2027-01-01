@@ -45,6 +45,47 @@ public class WizardLookTests : IDisposable
         Assert.True(((W.RadioButton)wizard.FindName("CardDual")).IsVisible);   // the thumbnail size, one step later
     });
 
+    /// <summary>A player's report: with Terminal picked, its large type cut most of the cards' descriptions. Every look,
+    /// picked in the open wizard, shows every description whole, and the cards keep one size.</summary>
+    [Theory]
+    [InlineData("en")]
+    [InlineData("de")]
+    public void EveryLook_ShowsEveryDescriptionWhole(string lang) => Sta.Run(() =>
+    {
+        _t.Service.Settings.UiStyle = UiStyles.Current.Id;
+        using var h = new SurfaceHarness(SurfaceHarness.Catalog(lang));
+        var wizard = h.Show(new SetupWizard(_t.Service));
+        wizard.ShowStep(2);
+        wizard.UpdateLayout();
+        var opened = UiStyles.Current;
+        var problems = new System.Collections.Generic.List<string>();
+        double classic = 0;
+        try
+        {
+            foreach (var look in UiStyles.All.Append(UiStyles.Classic))   // and back to small type after the large
+            {
+                Gallery(wizard).CardOf(look).IsChecked = true;
+                wizard.UpdateLayout();
+                var cards = Gallery(wizard).Cards;
+                foreach (var card in cards)
+                {
+                    var words = h.Strings["L.S.Style." + ((UiStyle)card.Tag).Id + ".Desc"];
+                    var text = SurfaceHarness.Descendants(card).OfType<W.TextBlock>().Single(t => t.Text == words);
+                    var whole = new W.TextBlock { Text = words, FontFamily = text.FontFamily, FontSize = text.FontSize, FontWeight = text.FontWeight, TextWrapping = TextWrapping.Wrap };
+                    whole.Measure(new System.Windows.Size(text.ActualWidth, double.PositiveInfinity));
+                    if (text.ActualHeight + 0.5 < whole.DesiredSize.Height) problems.Add($"{look.Id}: {words}");
+                }
+                problems.AddRange(SurfaceHarness.CutOff(wizard).Select(t => $"{look.Id} cuts: {t}"));
+                if (cards.Max(c => c.ActualHeight) - cards.Min(c => c.ActualHeight) > 0.5) problems.Add($"{look.Id}: cards of different heights");
+                if (look == UiStyles.Classic && classic == 0) classic = cards[0].ActualHeight;
+                else if (look == UiStyles.Classic && Math.Abs(cards[0].ActualHeight - classic) > 0.5) problems.Add("the cards stay high after a look with large type");
+                if (lang == "en") Snapshot.Save((FrameworkElement)wizard.Content, "wizard-look-" + look.Id);
+            }
+        }
+        finally { UiStyles.Set(opened); }
+        Assert.True(problems.Count == 0, string.Join(" | ", problems));
+    });
+
     [Fact]
     public void APick_RestylesTheWizard_AndDoneSavesIt() => Sta.Run(() =>
     {
